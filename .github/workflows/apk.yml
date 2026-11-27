@@ -8,7 +8,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
+      - name: Descomprimir archivos 7z
+        run: |
+          sudo apt-get install -y p7zip-full
+          for f in *.7z; do 7z x -y "$f"; done
       - uses: actions/setup-node@v4
         with:
           node-version: 22
