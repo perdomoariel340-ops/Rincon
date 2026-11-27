@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7a9c8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rinconcito">
+<title>Nuestro rinconcito</title>
+<style>
+:root{--pink:#f7a9c8;--rose:#d95f91;--cream:#fff8fb;--ink:#6b4054}
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 5%,#fff 0 10%,transparent 35%),linear-gradient(145deg,#ffeaf3,#f8c9dc 55%,#fcecf3);min-height:100vh}
+main{max-width:520px;margin:auto;padding:22px 17px 40px}
+header{text-align:center;padding:15px 8px 8px}
+.logo{width:124px;height:124px;object-fit:cover;border-radius:28px;box-shadow:0 8px 25px #b65a8040}
+h1{font-family:Georgia,serif;font-size:2rem;margin:12px 0 4px;color:#b94f7d}
+.sub{margin:0;color:#98677e}
+.panel{background:#ffffffd9;border:1px solid #fff;border-radius:24px;padding:18px;margin-top:18px;box-shadow:0 10px 28px #b65a801c}
+h2{font-size:1.05rem;margin:0 0 12px;color:#b94f7d}
+.welcome{text-align:center;font-family:Georgia,serif;font-size:1.15rem;line-height:1.5}
+.placeholder{border:1.5px dashed #e7a0bd;border-radius:18px;padding:17px;text-align:center;background:#fff7fa}
+.placeholder .berry{font-size:2rem}
+.controls{display:flex;gap:10px;justify-content:center;align-items:center;margin:14px 0}
+button{border:0;border-radius:999px;padding:12px 17px;background:#d95f91;color:white;font-weight:650;font-size:1rem}
+button.secondary{background:#f6d6e4;color:#944768}
+button:active{transform:scale(.98)}
+.now{text-align:center;font-weight:650;min-height:24px}
+small{display:block;text-align:center;color:#9b7185;margin-top:8px}
+ol{padding-left:25px;margin:0}
+li{padding:8px 5px;border-bottom:1px solid #f5dce7;cursor:pointer}
+li.active{color:#bd4e7e;font-weight:750}
+.note{font-size:.88rem;line-height:1.45;color:#8b6678}
+.err{margin:10px 0;padding:10px 12px;border-radius:14px;background:#fff0f0;color:#a33;font-size:.9rem;line-height:1.4;text-align:center}
+
+.stage{position:relative;max-width:300px;margin:6px auto 0;padding-top:58px}
+#bear{width:100%;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent;transform-origin:50% 95%;animation:breathe 3.2s ease-in-out infinite;touch-action:manipulation}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.bubble{position:absolute;top:0;left:50%;transform:translateX(-50%);max-width:92%;background:#fff;border:2px solid #f3bfd5;border-radius:18px;padding:8px 14px;font-size:.95rem;line-height:1.35;text-align:center;box-shadow:0 6px 16px #b65a8030;z-index:2;transition:opacity .25s}
+.bubble:after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;background:#fff;border-right:2px solid #f3bfd5;border-bottom:2px solid #f3bfd5;transform:translateX(-50%) rotate(45deg)}
+.fx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+.heart{position:absolute;font-size:1.6rem;animation:floatup 1.6s ease-out forwards}
+@keyframes floatup{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translateY(-130px) scale(1.2)}}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.pupil{transform:translate(var(--px,0px),var(--py,0px));transition:transform .12s}
+.closed{display:none}
+.m-open{display:none}
+.arm{transform-box:fill-box;transform-origin:50% 12%;transition:transform .35s}
+#berry{opacity:0;transform-box:fill-box;transform-origin:50% 100%;transform:scale(.2)}
+#bear.happy .m-smile{display:none}
+#bear.happy .m-open{display:block}
+#bear.hug #armL{transform:rotate(-55deg) translateY(-12px)}
+#bear.hug #armR{transform:rotate(55deg) translateY(-12px)}
+#bear.eat #berry{animation:berry 1.5s ease forwards}
+@keyframes berry{0%{opacity:0;transform:scale(.2)}20%{opacity:1;transform:scale(1)}70%{opacity:1;transform:scale(.9)}100%{opacity:0;transform:scale(.1)}}
+#bear.sleep .eyes{display:none}
+#bear.sleep .closed{display:block}
+#bear.sleep{animation-duration:5.5s}
+#bear.dance{animation:sway .9s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-3deg) translateY(0)}to{transform:rotate(3deg) translateY(-5px)}}
+
+.stage{padding-top:92px}
+.bubble{width:max-content;max-width:96%;font-size:.92rem}
+.controls{flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:2px}
+.chip{padding:9px 14px;font-size:.92rem;background:#fff;color:#b94f7d;border:1.5px solid #f3bfd5}
+#bear.wiggle{animation:wig .14s linear 7}
+@keyframes wig{0%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}100%{transform:rotate(-4deg)}}
+footer{text-align:center;padding:18px 4px;color:#a36f87;font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <img class="logo" src="logo.png" alt="Logo de Nuestro rinconcito" onerror="this.style.display='none'">
+  <h1>Nuestro rinconcito</h1>
+  <p class="sub">Un mundo pequeño, un cariño enorme. 🍓</p>
+</header>
+<section class="panel">
+  <p class="welcome">Hola, mi niña ❤️<br>Bienvenida a nuestro pequeño universo.<br>Un lugar creado especialmente para ti.</p>
+</section>
+<section class="panel" id="bear-panel">
+  <h2>🍓 Lotso</h2>
+  <div class="stage" id="stage">
+    <div class="bubble" id="bubble">Toca al osito 💗</div>
+    <svg id="bear" viewBox="0 0 300 330" role="img" aria-label="Lotso">
+      <defs>
+        <radialGradient id="fur" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#f27ab0"/><stop offset="1" stop-color="#d94f8c"/></radialGradient>
+        <radialGradient id="muz" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#ffe9f2"/><stop offset="1" stop-color="#f7b6d1"/></radialGradient>
+      </defs>
+      <ellipse cx="150" cy="282" rx="90" ry="62" fill="url(#fur)"/>
+      <ellipse cx="150" cy="292" rx="52" ry="40" fill="url(#muz)" opacity=".7"/>
+      <g id="armL" class="arm"><ellipse cx="66" cy="262" rx="26" ry="46" fill="url(#fur)" transform="rotate(18 66 262)"/></g>
+      <g id="armR" class="arm"><ellipse cx="234" cy="262" rx="26" ry="46" fill="url(#fur)" transform="rotate(-18 234 262)"/></g>
+      <circle cx="76" cy="70" r="40" fill="#d94f8c"/><circle cx="76" cy="70" r="22" fill="#f7a9c8"/>
+      <circle cx="224" cy="70" r="40" fill="#d94f8c"/><circle cx="224" cy="70" r="22" fill="#f7a9c8"/>
+      <ellipse cx="150" cy="142" rx="108" ry="92" fill="url(#fur)"/>
+      <ellipse cx="150" cy="172" rx="52" ry="40" fill="url(#muz)"/>
+      <ellipse cx="80" cy="166" rx="15" ry="9" fill="#ff7fb0" opacity=".55"/>
+      <ellipse cx="220" cy="166" rx="15" ry="9" fill="#ff7fb0" opacity=".55"/>
+      <g class="eyes">
+        <g class="eye"><ellipse cx="108" cy="126" rx="15" ry="17" fill="#fff"/><circle class="pupil" cx="108" cy="128" r="9" fill="#3b1f2b"/><circle cx="105" cy="122" r="3" fill="#fff"/></g>
+        <g class="eye"><ellipse cx="192" cy="126" rx="15" ry="17" fill="#fff"/><circle class="pupil" cx="192" cy="128" r="9" fill="#3b1f2b"/><circle cx="189" cy="122" r="3" fill="#fff"/></g>
+      </g>
+      <g class="closed" fill="none" stroke="#3b1f2b" stroke-width="4" stroke-linecap="round"><path d="M93 128 q15 12 30 0"/><path d="M177 128 q15 12 30 0"/></g>
+      <ellipse cx="150" cy="152" rx="17" ry="12" fill="#7a2f55"/><ellipse cx="145" cy="148" rx="5" ry="3" fill="#fff" opacity=".5"/>
+      <path d="M150 164 v7" stroke="#7a2f55" stroke-width="3" stroke-linecap="round"/>
+      <path class="m-smile" d="M128 174 q22 20 44 0" fill="none" stroke="#7a2f55" stroke-width="4" stroke-linecap="round"/>
+      <g class="m-open"><path d="M130 173 q20 36 40 0 z" fill="#b8325f"/><ellipse cx="150" cy="188" rx="9" ry="5" fill="#ff8fa8"/></g>
+      <g id="berry"><g transform="translate(150 262)">
+        <path d="M0 -34 C 34 -40 44 0 0 44 C -44 0 -34 -40 0 -34Z" fill="#e0213f"/>
+        <g fill="#ffd9a0"><ellipse cx="-12" cy="-8" rx="2" ry="3"/><ellipse cx="10" cy="-12" rx="2" ry="3"/><ellipse cx="0" cy="6" rx="2" ry="3"/><ellipse cx="-14" cy="12" rx="2" ry="3"/><ellipse cx="14" cy="8" rx="2" ry="3"/><ellipse cx="0" cy="24" rx="2" ry="3"/></g>
+        <path d="M-22 -36 L0 -26 L22 -36 L10 -44 L0 -34 L-10 -44Z" fill="#3f9b4b"/>
+      </g></g>
+    </svg>
+    <div class="fx" id="fx"></div>
+  </div>
+  <div class="now" id="love">💗 Cariño recibido: 0</div>
+  <div class="controls">
+    <button class="secondary" id="bHug">🤗 Abrazo</button>
+    <button class="secondary" id="bBerry">🍓 Fresa</button>
+    <button class="secondary" id="bSleep">😴 Dormir</button>
+    <button class="secondary" id="bTalk">💬 Hablar</button>
+  </div>
+  <div class="chips" id="chips"></div>
+  <small>Toca a Lotso, dale una fresa, hablen o mándalo a dormir.</small>
+</section>
+<section class="panel">
+  <h2>🎵 Nuestra música</h2>
+  <div class="now" id="now">Elige una canción para empezar</div>
+  <div class="controls">
+    <button class="secondary" id="prev" aria-label="Anterior">⏮</button>
+    <button id="play">▶ Reproducir</button>
+    <button class="secondary" id="next" aria-label="Siguiente">⏭</button>
+  </div>
+  <div class="controls"><button class="secondary" id="shuffle">🔀 Aleatorio: activado</button></div>
+  <audio id="audio" preload="metadata" playsinline></audio>
+  <div id="msg" class="err" style="display:none"></div>
+  <ol id="tracks"></ol>
+  <small>La música empieza cuando pulses reproducir.</small>
+</section>
+<footer>Hecho con cariño ❤️</footer>
+</main>
+<script>
+const getSrc=async i=>`cancion-${i+1}.mp3`;
+
+const names = Array.from({length:7},(_,i)=>`Canción ${i+1}`);
+const audio=document.getElementById('audio'), now=document.getElementById('now'), play=document.getElementById('play');
+const list=document.getElementById('tracks'), shuffleBtn=document.getElementById('shuffle'), msg=document.getElementById('msg');
+let shuffle=true, index=0;
+const shuffled=()=>[...names.keys()].sort(()=>Math.random()-.5);
+let order=shuffled();
+function showMsg(t){msg.textContent=t;msg.style.display=t?'block':'none'}
+function render(){list.innerHTML='';names.forEach((n,i)=>{const li=document.createElement('li');li.textContent=n;li.className=(i===order[index]?'active':'');li.onclick=()=>{index=order.indexOf(i);load(true)};list.appendChild(li)})}
+async function load(autoplay=false){
+  const id=order[index];
+  showMsg('');
+  now.textContent='♪ '+names[id];
+  try{ audio.src=await getSrc(id); }catch(e){ showMsg('No pude cargar la canción: '+e.message); return }
+  render();
+  if(autoplay){
+    try{ await audio.play() }catch(e){ showMsg('El navegador bloqueó el audio ('+e.name+'). Toca ▶ otra vez.') }
+  }
+  setMediaSession(id);
+}
+function next(){ if(index>=order.length-1){ if(shuffle) order=shuffled(); index=0 } else index++; load(true) }
+function previous(){ index = index>0 ? index-1 : order.length-1; load(true) }
+play.onclick=async()=>{
+  if(!audio.src){ await load(true); return }
+  if(audio.paused){ try{ await audio.play() }catch(e){ showMsg('No pude reproducir: '+e.name) } } else audio.pause();
+};
+document.getElementById('next').onclick=next;
+document.getElementById('prev').onclick=previous;
+audio.addEventListener('ended',next);
+audio.addEventListener('play',()=>play.textContent='⏸ Pausar');
+audio.addEventListener('pause',()=>play.textContent='▶ Reproducir');
+audio.addEventListener('error',()=>{
+  const c=audio.error?audio.error.code:0;
+  const t={1:'se canceló la carga',2:'error de red / no encuentra el archivo',3:'el audio está dañado o no se puede decodificar',4:'no encuentra el archivo o el formato no es compatible'}[c]||'error desconocido';
+  showMsg('Problema con el audio: '+t+' (código '+c+')');
+});
+shuffleBtn.onclick=()=>{
+  shuffle=!shuffle;
+  shuffleBtn.textContent=shuffle?'🔀 Aleatorio: activado':'🔁 Aleatorio: desactivado';
+  const cur=order[index];
+  order = shuffle ? shuffled() : [...names.keys()];
+  index=order.indexOf(cur); render();
+};
+function setMediaSession(id){
+  if(!('mediaSession' in navigator)) return;
+  navigator.mediaSession.metadata=new MediaMetadata({title:names[id],artist:'Nuestro rinconcito'});
+  navigator.mediaSession.setActionHandler('nexttrack',next);
+  navigator.mediaSession.setActionHandler('previoustrack',previous);
+}
+render();
+</script>
+
+<script>
+/* ===== LOTSO ===== */
+// Frases de Lotso: cariñoso, juguetón, gracioso y un poquito travieso. Edítalas a tu gusto.
+const P={
+ tap:["Hola, mi niña 💗","Hoy me acordé de ti y me puse feliz 🍓","Eres mi lugar favorito del mundo ✨","¿Ya tomaste agua? Cuídate mucho 💧","Estoy orgulloso de ti, siempre 🌷","Eres lo más bonito que me ha pasado 💕","Cada día contigo es mi favorito 🍓","Te quiero muchísimo 💗","Me tocaste la nariz. Eso se cobra con un abrazo 😏","Psst… eres mi persona favorita 🤫💗"],
+ hug:["*abrazo apretadito* 🤗💗","¡Más fuerte! …ok, no tanto, que me aplastas 😂","Abrazo recibido. Batería de cariño al 100% 🔋💗","Mmm… me quedo aquí un ratito más 🥺","Los abrazos tuyos son mis favoritos 🧸"],
+ berry:["¡Ñam! Qué rica fresa 🍓 Gracias, mi niña","¿Era para mí? …no importa, igual me la comí 😋","Tienes cara de querer un pedacito. No te doy 😝 …bueno, sí 🍓","Fresa nivel: perfecta ✨"],
+ sleep:["Zzz… sueño contigo 💤","Cinco minutitos más… 😴","Shhh… descansando mis ojitos de oso 🧸"],
+ wake:["¡Ay! Me despertaste… pero contigo sí me despierto 🥺💗","¿Ya amaneció? Me hice el dormido a propósito 😏","*bostezo gigante* Hola, mi niña ☀️"],
+ tickle:["¡JAJAJA! ¡Cosquillas no! 😂","¡Basta, basta! ¡Me voy a deshacer de la risa! 🤣","¡Tramposa! Eso es jugar sucio 😆💗"],
+ spont:["¿Ya comiste algo rico? Quiero saber 🍓","Estoy aquí, por si necesitas un abrazo 🧸","Hoy te mereces algo bonito. Aunque sea una fresa 🍓","Te vi pensando. ¿En mí? Digo, por preguntar 😏","Si estás cansada, respira hondo. Yo te cuido 💗","Eres más bonita que mi fresa favorita. Y eso es mucho 🍓✨"],
+ mischief:["Me comí una fresa de la despensa. No digas nada 🤫🍓","Apuesto a que no puedes tocarme sin sonreír 😏","Hice una travesura. Pero fue chiquita 😇","Shh… estoy planeando una sorpresa. O una siesta. Aún no decido 😴"]
+};
+const TEMAS=[
+ {q:"¿Cómo te sientes hoy, mi niña?",o:[["😊 Feliz","¡Entonces hoy el mundo está bien! Guárdame un pedacito de esa sonrisa 🍓"],["😴 Cansada","Ven, apóyate aquí. Hoy solo toca descansar. Yo vigilo 🧸"],["🥺 Triste","Ven acá. Te doy un abrazo gigante. Me cuentas cuando quieras 💗"],["😤 Enojada","¿Quién fue? Dime y le pongo cara de oso malo. Me sale fatal 😠🧸"]]},
+ {q:"Pregunta seria: ¿fresa o chocolate?",o:[["🍓 Fresa","¡Respuesta correcta! Casi me emociono 🍓✨"],["🍫 Chocolate","…lo voy a dejar pasar. Solo esta vez 😒🍓"],["Las dos","Eso, ambiciosa. Me gusta tu estilo 😎"]]},
+ {q:"¿Quieres que te diga un secreto?",o:[["Sí 👀","Él piensa en ti más de lo que dice. No le cuentes que te dije 🤫💗"],["No","Mentira, sí quieres. Igual te lo digo luego 😏"]]},
+ {q:"¿Qué hacemos ahora?",o:[["🤗 Mimos","Mimos aprobados. Ven aquí 🤗"],["🎵 Música","¡Dale al play, que yo bailo! 🎵"],["🧸 Solo estar","Mi plan favorito 🧸💗"]]}
+];
+const bear=document.getElementById('bear'), bubble=document.getElementById('bubble'), fx=document.getElementById('fx'), love=document.getElementById('love'), chips=document.getElementById('chips');
+const bHug=document.getElementById('bHug'), bBerry=document.getElementById('bBerry'), bSleep=document.getElementById('bSleep'), bTalk=document.getElementById('bTalk');
+let hearts=0, sleeping=false, bubbleTimer, taps=[], topicI=Math.floor(Math.random()*TEMAS.length);
+const lastPick={};
+function pick(k){ const a=P[k]; let i; do{ i=Math.floor(Math.random()*a.length) }while(i===lastPick[k]&&a.length>1); lastPick[k]=i; return a[i] }
+try{ hearts=parseInt(localStorage.getItem('rinconcito_hearts')||'0',10)||0 }catch(e){}
+function paintLove(){ love.textContent='💗 Cariño recibido: '+hearts }
+function addLove(n=1){ hearts+=n; paintLove(); try{ localStorage.setItem('rinconcito_hearts',String(hearts)) }catch(e){} }
+paintLove();
+
+let ac;
+function pop(f=520){ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); const o=ac.createOscillator(), g=ac.createGain(); o.type='sine'; o.frequency.setValueAtTime(f,ac.currentTime); o.frequency.exponentialRampToValueAtTime(f*1.6,ac.currentTime+.12); g.gain.setValueAtTime(.10,ac.currentTime); g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.18); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+.2) }catch(e){} }
+function say(t,ms=4800){ bubble.textContent=t; bubble.style.opacity=1; clearTimeout(bubbleTimer); bubbleTimer=setTimeout(()=>{ bubble.style.opacity=0 },ms) }
+function burst(emojis=['💗','🍓','✨','💕'],n=6){
+  const r=bear.getBoundingClientRect(), s=fx.getBoundingClientRect();
+  for(let k=0;k<n;k++){
+    const h=document.createElement('span'); h.className='heart'; h.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    h.style.left=(r.left-s.left+r.width*(.25+Math.random()*.5))+'px'; h.style.top=(r.top-s.top+r.height*(.3+Math.random()*.3))+'px';
+    h.style.animationDelay=(k*70)+'ms'; fx.appendChild(h); setTimeout(()=>h.remove(),2200);
+  }
+}
+function flash(cls,ms){ bear.classList.add(cls); setTimeout(()=>bear.classList.remove(cls),ms) }
+function wake(){ if(!sleeping) return false; sleeping=false; bear.classList.remove('sleep'); bSleep.textContent='😴 Dormir'; return true }
+function clearChips(){ chips.innerHTML='' }
+
+function greet(){
+  const h=new Date().getHours(); let last=0;
+  try{ last=parseInt(localStorage.getItem('rinconcito_last')||'0',10)||0 }catch(e){}
+  const days=last?Math.floor((Date.now()-last)/86400000):0;
+  let t;
+  if(!last) t='¡Hola! Soy Lotso 🍓 Me hicieron especialmente para ti, mi niña 💗';
+  else if(days>=2) t='¡Hace '+days+' días que no venías! Casi me pongo celoso de la música 😤… pero ya me alegraste 💗';
+  else if(h>=5&&h<12) t='¡Buenos días, mi niña! ☀️ Ya te estaba esperando 🍓';
+  else if(h>=12&&h<20) t='¡Buenas tardes, mi niña! 🌷 Justo a tiempo, me estaba aburriendo 😝';
+  else t='¡Buenas noches, mi niña! 🌙 Ven, siéntate conmigo un ratito 🧸';
+  say(t,6500); burst(['💗','🍓'],5);
+  try{ localStorage.setItem('rinconcito_last',String(Date.now())) }catch(e){}
+}
+
+bear.addEventListener('click',()=>{
+  clearChips();
+  if(sleeping){ wake(); say(pick('wake')); pop(440); burst(['💗'],3); return }
+  const now=Date.now(); taps=taps.filter(t=>now-t<2500); taps.push(now);
+  if(taps.length>=5){ taps=[]; addLove(2); pop(700); flash('wiggle',1000); flash('happy',1200); say(pick('tickle'),4500); burst(['😂','💗'],6); return }
+  addLove(); pop(); flash('happy',900); say(pick('tap')); burst();
+});
+bHug.onclick=()=>{ clearChips(); wake(); addLove(2); pop(380); flash('hug',1800); flash('happy',1800); say(pick('hug')); burst(['💗','💕'],8) };
+bBerry.onclick=()=>{ clearChips(); wake(); addLove(2); pop(600); flash('eat',1500); setTimeout(()=>{ flash('happy',1200); say(pick('berry')); burst(['🍓','✨'],6) },900) };
+bSleep.onclick=()=>{
+  clearChips();
+  if(sleeping){ wake(); say(pick('wake')); pop(520); return }
+  sleeping=true; bear.classList.add('sleep'); bSleep.textContent='☀️ Despertar'; say(pick('sleep'),3200);
+};
+bTalk.onclick=()=>{
+  wake(); const t=TEMAS[topicI%TEMAS.length]; topicI++; clearChips(); say(t.q,120000); pop(500);
+  t.o.forEach(([label,ans])=>{
+    const b=document.createElement('button'); b.className='chip'; b.textContent=label;
+    b.onclick=()=>{ clearChips(); addLove(); pop(560); flash('happy',1400); say(ans,7000); burst(['💗'],4) };
+    chips.appendChild(b);
+  });
+};
+
+document.addEventListener('pointermove',e=>{
+  if(sleeping) return;
+  const r=bear.getBoundingClientRect(), dx=e.clientX-(r.left+r.width/2), dy=e.clientY-(r.top+r.height*.4);
+  const d=Math.hypot(dx,dy)||1, m=Math.min(5,d/25);
+  bear.style.setProperty('--px',(dx/d*m)+'px'); bear.style.setProperty('--py',(dy/d*m)+'px');
+});
+const au=document.getElementById('audio');
+au.addEventListener('play',()=>{ if(!sleeping) bear.classList.add('dance') });
+au.addEventListener('pause',()=>bear.classList.remove('dance'));
+
+// Mensajes espontáneos (y ronquiditos si está dormido)
+setInterval(()=>{
+  if(document.visibilityState!=='visible') return;
+  if(sleeping){ if(Math.random()<.5) burst(['💤'],1); return }
+  if(chips.children.length) return;
+  if(Math.random()<.6){ say(Math.random()<.25?pick('mischief'):pick('spont'),5200); if(Math.random()<.4) burst(['💗'],3) }
+},20000);
+setTimeout(greet,700);
+</script>
+<script>
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && location.hostname!=='localhost'){ window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); }
+</script>
+</body></html>
