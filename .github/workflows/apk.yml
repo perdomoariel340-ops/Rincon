@@ -1,0 +1,78 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar Capacitor
+        run: npm install
+
+      - name: Preparar la web
+        run: |
+          mkdir www
+          cp index.html sw.js manifest.webmanifest logo.png icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png www/
+          cp cancion-*.mp3 www/
+
+      - name: Configuracion (modo remoto o todo dentro del APK)
+        run: node config.js
+
+      - name: Crear proyecto Android
+        run: npx cap add android
+
+      - name: Iconos, pantalla de inicio y numero de version
+        run: |
+          pip install pillow
+          python icons.py
+          sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/" android/app/build.gradle
+          sed -i "s/versionName \".*\"/versionName \"1.${{ github.run_number }}\"/" android/app/build.gradle
+
+      - name: Sincronizar
+        run: npx cap sync android
+
+      - name: Compilar
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+
+      - name: Firmar APK
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ]; then
+            echo "::error::Faltan los secretos KEYSTORE_BASE64, KEYSTORE_PASSWORD y KEY_ALIAS (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > rinconcito.jks
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          UNSIGNED=android/app/build/outputs/apk/release/app-release-unsigned.apk
+          "$BT/zipalign" -p 4 "$UNSIGNED" aligned.apk
+          "$BT/apksigner" sign --ks rinconcito.jks --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEYSTORE_PASSWORD --ks-key-alias "$KEY_ALIAS" --out Nuestro-rinconcito.apk aligned.apk
+          "$BT/apksigner" verify Nuestro-rinconcito.apk
+          rm -f rinconcito.jks
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Nuestro-rinconcito-APK
+          path: Nuestro-rinconcito.apk
+          retention-days: 90
