@@ -32,7 +32,7 @@ jobs:
         run: |
           mkdir www
           cp index.html sw.js manifest.webmanifest logo.png icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png www/
-          cp cancion-*.mp3 voz.mp3 lotso-*.png www/
+          cp cancion-*.mp3 voz.mp3 lotso-*.png BlackHole.js blackhole.png tx_*.jpg tx_*.png www/
 
       - name: Configuracion (modo remoto o todo dentro del APK)
         run: node config.js
