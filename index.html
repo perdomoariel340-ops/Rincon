@@ -961,4 +961,639 @@ addEventListener('resize',()=>{if(on)resize()});
 <script>
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && location.hostname!=='localhost'){ window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); }
 </script>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- CSS inyectado ---------- */
+if(!document.getElementById('boss-v2-css')){
+  const st=document.createElement('style'); st.id='boss-v2-css';
+  st.textContent=`
+  .boss-eye-preview{position:relative;width:140px;height:140px;margin:6px auto 10px}
+  .boss-eye-halo{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#9d4bd0aa,#9d4bd000 70%);animation:bossEyeHalo 2.4s ease-in-out infinite}
+  .boss-eye-ball{position:absolute;inset:22px;border-radius:50%;background:#1a0f2e;border:2px solid #d4537e;display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px #9d4bd0aa}
+  .boss-eye-pupil{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff9ec6,#d4537e 55%,#5a1a3a);box-shadow:inset -4px -4px 8px #0007;animation:bossEyeLook 4s ease-in-out infinite}
+  @keyframes bossEyeHalo{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.12);opacity:1}}
+  @keyframes bossEyeLook{0%,100%{transform:translate(0,0)}25%{transform:translate(8px,-4px)}50%{transform:translate(-6px,6px)}75%{transform:translate(4px,8px)}}
+  #bossArena{position:absolute;inset:0;overflow:hidden;background:#05070f;touch-action:none}
+  #bcv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+  #bossHUD{position:absolute;top:0;left:0;right:0;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;pointer-events:none;display:flex;flex-direction:column;gap:6px;z-index:2;text-shadow:0 1px 3px #000}
+  #bossHUD .boss-row{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#fff;font-size:.8rem;font-weight:700}
+  #bossHPBar{height:12px;background:#1b2347;border-radius:6px;overflow:hidden;border:1px solid #534AB7}
+  #bossHPBar i{display:block;height:100%;background:linear-gradient(90deg,#f06ca9,#9d4bd0);width:100%;transition:width .15s}
+  #bossPhase{color:#e7b9ff;font-size:.7rem;letter-spacing:2px;font-weight:800}
+  #bossHearts{font-size:1.15rem;letter-spacing:1px}
+  #bossScore{color:#ffe7f5;font-size:.8rem}
+  #bossTurboBtn{position:absolute;right:18px;bottom:calc(30px + env(safe-area-inset-bottom));width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7fe0bf,#2a7f6a);color:#fff;font-weight:800;font-size:.72rem;letter-spacing:1px;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:3;box-shadow:0 6px 22px #5DCAA580;border:2px solid #ffffff44;transition:transform .1s,filter .2s;user-select:none;-webkit-user-select:none}
+  #bossTurboBtn.cool{background:radial-gradient(circle at 35% 35%,#444,#222);box-shadow:none;opacity:.55;filter:grayscale(.6)}
+  #bossTurboBtn:active{transform:scale(.94)}
+  #bossTurboBtn b{font-size:1.3rem;line-height:1}
+  #bossCombo{position:absolute;left:14px;bottom:calc(30px + env(safe-area-inset-bottom));color:#fff;font-weight:800;font-size:.9rem;z-index:3;text-shadow:0 2px 6px #000;opacity:0;transition:opacity .3s}
+  #bossCombo.on{opacity:1}
+  .boss-phase-banner{position:absolute;left:0;right:0;top:38%;text-align:center;color:#fff;font-family:Georgia,serif;font-size:1.6rem;font-weight:800;letter-spacing:3px;z-index:4;pointer-events:none;opacity:0;text-shadow:0 0 20px #f06ca9,0 0 40px #9d4bd0}
+  .boss-phase-banner.show{animation:bossBanner 1.4s ease-out forwards}
+  @keyframes bossBanner{0%{opacity:0;transform:scale(.7)}20%{opacity:1;transform:scale(1.05)}80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.2)}}
+  @media (prefers-reduced-motion: reduce){
+    .boss-eye-halo,.boss-eye-pupil{animation:none!important}
+  }`;
+  document.head.appendChild(st);
+}
+
+const $ = id => document.getElementById(id);
+
+/* ---------- Imágenes ---------- */
+const IMG = {};
+['lotso-1','lotso-2','lotso-amor','lotso-risa','lotso-zzz','lotso-fresa'].forEach(n=>{
+  const i=new Image(); i.src=n+'.png'; IMG[n]=i;
+});
+
+/* ---------- CONSTANTES ---------- */
+const BOSS_MAX_HP = 150;
+const PLAYER_MAX_HP = 5;
+const FIRE_INTERVAL = 0.24;
+const TURBO_DURATION = 0.35;
+const TURBO_COOLDOWN = 2.2;
+const INVULN_TIME = 1.2;
+const POWERUP_INTERVAL = 7.5;
+
+/* ---------- INTRO ---------- */
+function mg4(){
+  const b=$('mgb'); $('mgs').textContent='';
+  b.innerHTML = `
+    <div class="boss-intro">
+      <div class="boss-kicker">? SEÑAL DESCONOCIDA DETECTADA</div>
+      <div class="boss-eye-preview">
+        <div class="boss-eye-halo"></div>
+        <div class="boss-eye-ball"><div class="boss-eye-pupil"></div></div>
+      </div>
+      <h2 class="boss-title">El Vigía del Vacío</h2>
+      <p class="boss-desc">Una entidad antigua despertó en el borde del sistema. Lotso necesita tu ayuda para detenerla antes de que devore los planetas.</p>
+      <div class="boss-tags">
+        <span>👁️ 3 fases</span><span>⚡ Ataques</span><span>🚀 Turbo</span>
+        <span>🍓 Power-ups</span><span>💌 Carta secreta</span>
+      </div>
+      <button class="boss-start" id="bossStart">⚔️ Comenzar batalla</button>
+      <p class="boss-tip">Arrastra a Lotso con el dedo · Toca <b>TURBO</b> para esquivar · Dispara solo 💗</p>
+    </div>`;
+  $('bossStart').onclick = bossCountdown;
+}
+
+/* ---------- CUENTA ATRÁS ---------- */
+function bossCountdown(){
+  const b=$('mgb');
+  b.innerHTML = `
+    <div class="boss-cinematic">
+      <div class="cinema-bar top"></div>
+      <div class="cinema-content">
+        <span>EL VIGÍA DESPIERTA</span>
+        <strong id="cdnum">3</strong>
+        <h2>PREPÁRATE</h2>
+        <small>ESQUIVA Y DISPARA</small>
+      </div>
+      <div class="cinema-bar bottom"></div>
+    </div>`;
+  let n=3;
+  try{ FX.beep(660,.12,'triangle',.16) }catch(e){}
+  const iv=setInterval(()=>{
+    if(!$('mg').classList.contains('on')){ clearInterval(iv); return }
+    n--;
+    if(n<=0){ clearInterval(iv); bossFight(); }
+    else { const el=$('cdnum'); if(el) el.textContent=n; try{ FX.beep(660,.12,'triangle',.16) }catch(e){} }
+  },780);
+}
+
+/* ---------- PELEA ---------- */
+function bossFight(){
+  const b=$('mgb');
+  b.innerHTML = `
+    <div id="bossArena">
+      <canvas id="bcv"></canvas>
+      <div id="bossHUD">
+        <div class="boss-row"><span id="bossPhase">FASE 1</span><span id="bossScore">0 pts</span></div>
+        <div id="bossHPBar"><i></i></div>
+        <div class="boss-row"><span id="bossHearts">❤️❤️❤️❤️❤️</span><span style="opacity:.7">El Vigía</span></div>
+      </div>
+      <div id="bossCombo"></div>
+      <div id="bossTurboBtn"><b>?</b>TURBO</div>
+      <div class="boss-phase-banner" id="bossBanner"></div>
+    </div>`;
+
+  const cv = $('bcv');
+  const arena = $('bossArena');
+  let W=0,H=0,dpr=Math.min(2,window.devicePixelRatio||1);
+  const ctx = cv.getContext('2d');
+
+  function resize(){
+    const r = arena.getBoundingClientRect();
+    W = r.width; H = r.height;
+    cv.width = Math.floor(W*dpr); cv.height = Math.floor(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    S.py = H - 100;
+    S.px = Math.max(30, Math.min(W-30, S.px));
+  }
+
+  /* --- Estado --- */
+  const S = {
+    px: 0, py: 0, hp: PLAYER_MAX_HP, invuln: 0, fireCd: 0,
+    turbo: 1, turboActive: false, turboCd: 0, turboDir: 0,
+    dmgMult: 1, dmgMultT: 0, shield: 0,
+    bx: 0, by: 120, hpBoss: BOSS_MAX_HP, phase: 1,
+    bob: 0, dir: 1, attackCd: 1.6, bossInvuln: 0,
+    playerShots: [], enemyShots: [], lasers: [], powerups: [], particles: [],
+    score: 0, combo: 0, comboT: 0, time: 0,
+    running: true, shake: 0, hurtFlash: 0,
+    win: false, lose: false, dragX: 0, dragging: false, keys: {},
+    powerupCd: POWERUP_INTERVAL, face: 'lotso-1', faceT: 0
+  };
+  resize();
+  S.px = W/2; S.bx = W/2;
+
+  /* --- Controles --- */
+  cv.addEventListener('pointerdown', e=>{ S.dragging=true; S.dragX=e.offsetX; cv.setPointerCapture(e.pointerId) });
+  cv.addEventListener('pointermove', e=>{ if(S.dragging) S.dragX=e.offsetX });
+  cv.addEventListener('pointerup', ()=>{ S.dragging=false });
+  cv.addEventListener('pointercancel', ()=>{ S.dragging=false });
+  const turboBtn=$('bossTurboBtn');
+  turboBtn.addEventListener('pointerdown', e=>{ e.preventDefault(); doTurbo() });
+  window.addEventListener('keydown', k=>{
+    if(k.key==='ArrowLeft'||k.key==='a'||k.key==='A') S.keys.left=1;
+    if(k.key==='ArrowRight'||k.key==='d'||k.key==='D') S.keys.right=1;
+    if(k.key===' ') { doTurbo(); k.preventDefault() }
+  });
+  window.addEventListener('keyup', k=>{
+    if(k.key==='ArrowLeft'||k.key==='a'||k.key==='A') S.keys.left=0;
+    if(k.key==='ArrowRight'||k.key==='d'||k.key==='D') S.keys.right=0;
+  });
+  window.addEventListener('resize', resize, {passive:true});
+
+  function doTurbo(){
+    if(S.turboCd>0 || S.turbo<0.3) return;
+    S.turboActive = true;
+    S.invuln = Math.max(S.invuln, TURBO_DURATION);
+    S.turbo -= 0.3;
+    S.turboCd = TURBO_COOLDOWN;
+    S.turboDir = (S.keys.left? -1 : S.keys.right? 1 : (Math.random()<.5?-1:1));
+    for(let i=0;i<14;i++) S.particles.push({x:S.px,y:S.py,vx:(Math.random()-.5)*400,vy:(Math.random()-.5)*400,life:.5,max:.5,c:'#5DCAA5',r:2+Math.random()*3});
+    try{ FX.beep(880,.12,'sine',.16) }catch(e){}
+  }
+
+  /* --- Utilidades --- */
+  function spawnParticles(x,y,c,n=10,spd=260){
+    for(let i=0;i<n;i++){
+      S.particles.push({x,y,vx:(Math.random()-.5)*spd,vy:(Math.random()-.5)*spd,life:.55,max:.55,c,r:2+Math.random()*3.5});
+    }
+  }
+  function showBanner(txt){
+    const bn=$('bossBanner'); if(!bn) return;
+    bn.textContent=txt; bn.classList.remove('show');
+    void bn.offsetWidth; bn.classList.add('show');
+  }
+  function updHUD(){
+    const bar = document.querySelector('#bossHPBar i');
+    if(bar) bar.style.width = Math.max(0,(S.hpBoss/BOSS_MAX_HP*100))+'%';
+    const ph = $('bossPhase'); if(ph) ph.textContent='FASE '+S.phase;
+    const hs = $('bossHearts');
+    if(hs){
+      let s='';
+      for(let i=0;i<PLAYER_MAX_HP;i++) s += i<S.hp ? '❤️' : '🖤';
+      if(S.shield>0) s += ' 🛡️';
+      hs.textContent = s;
+    }
+    const sc = $('bossScore'); if(sc) sc.textContent = S.score+' pts';
+    turboBtn.classList.toggle('cool', S.turboCd>0 || S.turbo<0.3);
+    const cb = $('bossCombo');
+    if(cb){
+      if(S.combo>=3 && S.comboT>0){ cb.textContent = 'COMBO x'+S.combo; cb.classList.add('on') }
+      else cb.classList.remove('on');
+    }
+  }
+
+  /* --- Spawn de ataques --- */
+  function spawnFan(count, speed, color){
+    const base = Math.PI/2;
+    for(let i=0;i<count;i++){
+      const a = base + (i-(count-1)/2)*0.22;
+      S.enemyShots.push({x:S.bx, y:S.by+30, vx:Math.cos(a)*speed, vy:Math.sin(a)*speed, r:9, c:color, homing:false});
+    }
+  }
+  function spawnLaser(x, warn=0.5, life=1.2){
+    S.lasers.push({x, w:10, warn, life, c:'#ff4d6d'});
+  }
+  function spawnHoming(){
+    S.enemyShots.push({x:S.bx, y:S.by+40, vx:(Math.random()-.5)*60, vy:150, r:14, c:'#ff4d6d', homing:true});
+  }
+  function spawnRain(){
+    for(let i=0;i<3;i++){
+      const x = 40 + Math.random()*(W-80);
+      S.enemyShots.push({x, y:-20, vx:0, vy:220+Math.random()*80, r:10, c:'#ff4d6d', homing:false});
+    }
+  }
+
+  /* --- Update --- */
+  function update(dt){
+    S.time += dt; S.bob += dt*2;
+    S.shake = Math.max(0, S.shake - dt*4);
+    S.hurtFlash = Math.max(0, S.hurtFlash - dt*2.5);
+    S.invuln = Math.max(0, S.invuln - dt);
+    S.fireCd -= dt;
+    S.turboCd = Math.max(0, S.turboCd - dt);
+    S.dmgMultT = Math.max(0, S.dmgMultT - dt);
+    if(S.dmgMultT<=0) S.dmgMult = 1;
+    S.shield = Math.max(0, S.shield - dt);
+    S.comboT = Math.max(0, S.comboT - dt);
+    if(S.comboT<=0) S.combo = 0;
+    S.faceT -= dt; if(S.faceT<=0) S.face='lotso-1';
+    S.powerupCd -= dt;
+
+    // Movimiento jugador
+    if(S.dragging){
+      S.px += (S.dragX - S.px) * Math.min(1, dt*16);
+    } else {
+      const m = (S.keys.left?-1:0)+(S.keys.right?1:0);
+      S.px += m*460*dt;
+    }
+    if(S.turboActive){
+      S.px += S.turboDir*900*dt;
+      if(S.time%0.05<dt){
+        S.particles.push({x:S.px,y:S.py+20,vx:0,vy:200,life:.3,max:.3,c:'#5DCAA5',r:3});
+      }
+    }
+    S.px = Math.max(30, Math.min(W-30, S.px));
+
+    // Turbo activo termina
+    if(S.turboActive){
+      S.turbo -= dt*0.8;
+      if(S.turbo<=0.3) S.turboActive=false;
+    } else if(S.turboCd<=0){
+      S.turbo = Math.min(1, S.turbo + dt*0.28);
+    }
+
+    // Auto-fire
+    if(S.fireCd<=0 && !S.win && !S.lose){
+      S.fireCd = FIRE_INTERVAL;
+      S.playerShots.push({x:S.px, y:S.py-30, vx:0, vy:-620, r:7, dmg:2*S.dmgMult});
+    }
+
+    // Jefe: movimiento
+    S.bx += S.dir * (30 + S.phase*15) * dt;
+    if(S.bx < 60){ S.bx=60; S.dir=1 }
+    if(S.bx > W-60){ S.bx=W-60; S.dir=-1 }
+
+    // Fase por HP
+    const pct = S.hpBoss/BOSS_MAX_HP;
+    if(S.phase===1 && pct<=0.66){ S.phase=2; showBanner('FASE 2'); S.shake=1.2; try{ FX.beep(180,.4,'sawtooth',.22) }catch(e){} }
+    if(S.phase===2 && pct<=0.33){ S.phase=3; showBanner('FASE FINAL'); S.shake=1.4; try{ FX.beep(120,.5,'sawtooth',.25) }catch(e){} }
+
+    // Ataques del jefe
+    S.attackCd -= dt;
+    if(S.attackCd<=0 && !S.win && !S.lose){
+      const r = Math.random();
+      if(S.phase===1){
+        spawnFan(3, 200, '#f06ca9');
+        S.attackCd = 1.5;
+      } else if(S.phase===2){
+        if(r<0.55){ spawnFan(5, 220, '#9d4bd0') }
+        else { spawnLaser(S.bx) }
+        S.attackCd = 1.1;
+      } else {
+        if(r<0.35){ spawnFan(7, 240, '#ff4d6d') }
+        else if(r<0.6){ spawnHoming() }
+        else if(r<0.8){ spawnRain() }
+        else { spawnLaser(S.bx-70); spawnLaser(S.bx+70) }
+        S.attackCd = 0.85;
+      }
+      try{ FX.beep(300,.1,'square',.07) }catch(e){}
+    }
+
+    // Proyectiles jugador
+    S.playerShots = S.playerShots.filter(p=>{
+      p.y += p.vy*dt; p.x += p.vx*dt;
+      if(Math.hypot(p.x-S.bx, p.y-S.by) < 55){
+        S.hpBoss -= p.dmg; S.bossInvuln = 0.06;
+        spawnParticles(p.x, p.y, '#ffe7f5', 5, 180);
+        try{ FX.beep(880,.05,'sine',.06) }catch(e){}
+        return false;
+      }
+      return p.y > -30;
+    });
+    S.bossInvuln = Math.max(0, S.bossInvuln - dt);
+
+    // Proyectiles enemigos
+    S.enemyShots = S.enemyShots.filter(p=>{
+      if(p.homing){
+        const dx = S.px-p.x, dy = S.py-p.y, d = Math.hypot(dx,dy)||1;
+        p.vx += dx/d * 55*dt; p.vy += dy/d * 55*dt;
+        p.vx *= 0.995; p.vy *= 0.995;
+      }
+      p.x += p.vx*dt; p.y += p.vy*dt;
+      if(Math.hypot(p.x-S.px, p.y-S.py) < p.r+22){
+        damagePlayer(p.x, p.y);
+        return false;
+      }
+      return p.y < H+40 && p.x > -40 && p.x < W+40;
+    });
+
+    // Láseres
+    S.lasers = S.lasers.filter(l=>{
+      l.warn = Math.max(0, l.warn - dt);
+      if(l.warn<=0){
+        l.life -= dt;
+        if(Math.abs(S.px - l.x) < l.w/2 + 18){
+          damagePlayer(l.x, S.py);
+          return false;
+        }
+      }
+      return l.life > 0;
+    });
+
+    // Power-ups
+    if(S.powerupCd<=0 && !S.win && !S.lose){
+      S.powerupCd = POWERUP_INTERVAL + Math.random()*2;
+      const r = Math.random();
+      const k = r<0.45?'berry' : r<0.7?'star' : r<0.9?'shield' : 'heart';
+      S.powerups.push({x:60+Math.random()*(W-120), y:-30, vy:130, r:18, k});
+    }
+    S.powerups = S.powerups.filter(p=>{
+      p.y += p.vy*dt;
+      if(Math.hypot(p.x-S.px, p.y-S.py) < p.r+22){
+        if(p.k==='berry'){ S.hp = Math.min(PLAYER_MAX_HP, S.hp+1); S.face='lotso-amor'; S.faceT=0.7; S.score+=15 }
+        else if(p.k==='star'){ S.dmgMult=2; S.dmgMultT=6; S.face='lotso-risa'; S.faceT=0.7; S.score+=20 }
+        else if(p.k==='shield'){ S.shield=4; S.score+=15 }
+        else if(p.k==='heart'){ S.hp = Math.min(PLAYER_MAX_HP, S.hp+2); S.face='lotso-amor'; S.faceT=0.7; S.score+=25 }
+        spawnParticles(p.x, p.y, '#ffe7f5', 12, 220);
+        try{ FX.berry() }catch(e){}
+        return false;
+      }
+      return p.y < H+40;
+    });
+
+    // Partículas
+    S.particles = S.particles.filter(p=>{
+      p.x += p.vx*dt; p.y += p.vy*dt;
+      p.vy += 300*dt; p.life -= dt;
+      return p.life > 0;
+    });
+
+    // Fin de partida
+    if(S.hpBoss <= 0 && !S.win){ S.hpBoss=0; S.win=true; S.running=false; }
+    if(S.hp <= 0 && !S.lose){ S.hp=0; S.lose=true; S.running=false; }
+
+    updHUD();
+  }
+
+  function damagePlayer(x,y){
+    if(S.invuln>0) return;
+    if(S.shield>0){ S.shield=0; S.invuln=0.6; spawnParticles(x,y,'#7fd1ff',16,260); try{ FX.beep(440,.2,'triangle',.18) }catch(e){}; S.shake=0.6; return }
+    S.hp--; S.invuln = INVULN_TIME; S.shake=1.2; S.hurtFlash=1;
+    S.combo = 0;
+    S.face='lotso-zzz'; S.faceT=0.6;
+    spawnParticles(x,y,'#ff4d6d', 18, 280);
+    try{ FX.beep(140,.3,'sawtooth',.25) }catch(e){}
+    if(navigator.vibrate) try{ navigator.vibrate(60) }catch(e){}
+  }
+
+  /* --- Dibujo --- */
+  function draw(){
+    const sx = (Math.random()-.5)*S.shake*16;
+    const sy = (Math.random()-.5)*S.shake*16;
+
+    // Fondo
+    const g = ctx.createRadialGradient(W/2, H*0.3, 20, W/2, H*0.3, H*0.9);
+    g.addColorStop(0, '#3a1d5c'); g.addColorStop(0.5, '#160d2b'); g.addColorStop(1, '#05070f');
+    ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+
+    // Estrellas
+    for(let i=0;i<70;i++){
+      const x=(i*137.5 + S.time*4)%W;
+      const y=(i*91.3 + S.time*8)%H;
+      const a=0.3+0.4*Math.sin(S.time*1.5+i);
+      ctx.fillStyle = 'rgba(255,255,255,'+a+')';
+      ctx.fillRect(x, y, 1.6, 1.6);
+    }
+
+    ctx.save();
+    ctx.translate(sx, sy);
+
+    // Jefe
+    const by = S.by + Math.sin(S.bob)*8;
+    const bx = S.bx;
+    // Halo
+    const halo = ctx.createRadialGradient(bx, by, 10, bx, by, 120);
+    const haloColor = S.phase===3 ? 'rgba(255,77,109,' : S.phase===2 ? 'rgba(157,75,208,' : 'rgba(240,108,169,';
+    halo.addColorStop(0, haloColor+'0.65)');
+    halo.addColorStop(1, haloColor+'0)');
+    ctx.fillStyle = halo;
+    ctx.beginPath(); ctx.arc(bx, by, 120, 0, 7); ctx.fill();
+
+    // Anillo giratorio
+    ctx.save();
+    ctx.translate(bx, by);
+    ctx.rotate(S.time*0.4);
+    for(let i=0;i<3;i++){
+      ctx.strokeStyle = haloColor+'0.35)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(0,0, 75+i*15, i*2, i*2+2.2);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Tentáculos
+    ctx.strokeStyle = haloColor+'0.6)';
+    ctx.lineWidth = 4;
+    for(let i=0;i<8;i++){
+      const a = S.time*0.7 + i*Math.PI/4;
+      ctx.beginPath();
+      ctx.moveTo(bx+Math.cos(a)*55, by+Math.sin(a)*40);
+      ctx.quadraticCurveTo(
+        bx+Math.cos(a+0.3)*75, by+Math.sin(a+0.3)*60,
+        bx+Math.cos(a+0.6)*85, by+Math.sin(a+0.6)*75
+      );
+      ctx.stroke();
+    }
+
+    // Ojo
+    ctx.fillStyle = '#1a0f2e';
+    ctx.beginPath(); ctx.ellipse(bx, by, 58, 44, 0, 0, 7); ctx.fill();
+    ctx.strokeStyle = S.phase===3 ? '#ff4d6d' : S.phase===2 ? '#9d4bd0' : '#d4537e';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Pupila (sigue al jugador)
+    const dx = S.px - bx, dy = S.py - by, d = Math.hypot(dx,dy)||1;
+    const px = bx + (dx/d)*18, py = by + (dy/d)*14;
+    const pupilR = 20 + S.phase*3;
+    const pupG = ctx.createRadialGradient(px-6, py-6, 2, px, py, pupilR);
+    pupG.addColorStop(0, '#ffb9e6');
+    pupG.addColorStop(0.55, S.phase===3?'#ff4d6d':'#d4537e');
+    pupG.addColorStop(1, '#5a1a3a');
+    ctx.fillStyle = pupG;
+    ctx.beginPath(); ctx.arc(px, py, pupilR, 0, 7); ctx.fill();
+    ctx.fillStyle = '#000';
+    ctx.beginPath(); ctx.arc(px, py, pupilR*0.55, 0, 7); ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.arc(px-pupilR*0.35, py-pupilR*0.35, pupilR*0.22, 0, 7); ctx.fill();
+
+    // Láseres
+    S.lasers.forEach(l=>{
+      if(l.warn>0){
+        ctx.fillStyle = 'rgba(255,77,109,'+(0.18+0.28*Math.sin(S.time*32))+')';
+        ctx.fillRect(l.x-l.w/2, 0, l.w, H);
+      } else {
+        ctx.fillStyle = l.c;
+        ctx.fillRect(l.x-l.w/2, 0, l.w, H);
+        ctx.fillStyle = 'rgba(255,255,255,0.7)';
+        ctx.fillRect(l.x-l.w/4, 0, l.w/2, H);
+        ctx.fillStyle = 'rgba(255,255,255,0.35)';
+        ctx.fillRect(l.x-l.w*0.7, 0, l.w*1.4, H);
+      }
+    });
+
+    // Proyectiles enemigos
+    S.enemyShots.forEach(p=>{
+      ctx.fillStyle = p.c;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.55)';
+      ctx.beginPath(); ctx.arc(p.x-p.r*0.3, p.y-p.r*0.3, p.r*0.4, 0, 7); ctx.fill();
+    });
+
+    // Proyectiles jugador (fresas)
+    S.playerShots.forEach(p=>{
+      ctx.font = '16px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('🍓', p.x, p.y);
+    });
+
+    // Power-ups
+    S.powerups.forEach(p=>{
+      const emoji = p.k==='berry'?'🍓':p.k==='star'?'⭐':p.k==='shield'?'🛡️':'💗';
+      const pulse = 1 + Math.sin(S.time*8)*0.1;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.scale(pulse, pulse);
+      ctx.font = '26px sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.shadowColor = '#ffe7f5'; ctx.shadowBlur = 15;
+      ctx.fillText(emoji, 0, 0);
+      ctx.restore();
+    });
+
+    // Partículas
+    S.particles.forEach(p=>{
+      ctx.globalAlpha = Math.max(0, p.life/p.max);
+      ctx.fillStyle = p.c;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+
+    // Jugador (Lotso)
+    if(S.invuln>0 && Math.floor(S.time*20)%2===0){} // parpadeo
+    else {
+      const img = IMG[S.face] && IMG[S.face].complete && IMG[S.face].naturalWidth ? IMG[S.face] : IMG['lotso-1'];
+      const pw = 110, ph = pw*1.17;
+      if(img && img.complete && img.naturalWidth){
+        ctx.drawImage(img, S.px - pw/2, S.py - ph/2, pw, ph);
+      } else {
+        ctx.fillStyle = '#d4537e';
+        ctx.beginPath(); ctx.arc(S.px, S.py, 25, 0, 7); ctx.fill();
+      }
+    }
+
+    // Aura de escudo
+    if(S.shield>0){
+      ctx.strokeStyle = 'rgba(127,209,255,'+(0.5+0.35*Math.sin(S.time*10))+')';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(S.px, S.py, 42, 0, 7); ctx.stroke();
+    }
+    // Aura turbo
+    if(S.turboActive){
+      ctx.strokeStyle = 'rgba(93,202,165,'+(0.6+0.3*Math.sin(S.time*20))+')';
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(S.px, S.py, 48, 0, 7); ctx.stroke();
+    }
+
+    ctx.restore();
+
+    // Flash daño
+    if(S.hurtFlash>0){
+      ctx.fillStyle = 'rgba(220,60,90,'+S.hurtFlash*0.35+')';
+      ctx.fillRect(0,0,W,H);
+    }
+  }
+
+  /* --- Loop --- */
+  let last = performance.now();
+  function loop(n){
+    if(!S.running || !$('mg').classList.contains('on')) return;
+    const dt = Math.min(0.05, (n-last)/1000);
+    last = n;
+    update(dt);
+    draw();
+    if(S.win){ return bossWin(S); }
+    if(S.lose){ return bossLose(S); }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+}
+
+/* ---------- VICTORIA ---------- */
+function bossWin(S){
+  LS.s('r_boss','1');
+  const score = S ? S.score : 0;
+  const best = Math.max(score, +LS.g('r_bossBest','0')||0);
+  LS.s('r_bossBest', String(best));
+  try{ FX.berry(); FX.scan(); }catch(e){}
+  const carta = `Mi niña:\n\nLo logramos. El Vigía cayó y los planetas están a salvo.\n\nPero lo más importante no es la victoria: es que tú estabas ahí, peleando conmigo, esquivando cada láser y sin rendirte. Así eres tú: valiente, incluso cuando el miedo aprieta.\n\nGracias por ser mi compañera en cada batalla. Esta carta es tuya.\n\n— Lotso 🍓`;
+  const b = $('mgb');
+  b.innerHTML = `
+    <div class="boss-win">
+      <img src="lotso-amor.png" alt="Lotso">
+      <div class="win-seal">VICTORIA</div>
+      <h2>¡Venciste al Vigía!</h2>
+      <p>Puntuación: <b>${score}</b> · Récord: <b>${best}</b></p>
+      <p>Los planetas están a salvo. Lotso te mira con orgullo.</p>
+      <button class="boss-letter-btn" id="bossLetter" >💌 Leer carta de Lotso</button>
+      <button class="secondary" id="bossAgain" style="margin-top:8px;width:min(100%,290px)" >🔁 Jugar otra vez</button>
+    </div>`;
+  $('bossLetter').onclick = ()=>{
+    const t=$('ltt'), x=$('ltx'), l=$('lt');
+    if(t&&x&&l){ t.textContent='Carta de Lotso'; x.textContent=carta; l.classList.add('on') }
+  };
+  $('bossAgain').onclick = mg4;
+  try{ badgeCheck() }catch(e){}
+  try{ confetti() }catch(e){}
+}
+
+/* ---------- DERROTA ---------- */
+function bossLose(S){
+  const score = S ? S.score : 0;
+  const best = Math.max(score, +LS.g('r_bossBest','0')||0);
+  LS.s('r_bossBest', String(best));
+  try{ FX.beep(180,.6,'sawtooth',.2) }catch(e){}
+  const b = $('mgb');
+  b.innerHTML = `
+    <div class="boss-win" style="background:radial-gradient(circle at 50% 20%,#2a1b3f,#150a24,#05070f);color:#f4dff7">
+      <img src="lotso-zzz.png" alt="Lotso" style="filter:drop-shadow(0 10px 15px #000)">
+      <div class="win-seal" style="color:#f06ca9">DERROTA</div>
+      <h2 style="color:#f06ca9">El Vigía te venció</h2>
+      <p>Puntuación: <b>${score}</b> · Récord: <b>${best}</b></p>
+      <p>Pero Lotso te levanta: "No pasa nada, mi niña. Los héroes también caen. ¿Lo intentamos otra vez?"</p>
+      <button class="boss-letter-btn" id="bossRetry" >⚔️ Reintentar</button>
+    </div>`;
+  $('bossRetry').onclick = mg4;
+}
+/* ---------- Reemplazo del botón y de la función ---------- */
+window.mg4 = mg4;
+function bind(){
+  const btn = document.getElementById('mg4');
+  if(btn) btn.onclick = ()=> mg4();
+}
+if(document.readyState !== 'loading') bind();
+else document.addEventListener('DOMContentLoaded', bind);
+
+})();
+
+</script>
 </body></html>
