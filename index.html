@@ -794,7 +794,7 @@ function mg4(){ const b=$('mgb'); $('mgs').textContent=''; if(!document.getEleme
  }
 }
 
-$('mg1').onclick=()=>openMg('🍓 Atrapa fresas',mg1); $('mg2').onclick=()=>openMg('🧸 Memoria',mg2); $('mg3').onclick=()=>openMg('💭 ¿Cuánto me conoces?',mg3); $('mg4').onclick=()=>openMg('👁️ El Vigía del Vacío',mg4);
+$('mg1').onclick=()=>openMg('🍓 Atrapa fresas',mg1); $('mg2').onclick=()=>openMg('🧸 Memoria',mg2); $('mg3').onclick=()=>openMg('💭 ¿Cuánto me conoces?',mg3); $('mg4').onclick=()=>openMg('👁️ El Vigía del Vacío',window.mg4);
 for(let i=0;i<14;i++){ const s=document.createElement('span'); s.className='fl'; s.textContent=['🍓','💗','✨'][i%3]; s.style.left=Math.random()*94+'%'; s.style.animationDelay=(Math.random()*7)+'s'; s.style.animationDuration=(6+Math.random()*4)+'s'; $('gate').appendChild(s) }
 $('gok').onclick=enter; ['gn','gp'].forEach(i=>$(i).addEventListener('keydown',e=>{ if(e.key==='Enter') enter() }));
 go('inicio');
