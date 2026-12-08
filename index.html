@@ -470,6 +470,14 @@ header h1{font-style:italic;font-weight:400;font-size:2.1rem;margin:16px 0 4px;b
 .hm-card .controls button:active{background:#ffe3ef;transform:scale(.96)}
 header .sub{font-size:.95rem;text-wrap:balance}
 @media(prefers-reduced-motion:reduce){.hh-logo:before,.ct-heart{animation:none}}
+
+/* ===== Cartas: exploración y detalles ===== */
+.cx-search{display:flex;align-items:center;gap:8px;margin:16px 0 10px;padding:0 12px;border:1.5px solid #f3d0df;border-radius:16px;background:#fff;box-shadow:0 4px 12px #b65a8010;color:#c06b91}
+.cx-search>span{font-size:1.5rem;line-height:1}.cx-search input{flex:1;min-width:0;padding:12px 0;border:0;outline:0;background:transparent;color:#75465d;font:inherit}.cx-search input::placeholder{color:#bd9aaa}.cx-search button{width:30px;height:30px;padding:0;background:#fbe4ee;color:#a05c7d;font-size:1.2rem;line-height:1}
+.cx-filters{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 8px;scrollbar-width:none}.cx-filters::-webkit-scrollbar{display:none}.cx-filters button{flex:none;padding:8px 12px;background:#fff;color:#a05c7d;border:1px solid #f3d0df;font-size:.78rem}.cx-filters button.on{background:linear-gradient(135deg,#e0689a,#c4457a);color:#fff;border-color:transparent;box-shadow:0 4px 10px #c4457a33}
+.cx-results{margin:0 4px 8px;color:#a17b8e;font-size:.75rem;min-height:1em}.cx-item .cx-open{flex:1;min-width:0;display:flex;align-items:center;gap:13px;padding:0;background:transparent;color:#75465d;text-align:left;font:inherit}.cx-item .cx-open .cx-tx{flex:1}.cx-item{transition:transform .18s,box-shadow .18s,border-color .18s}.cx-item:hover{transform:translateY(-1px);box-shadow:0 7px 16px #b65a8020}.cx-item .cx-heart{flex:none;width:34px;height:34px;padding:0;background:transparent;color:#d3a8ba;font-size:1.1rem}.cx-item .cx-heart.on{color:#df4e85}.cx-item .cx-heart:active{transform:scale(1.18)}.cx-empty{padding:20px 14px;border:1px dashed #f0cade;border-radius:18px;text-align:center;color:#a17b8e;background:#fff9fc;font-size:.88rem;line-height:1.5}.cx-letter-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}.cx-letter-actions button{font-size:.83rem;padding:10px 13px}.cx-letter-actions #ltc{background:linear-gradient(135deg,#e0688f,#c4457a)}#cxFeedback{min-height:1em;color:#a05c7d}
+@media(prefers-reduced-motion:reduce){.cx-item{transition:none}}
+
 </style>
 </head>
 <body>
@@ -540,7 +548,7 @@ header .sub{font-size:.95rem;text-wrap:balance}
   <audio id="audio" preload="metadata" playsinline></audio>
 </section>
 </div>
-<div class="room" id="r-cartas"><section class="panel cx"><div class="cx-head"><span class="music-kicker">DE LOTSO PARA TI</span><h2>Cartas de Lotso</h2><p>Ábrelas cuando las necesites 💌</p><div class="cx-prog"><div class="cx-bar"><i id="cxBar"></i></div><span id="cxTxt"></span></div></div><button type="button" class="cx-surp" id="csorp"><span class="cx-dice">🎲</span><span class="cx-st2"><b>Carta sorpresa</b><small>Una al azar, elegida por Lotso</small></span></button><div id="cartas"></div></section></div>
+<div class="room" id="r-cartas"><section class="panel cx"><div class="cx-head"><span class="music-kicker">DE LOTSO PARA TI</span><h2>Cartas de Lotso</h2><p>Unas palabras para cada momento 💌</p><div class="cx-prog"><div class="cx-bar"><i id="cxBar"></i></div><span id="cxTxt"></span></div></div><button type="button" class="cx-surp" id="csorp"><span class="cx-dice">🎲</span><span class="cx-st2"><b>Elige por mí, Lotso</b><small>Una carta al azar, sin repetir la última ✨</small></span></button><label class="cx-search"><span aria-hidden="true">⌕</span><input id="cxSearch" type="search" placeholder="Buscar una carta…" autocomplete="off" aria-label="Buscar cartas"><button type="button" id="cxClear" aria-label="Borrar búsqueda">×</button></label><div class="cx-filters" id="cxFilters" role="group" aria-label="Filtrar cartas"><button type="button" class="on" data-filter="all">Todas</button><button type="button" data-filter="comfort">Apapacho</button><button type="button" data-filter="joy">Para sonreír</button><button type="button" data-filter="special">Especiales</button><button type="button" data-filter="fav">♥ Favoritas</button></div><p class="cx-results" id="cxResults" aria-live="polite"></p><div id="cartas"></div></section></div>
 <div class="room" id="r-recuerdos"><button type="button" class="gx-launch" id="gxOpen"><span class="gx-launch-ic">🌌</span><span class="gx-launch-tx"><small>NUESTRA</small><b>Galaxia de recuerdos</b><span>Nuestros videos girando entre las estrellas ✨</span></span></button><section class="panel rc"><div class="rc-head"><span class="music-kicker">RECUERDOS</span><h2>Nuestra historia</h2></div><div class="rc-tl" id="mem"></div>
 <details class="rc-add"><summary><span>＋</span>Agregar recuerdo</summary><div class="rc-form"><input id="mt" placeholder="Título"><input type="date" id="md"><textarea id="mx" placeholder="¿Qué pasó?"></textarea><button id="msv">Guardar recuerdo</button></div></details><small class="rc-note">Las fotos se agregarán más adelante.</small></section>
 <section class="panel rc"><div class="rc-head"><span class="music-kicker">PARA EL FUTURO</span><h2>Cápsula del tiempo</h2><p>Escribe un mensaje y elige cuándo se abrirá.</p></div>
@@ -560,7 +568,7 @@ header .sub{font-size:.95rem;text-wrap:balance}
 <nav id="nav"><button data-r="inicio"><i>🏠</i>Inicio</button><button data-r="musica"><i>🎵</i>Música</button><button data-r="cartas"><i>💌</i>Cartas</button><button data-r="recuerdos"><i>📸</i>Recuerdos</button><button data-r="juegos"><i>🚀</i>Juegos</button></nav>
 <div id="mini"><img class="mp-a" src="lotso-1.png" alt=""><img class="mp-b" src="lotso-2.png" alt=""></div><div id="mbub"></div>
 <div id="mg"><div id="mgh"><b id="mgt"></b><span id="mgs"></span><button class="secondary" id="mgx">Salir</button></div><div id="mgb"></div></div>
-<div class="ov" id="lt"><div><h3 id="ltt"></h3><p id="ltx"></p><button id="ltc">Cerrar</button></div></div>
+<div class="ov" id="lt"><div><h3 id="ltt"></h3><p id="ltx"></p><div class="cx-letter-actions"><button type="button" class="secondary" id="cxCopy">Copiar carta</button><button type="button" class="secondary" id="cxShare">Compartir</button><button type="button" id="ltc">Cerrar 💗</button></div><small id="cxFeedback" aria-live="polite"></small></div></div>
 <div class="ov" id="sh"><div><h2>Ajustes</h2>
 <h3>Lotso</h3><label class="row">Voz de Lotso <input type="checkbox" id="sv" class="sw"></label>
 <label class="row">Volumen de su voz <input type="range" id="svv" min="0" max="1" step=".05"></label>
@@ -903,31 +911,46 @@ const CARTAS=[
 {t:'Tu cumpleaños',u:()=>{ const n=new Date(); return n.getMonth()===2&&n.getDate()===2?null:nextMD(3,2) },x:`¡Feliz cumpleaños, mi niña hermosa!\n\nHoy es tu día, y el mundo entero debería parar a cantarte. Como no puede, lo hago yo, a mi manera: ¡Feliz cumpleaños, preciosa!\n\nQuiero que hoy te sientas la persona más querida del universo, porque lo eres. Que te rías mucho, que te consientan, que comas pastel y que no te preocupes por nada.\n\nGracias por existir, por hacer mejor la vida de quienes te rodean y por dejarme ser parte de la tuya. Deseo que este nuevo año te traiga cosas lindas, sorpresas buenas y mucho amor.\n\nTe quiero, mi princesa. Disfruta tu día.\n\n— Lotso 🎂🍓`}];
 const rd=()=>{ try{ return JSON.parse(LS.g('r_read','[]')) }catch(e){ return [] } };
 const fdate=d=>d.toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'});
-function openCarta(i){ const c=CARTAS[i], u=c.u&&c.u(); if(u){ $('ltt').textContent='🔒 '+c.t; $('ltx').textContent='Esta carta se abre el '+fdate(u)+'.\n\nFaltan '+dleft(u)+' días. Aguanta un poquito, mi niña.'; $('lt').classList.add('on'); return } $('ltt').textContent=c.t; $('ltx').textContent=c.x; $('lt').classList.add('on'); const r=rd(); if(!r.includes(i)){ r.push(i); LS.s('r_read',JSON.stringify(r)) } cartasUI(); badgeCheck() }
+function openCarta(i){ const c=CARTAS[i], u=c.u&&c.u(); cxCurrent=i; $('cxFeedback').textContent=''; $('cxCopy').style.display=u?'none':''; $('cxShare').style.display=u?'none':''; if(u){ $('ltt').textContent='🔒 '+c.t; $('ltx').textContent='Esta carta se abre el '+fdate(u)+'.\n\nFaltan '+dleft(u)+' días. Aguanta un poquito, mi niña.'; $('lt').classList.add('on'); return } $('ltt').textContent=c.t; $('ltx').textContent=c.x; $('lt').classList.add('on'); const r=rd(); if(!r.includes(i)){ r.push(i); LS.s('r_read',JSON.stringify(r)) } cartasUI(); badgeCheck() }
 function cEmo(t){ return /triste/i.test(t)?'🫂':/extra/i.test(t)?'🌙':/dormir/i.test(t)?'😴':/abrazo/i.test(t)?'🤗':/dudes/i.test(t)?'💪':/mal d/i.test(t)?'🌈':/reír/i.test(t)?'😂':/enojada/i.test(t)?'😤':/feliz/i.test(t)?'🥰':/mesiversario/i.test(t)?'💗':/100/.test(t)?'💯':/cumple/i.test(t)?'🎂':'💌' }
+let cxFilter='all', cxQuery='', cxCurrent=-1, cxFeedbackTimer;
+const cxFavs=()=>{try{return new Set(JSON.parse(LS.g('r_cxfav','[]')))}catch(e){return new Set()}};
+function cartaTipo(t){ if(/mesiversario|100 días|cumpleaños/i.test(t)) return 'special'; if(/reír|feliz/i.test(t)) return 'joy'; return 'comfort' }
+function toggleCartaFav(i){ const f=cxFavs(); f.has(i)?f.delete(i):f.add(i); LS.s('r_cxfav',JSON.stringify([...f])); cartasUI() }
 function cartasUI(){
-  const box=$('cartas'); box.innerHTML=''; const r=rd(); let open=0, read=0;
-  const mk=(c,i)=>{
-    const u=c.u&&c.u(), done=r.includes(i);
-    const b=document.createElement('button'); b.type='button'; b.className='cx-item'+(u?' lock':done?' done':' new');
-    const ic=document.createElement('span'); ic.className='cx-ic'; ic.textContent=u?'🔒':cEmo(c.t);
-    const tx=document.createElement('span'); tx.className='cx-tx';
-    const k=document.createElement('small'); k.textContent=u?'SE ABRE EL '+fdate(u).toUpperCase():done?'LEÍDA':'ÁBRELA';
-    const h=document.createElement('b'); h.textContent=c.t; tx.append(k,h);
-    const st=document.createElement('span'); st.className='cx-st'; st.textContent=u?'Faltan '+dleft(u)+' d':done?'✓':'Nueva';
-    b.append(ic,tx,st); b.onclick=()=>openCarta(i);
-    if(!u){ open++; if(done) read++ }
-    return b;
-  };
-  const sec=(t)=>{ const h=document.createElement('h3'); h.className='cx-sec'; h.textContent=t; box.appendChild(h) };
-  sec('Para cuando lo necesites');
-  CARTAS.forEach((c,i)=>{ if(!c.u) box.appendChild(mk(c,i)) });
-  if(CARTAS.some(c=>c.u)){ sec('Con fecha especial'); CARTAS.forEach((c,i)=>{ if(c.u) box.appendChild(mk(c,i)) }) }
-  const bar=$('cxBar'), txt=$('cxTxt');
-  if(bar) bar.style.width=(open?read/open*100:0)+'%';
-  if(txt) txt.textContent=read+' de '+open+' leídas';
+  const box=$('cartas'); box.innerHTML=''; const r=rd(), fav=cxFavs(); let open=0,read=0,shown=0;
+  CARTAS.forEach((c,i)=>{if(!(c.u&&c.u())){open++;if(r.includes(i))read++}});
+  const sec=(t)=>{const h=document.createElement('h3');h.className='cx-sec';h.textContent=t;box.appendChild(h)};
+  let section='';
+  CARTAS.forEach((c,i)=>{
+    const u=c.u&&c.u(),done=r.includes(i),type=cartaTipo(c.t);
+    if(cxFilter==='fav'&&!fav.has(i))return;
+    if(cxFilter==='special'&&type!=='special')return;
+    if(cxFilter==='comfort'&&type!=='comfort')return;
+    if(cxFilter==='joy'&&type!=='joy')return;
+    if(cxQuery&&!((c.t+' '+c.x).toLocaleLowerCase('es').includes(cxQuery)))return;
+    const group=c.u?'Con fecha especial':type==='joy'?'Para compartir alegría':'Para cuando lo necesites';
+    if(group!==section){section=group;sec(group)} shown++;
+    const b=document.createElement('div'); b.className='cx-item'+(u?' lock':done?' done':' new');
+    const openBtn=document.createElement('button');openBtn.type='button';openBtn.className='cx-open';openBtn.setAttribute('aria-label',(u?'Ver fecha de apertura: ':'Abrir carta: ')+c.t);
+    const ic=document.createElement('span');ic.className='cx-ic';ic.textContent=u?'🔒':cEmo(c.t);
+    const tx=document.createElement('span');tx.className='cx-tx';
+    const k=document.createElement('small');k.textContent=u?'SE ABRE EL '+fdate(u).toUpperCase():done?'LEÍDA':'ÁBRELA';
+    const h=document.createElement('b');h.textContent=c.t;tx.append(k,h);
+    const st=document.createElement('span');st.className='cx-st';st.textContent=u?'Faltan '+dleft(u)+' d':done?'✓':'Nueva';openBtn.append(ic,tx,st);openBtn.onclick=()=>openCarta(i);
+    const heart=document.createElement('button');heart.type='button';heart.className='cx-heart'+(fav.has(i)?' on':'');heart.textContent=fav.has(i)?'♥':'♡';heart.setAttribute('aria-label',fav.has(i)?'Quitar de favoritas':'Guardar en favoritas');heart.setAttribute('aria-pressed',String(fav.has(i)));heart.onclick=()=>toggleCartaFav(i);
+    b.append(openBtn,heart);box.appendChild(b);
+  });
+  if(!shown){const empty=document.createElement('div');empty.className='cx-empty';empty.textContent=cxFilter==='fav'?'Aún no guardaste cartas favoritas. Toca el corazón de una carta para tenerla a mano.':'No encontré cartas con esa búsqueda. Prueba con otra palabra 💌';box.appendChild(empty)}
+  const bar=$('cxBar'),txt=$('cxTxt');if(bar)bar.style.width=(open?read/open*100:0)+'%';if(txt)txt.textContent=read+' de '+open+' leídas';
+  const results=$('cxResults');if(results)results.textContent=shown+' '+(shown===1?'carta':'cartas')+(cxFilter==='fav'?' favoritas':'');
 }
-$('csorp').onclick=()=>{ const ok=CARTAS.map((c,i)=>i).filter(i=>!(CARTAS[i].u&&CARTAS[i].u())); openCarta(ok[Math.floor(Math.random()*ok.length)]) };
+$('cxSearch').addEventListener('input',e=>{cxQuery=e.target.value.trim().toLocaleLowerCase('es');cartasUI()});
+$('cxClear').onclick=()=>{$('cxSearch').value='';cxQuery='';cartasUI();$('cxSearch').focus()};
+document.querySelectorAll('#cxFilters button').forEach(b=>b.onclick=()=>{cxFilter=b.dataset.filter;document.querySelectorAll('#cxFilters button').forEach(x=>x.classList.toggle('on',x===b));cartasUI()});
+$('cxCopy').onclick=async()=>{const text=$('ltt').textContent+'\n\n'+$('ltx').textContent;try{await navigator.clipboard.writeText(text);$('cxFeedback').textContent='Carta copiada con mucho cariño 💌'}catch(e){$('cxFeedback').textContent='No se pudo copiar automáticamente en este navegador.'}clearTimeout(cxFeedbackTimer);cxFeedbackTimer=setTimeout(()=>$('cxFeedback').textContent='',2800)};
+$('cxShare').onclick=async()=>{const text=$('ltt').textContent+'\n\n'+$('ltx').textContent;try{if(navigator.share)await navigator.share({title:$('ltt').textContent,text});else{await navigator.clipboard.writeText(text);$('cxFeedback').textContent='Copiada: ya puedes pegarla para compartir 💌'}}catch(e){if(e.name!=='AbortError')$('cxFeedback').textContent='No se pudo compartir desde este dispositivo.'}clearTimeout(cxFeedbackTimer);cxFeedbackTimer=setTimeout(()=>$('cxFeedback').textContent='',2800)};
+$('csorp').onclick=()=>{ const ok=CARTAS.map((c,i)=>i).filter(i=>!(CARTAS[i].u&&CARTAS[i].u())); if(ok.length>1){const last=+LS.g('r_cxlast','-1');const alt=ok.filter(i=>i!==last);if(alt.length)ok.splice(0,ok.length,...alt)} if(!ok.length)return;const i=ok[Math.floor(Math.random()*ok.length)];LS.s('r_cxlast',String(i));openCarta(i) };
 function counter(){ const n=new Date(), s=new Date(2026,8,14), d=Math.floor((new Date(n.getFullYear(),n.getMonth(),n.getDate())-s)/864e5);
   if(d<0){ $('count').textContent='Falta poco para empezar 💗'; return }
   let m=(n.getFullYear()-2026)*12+n.getMonth()-8, dd=n.getDate()-14; if(dd<0){ m--; dd+=new Date(n.getFullYear(),n.getMonth(),0).getDate() }
