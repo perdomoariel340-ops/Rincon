@@ -1,0 +1,3756 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#3d2a44" />
+    <title>El jardín que crece contigo</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #2a2038; }
+      #jardin-root { height: 100%; min-height: 100dvh; }
+      #jardin-root {
+  --ink: #3d2a44;
+  --muted: #7a6484;
+  --cream: #fff8f6;
+  --rose: #f3b4c8;
+  --rose-deep: #c4536a;
+  --lav: #c9b6e4;
+  --lav-deep: #6d5488;
+  --line: rgba(61, 42, 68, 0.12);
+  --shadow: 0 12px 32px rgba(48, 24, 58, 0.16);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100dvh;
+  overflow: hidden;
+  color: var(--ink);
+  font-family: "Nunito", "Trebuchet MS", sans-serif;
+  background: #2a2038;
+}
+
+#jardin-root * { box-sizing: border-box; }
+
+#jardin-root [hidden] { display: none !important; }
+
+#jardin-root button,
+#jardin-root input { font-family: inherit; }
+
+#jardin-root button {
+  cursor: pointer;
+  border: 0;
+  color: var(--ink);
+  background: transparent;
+}
+
+#jardin-root button:focus-visible,
+#jardin-root input:focus-visible {
+  outline: 3px solid var(--lav-deep);
+  outline-offset: 2px;
+}
+
+#jardin-root .jg { position: absolute; inset: 0; }
+
+#jardin-root canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  display: block;
+}
+
+#jardin-root .jg-hud {
+  position: absolute;
+  z-index: 3;
+  top: calc(8px + env(safe-area-inset-top));
+  left: 8px;
+  right: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  pointer-events: none;
+}
+
+#jardin-root .jg-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+#jardin-root .jg-sub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+#jardin-root .jg-top > div:first-child,
+#jardin-root .jg-dew,
+#jardin-root .jg-iconbtn {
+  pointer-events: auto;
+  background: rgba(255, 248, 246, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+#jardin-root .jg-top > div:first-child {
+  border-radius: 18px;
+  padding: 8px 12px 9px;
+  min-width: 0;
+  flex: 1;
+}
+
+#jardin-root .jg-kicker {
+  margin: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lav-deep);
+  font-weight: 800;
+}
+
+#jardin-root .jg-name {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.05rem;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#jardin-root .jg-top-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+#jardin-root .jg-dew,
+#jardin-root .jg-iconbtn,
+#jardin-root .jg-clock {
+  margin: 0;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: rgba(255, 248, 246, 0.92);
+  box-shadow: var(--shadow);
+}
+
+#jardin-root .jg-iconbtn {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+#jardin-root .jg-iconbtn[aria-pressed="false"] {
+  background: var(--lav-deep);
+  color: #fffafb;
+}
+
+#jardin-root .jg-clock {
+  pointer-events: none;
+  flex: none;
+}
+
+#jardin-root .jg-places {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  flex: 1;
+  min-width: 0;
+  pointer-events: auto;
+  scrollbar-width: none;
+}
+
+#jardin-root .jg-places::-webkit-scrollbar { display: none; }
+
+#jardin-root .jg-chip,
+#jardin-root .jg-choice,
+#jardin-root .jg-quiet {
+  min-height: 44px;
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: rgba(255, 248, 246, 0.92);
+  box-shadow: var(--shadow);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+#jardin-root .jg-zoom,
+#jardin-root .jg-hint,
+#jardin-root .jg-tools,
+#jardin-root .jg-toasts,
+#jardin-root .jg-sheet,
+#jardin-root .jg-welcome {
+  position: absolute;
+  z-index: 3;
+}
+
+#jardin-root .jg-zoom {
+  right: 8px;
+  top: 46%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#jardin-root .jg-zoom button {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: rgba(255, 248, 246, 0.92);
+  box-shadow: var(--shadow);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--lav-deep);
+}
+
+#jardin-root .jg-hint {
+  left: 12px;
+  right: 68px;
+  bottom: calc(86px + env(safe-area-inset-bottom));
+  margin: 0;
+  text-align: center;
+  pointer-events: none;
+  color: var(--ink);
+  background: rgba(255, 248, 246, 0.88);
+  border-radius: 14px;
+  padding: 6px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+#jardin-root .jg-tools {
+  left: 50%;
+  bottom: calc(8px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(560px, calc(100% - 16px));
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  padding: 6px;
+  border-radius: 22px;
+  background: rgba(255, 248, 246, 0.92);
+  box-shadow: var(--shadow);
+}
+
+#jardin-root .jg-tool {
+  min-height: 56px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--lav-deep);
+}
+
+#jardin-root .jg-tool svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#jardin-root .jg-tool.is-on {
+  background: var(--rose-deep);
+  color: #fffafb;
+}
+
+#jardin-root .jg-toasts {
+  left: 12px;
+  right: 12px;
+  top: 42%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+#jardin-root .jg-toast {
+  margin: 0 auto;
+  max-width: 420px;
+  background: rgba(61, 42, 68, 0.92);
+  color: #fff8f6;
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+#jardin-root .jg-sheet {
+  inset: 0;
+  z-index: 5;
+  background: rgba(36, 20, 48, 0.38);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+#jardin-root .jg-panel {
+  width: min(720px, 100%);
+  max-height: min(78dvh, 720px);
+  overflow: auto;
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 26px 26px 0 0;
+  padding: 14px 14px calc(18px + env(safe-area-inset-bottom));
+  box-shadow: var(--shadow);
+}
+
+#jardin-root .jg-sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  background: var(--cream);
+  padding-bottom: 8px;
+}
+
+#jardin-root .jg-sheet-head h2,
+#jardin-root .jg-hero h2,
+#jardin-root h3 {
+  font-family: "Fraunces", Georgia, serif;
+  margin: 0;
+  font-weight: 560;
+  line-height: 1.15;
+}
+
+#jardin-root h3 {
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+#jardin-root .jg-primary {
+  background: var(--rose-deep);
+  color: #fffafb;
+  border-radius: 999px;
+  min-height: 48px;
+  padding: 12px 16px;
+  font-weight: 800;
+}
+
+#jardin-root .jg-small {
+  min-height: 44px;
+  padding: 8px 14px;
+}
+
+#jardin-root .jg-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#jardin-root .jg-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+  padding: 8px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  min-height: 112px;
+}
+
+#jardin-root .jg-card.is-on {
+  border-color: var(--rose-deep);
+  box-shadow: inset 0 0 0 1px var(--rose-deep);
+}
+
+#jardin-root .jg-card:disabled { opacity: 0.55; }
+
+#jardin-root .jg-card img {
+  width: 64px;
+  height: 72px;
+  object-fit: contain;
+  align-self: center;
+}
+
+#jardin-root .jg-card span,
+#jardin-root .jg-note,
+#jardin-root .jg-secret,
+#jardin-root .jg-section p {
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  margin: 0 0 6px;
+}
+
+#jardin-root .jg-section { margin-top: 14px; }
+
+#jardin-root .jg-mini,
+#jardin-root .jg-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#jardin-root .jg-mini span {
+  border-radius: 999px;
+  padding: 6px 10px;
+  background: #f3eaf6;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+#jardin-root .jg-mini span.is-on {
+  background: #f8d5e2;
+  color: var(--ink);
+}
+
+#jardin-root .jg-choice.is-on {
+  background: var(--lav-deep);
+  color: #fffafb;
+}
+
+#jardin-root .jg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 12px 0;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--lav-deep);
+}
+
+#jardin-root input {
+  font-size: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  padding: 12px 14px;
+  color: var(--ink);
+  background: #fff;
+  font-weight: 700;
+}
+
+#jardin-root .jg-quiet {
+  margin-top: 16px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--rose-deep);
+  padding-left: 0;
+}
+
+#jardin-root .jg-welcome {
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(42, 28, 56, 0.28);
+}
+
+#jardin-root .jg-hero {
+  width: min(420px, 100%);
+  background: rgba(255, 248, 246, 0.94);
+  border-radius: 28px;
+  padding: 22px 18px 18px;
+  box-shadow: var(--shadow);
+}
+
+#jardin-root .jg-hero h2 {
+  font-size: 1.7rem;
+  margin: 4px 0 8px;
+}
+
+#jardin-root .jg-hero p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+#jardin-root .jg-hero .jg-primary { width: 100%; }
+
+@media (min-width: 800px) {
+  #jardin-root .jg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #jardin-root .jg-name { font-size: 1.2rem; }
+}
+
+    </style>
+  </head>
+  <body>
+    <div id="jardin-root"></div>
+    <script>
+/* ===== data.js ===== */
+const WORLD = { w: 2400, h: 1700 };
+const SAVE_KEY = "nr-jardin-v1";
+
+const FOUNTAIN = { x: 1180, y: 800 };
+const POND = { x: 1760, y: 1220 };
+const GATE = { x: 1880, y: 500 };
+const BEAR = { x: 1860, y: 300 };
+const STONE = { x: 1040, y: 1510 };
+const LEAVES = { x: 640, y: 1220 };
+const BERRY = { x: 430, y: 1040 };
+const BIG_TREE = { x: 860, y: 310 };
+const ENTRANCE = { x: 1180, y: 1560 };
+
+const PATH = [
+  { x: 1180, y: 1600 },
+  { x: 1180, y: 1380 },
+  { x: 1100, y: 1180 },
+  { x: 1180, y: 1000 },
+  { x: 1180, y: 860 },
+];
+
+const FIREFLY_PATH = [
+  { x: 1180, y: 860 },
+  { x: 1420, y: 740 },
+  { x: 1640, y: 620 },
+  { x: 1880, y: 520 },
+];
+
+const TREES = [
+  { x: 250, y: 540, v: 0, s: 1.05 },
+  { x: 500, y: 340, v: 1, s: 0.86 },
+  { x: 860, y: 310, v: 2, s: 1.22 },
+  { x: 1460, y: 270, v: 0, s: 0.92 },
+  { x: 2160, y: 580, v: 1, s: 1 },
+  { x: 250, y: 1280, v: 0, s: 0.9 },
+  { x: 2140, y: 1040, v: 1, s: 0.84 },
+  { x: 2080, y: 340, v: 3, s: 1.08 },
+];
+
+const SLOTS = [
+  { id: "p1", kind: "plant", x: 960, y: 690 },
+  { id: "p2", kind: "plant", x: 1100, y: 610 },
+  { id: "p3", kind: "plant", x: 1280, y: 610 },
+  { id: "p4", kind: "plant", x: 1420, y: 710 },
+  { id: "p5", kind: "plant", x: 900, y: 860 },
+  { id: "p6", kind: "plant", x: 1060, y: 940 },
+  { id: "p7", kind: "plant", x: 1320, y: 940 },
+  { id: "p8", kind: "plant", x: 1480, y: 870 },
+  { id: "h1", kind: "plant", x: 350, y: 990 },
+  { id: "h2", kind: "plant", x: 500, y: 930 },
+  { id: "h3", kind: "plant", x: 330, y: 1130 },
+  { id: "h4", kind: "plant", x: 510, y: 1110 },
+  { id: "b1", kind: "plant", x: 680, y: 500 },
+  { id: "b2", kind: "plant", x: 1040, y: 450 },
+  { id: "b3", kind: "plant", x: 1280, y: 470 },
+  { id: "w1", kind: "plant", x: 1560, y: 1120 },
+  { id: "w2", kind: "plant", x: 1640, y: 1330 },
+  { id: "e1", kind: "plant", x: 980, y: 1360 },
+  { id: "e2", kind: "plant", x: 1380, y: 1360 },
+  { id: "d1", kind: "deco", x: 1080, y: 1200 },
+  { id: "d2", kind: "deco", x: 1320, y: 1100 },
+  { id: "d3", kind: "deco", x: 760, y: 1060 },
+  { id: "d4", kind: "deco", x: 1540, y: 1000 },
+  { id: "d5", kind: "deco", x: 600, y: 820 },
+  { id: "d6", kind: "deco", x: 1680, y: 900 },
+];
+
+const PLACES = [
+  { id: "entrada", name: "Entrada", x: 1180, y: 1460 },
+  { id: "pradera", name: "Pradera", x: 1160, y: 760 },
+  { id: "fuente", name: "Fuente", x: FOUNTAIN.x, y: FOUNTAIN.y },
+  { id: "fresas", name: "Fresas", x: 440, y: 1060 },
+  { id: "estanque", name: "Estanque", x: POND.x, y: POND.y },
+  { id: "seto", name: "Seto", x: GATE.x, y: GATE.y, secret: true },
+];
+
+const SPECIES = [
+  { id: "margarita", name: "Margarita", kind: "daisy", cost: 0, rule: "Desde el principio", petal: "#f6c3d6", petal2: "#fff6fb", center: "#f0c36a", leaf: "#6e9a62" },
+  { id: "rosa", name: "Rosa", kind: "rose", cost: 0, rule: "Desde el principio", petal: "#e489a6", petal2: "#f7c9d8", center: "#c4536a", leaf: "#5f8a56" },
+  { id: "lavanda", name: "Lavanda", kind: "spike", cost: 0, rule: "Desde el principio", petal: "#b79adf", petal2: "#ddd0f6", center: "#8d74c4", leaf: "#73986a" },
+  { id: "tulipan", name: "Tulipán", kind: "tulip", cost: 8, rule: "Abre 3 flores", petal: "#f3a4be", petal2: "#fde3ee", center: "#e7c15a", leaf: "#6a9660" },
+  { id: "nomeolvides", name: "Nomeolvides", kind: "tiny", cost: 8, rule: "Abre 3 flores", petal: "#d9ccf6", petal2: "#f4eeff", center: "#e07a8c", leaf: "#73966c" },
+  { id: "fresa", name: "Fresas", kind: "berry", cost: 12, rule: "Abre 6 flores o la fresa brillante", petal: "#d6455d", petal2: "#f08a98", center: "#fff4c8", leaf: "#5f8f58" },
+  { id: "hortensia", name: "Hortensia", kind: "hydro", cost: 14, rule: "Abre 6 flores", petal: "#efc0dc", petal2: "#d4c4f0", center: "#f7f0ea", leaf: "#6d9464" },
+  { id: "camelia", name: "Camelia", kind: "camellia", cost: 18, rule: "Abre 10 flores", petal: "#d4536c", petal2: "#f6c9d4", center: "#f2d0a0", leaf: "#4f7d52" },
+  { id: "glicina", name: "Glicina", kind: "wisteria", cost: 22, rule: "Abre 14 flores", petal: "#c9b4ea", petal2: "#efe6ff", center: "#a88ad4", leaf: "#6a8f62" },
+  { id: "lirio", name: "Lirio de agua", kind: "lily", cost: 12, rule: "Despierta el estanque", petal: "#f8eef8", petal2: "#f3cfe2", center: "#e7c15a", leaf: "#5d8a6a" },
+  { id: "estrella", name: "Flor de estrella", kind: "star", cost: 10, rule: "Un deseo en la fuente", petal: "#ffe7a8", petal2: "#f6c4d6", center: "#fffaf0", leaf: "#7d9a6c" },
+];
+
+const DECOS = [
+  { id: "farol", name: "Farol", cost: 10, rule: "Siempre" },
+  { id: "campanas", name: "Campanas", cost: 12, rule: "Siempre" },
+  { id: "nido", name: "Nido", cost: 14, rule: "Siempre" },
+  { id: "banca", name: "Banca", cost: 18, rule: "Siempre" },
+  { id: "luna", name: "Piedra luna", cost: 16, rule: "Después de ver la noche" },
+  { id: "arco", name: "Arco de rosas", cost: 0, rule: "Cuando se abre el seto" },
+];
+
+const RIBBONS = [
+  { id: "rosa", name: "Rosa", color: "#e489a6" },
+  { id: "lavanda", name: "Lavanda", color: "#b79adf" },
+  { id: "crema", name: "Crema", color: "#f6e2c4" },
+  { id: "fresa", name: "Fresa", color: "#d6455d" },
+];
+
+const TIME_MODES = [
+  { id: "auto", name: "Solo", clock: null },
+  { id: "alba", name: "Alba", clock: 0.18 },
+  { id: "dia", name: "Día", clock: 0.42 },
+  { id: "oro", name: "Atardecer", clock: 0.68 },
+  { id: "noche", name: "Noche", clock: 0.93 },
+];
+
+const SKY = [
+  { t: 0, top: "#1a1433", mid: "#32244e", bot: "#4a3564", light: "rgba(70,52,110,0.28)", star: 1, sun: 0, name: "Noche" },
+  { t: 0.18, top: "#f0b7c8", mid: "#f6c9b0", bot: "#ffe7c8", light: "rgba(255,196,160,0.16)", star: 0, sun: 0.35, name: "Alba" },
+  { t: 0.42, top: "#d9c8f4", mid: "#f3d5e6", bot: "#fff3f6", light: "rgba(255,246,240,0.05)", star: 0, sun: 0.85, name: "Día" },
+  { t: 0.68, top: "#f0a8c0", mid: "#f6c49a", bot: "#ffe0b8", light: "rgba(255,176,120,0.18)", star: 0.05, sun: 0.4, name: "Atardecer" },
+  { t: 0.84, top: "#6a4d86", mid: "#c484a4", bot: "#f0b0c4", light: "rgba(90,60,120,0.2)", star: 0.45, sun: 0.08, name: "Anochecer" },
+  { t: 1, top: "#1a1433", mid: "#32244e", bot: "#4a3564", light: "rgba(70,52,110,0.28)", star: 1, sun: 0, name: "Noche" },
+];
+
+function speciesById(id) {
+  return SPECIES.find((s) => s.id === id) || SPECIES[0];
+}
+
+function decoById(id) {
+  return DECOS.find((d) => d.id === id) || DECOS[0];
+}
+
+function slotById(id) {
+  return SLOTS.find((s) => s.id === id) || null;
+}
+
+function clamp(v, a, b) {
+  return Math.max(a, Math.min(b, v));
+}
+
+function dist(ax, ay, bx, by) {
+  return Math.hypot(ax - bx, ay - by);
+}
+
+function lerp(a, b, t) {
+  return a + (b - a) * t;
+}
+
+function hexToRgb(hex) {
+  const h = hex.replace("#", "");
+  return {
+    r: parseInt(h.slice(0, 2), 16),
+    g: parseInt(h.slice(2, 4), 16),
+    b: parseInt(h.slice(4, 6), 16),
+  };
+}
+
+function mixHex(a, b, t) {
+  const A = hexToRgb(a);
+  const B = hexToRgb(b);
+  const c = (k) => Math.round(lerp(A[k], B[k], t));
+  return `rgb(${c("r")}, ${c("g")}, ${c("b")})`;
+}
+
+function skyAt(t) {
+  const time = ((t % 1) + 1) % 1;
+  let i = 0;
+  while (i < SKY.length - 2 && SKY[i + 1].t < time) i += 1;
+  const a = SKY[i];
+  const b = SKY[i + 1];
+  const span = b.t - a.t || 1;
+  const u = clamp((time - a.t) / span, 0, 1);
+  return {
+    top: mixHex(a.top, b.top, u),
+    mid: mixHex(a.mid, b.mid, u),
+    bot: mixHex(a.bot, b.bot, u),
+    light: u < 0.5 ? a.light : b.light,
+    star: lerp(a.star, b.star, u),
+    sun: lerp(a.sun, b.sun, u),
+    name: u < 0.55 ? a.name : b.name,
+  };
+}
+
+function pointOnPolyline(points, lengths, total, u) {
+  const target = clamp(u, 0, 1) * total;
+  let walked = 0;
+  for (let i = 1; i < points.length; i += 1) {
+    const seg = lengths[i - 1];
+    if (walked + seg >= target) {
+      const k = seg ? (target - walked) / seg : 0;
+      return {
+        x: lerp(points[i - 1].x, points[i].x, k),
+        y: lerp(points[i - 1].y, points[i].y, k),
+      };
+    }
+    walked += seg;
+  }
+  return points[points.length - 1];
+}
+
+function polylineLengths(points) {
+  const lengths = [];
+  let total = 0;
+  for (let i = 1; i < points.length; i += 1) {
+    const d = Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y);
+    lengths.push(d);
+    total += d;
+  }
+  return { lengths, total };
+}
+
+/* ===== audio.js ===== */
+function createAudio() {
+  let ctx = null;
+  let muted = false;
+  let fountainGain = null;
+  let master = null;
+
+  function ensure() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!ctx) {
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = 0.18;
+      master.connect(ctx.destination);
+    }
+    if (ctx.state === "suspended") void ctx.resume();
+    return ctx;
+  }
+
+  function tone(freq, when, dur, type, gain) {
+    if (muted) return;
+    const ac = ensure();
+    if (!ac || !master) return;
+    const osc = ac.createOscillator();
+    const g = ac.createGain();
+    osc.type = type || "sine";
+    osc.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.exponentialRampToValueAtTime(gain, when + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+    osc.connect(g);
+    g.connect(master);
+    osc.start(when);
+    osc.stop(when + dur + 0.02);
+  }
+
+  function noise(dur, freq, gain) {
+    if (muted) return;
+    const ac = ensure();
+    if (!ac || !master) return;
+    const length = Math.floor(ac.sampleRate * dur);
+    const buffer = ac.createBuffer(1, length, ac.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < length; i += 1) data[i] = Math.random() * 2 - 1;
+    const src = ac.createBufferSource();
+    src.buffer = buffer;
+    const filter = ac.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.value = freq;
+    const g = ac.createGain();
+    g.gain.setValueAtTime(gain, ac.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + dur);
+    src.connect(filter);
+    filter.connect(g);
+    g.connect(master);
+    src.start();
+    src.stop(ac.currentTime + dur + 0.02);
+  }
+
+  function play(kind) {
+    if (muted) return;
+    const ac = ensure();
+    if (!ac) return;
+    const t = ac.currentTime;
+    if (kind === "tap") tone(660, t, 0.12, "sine", 0.05);
+    else if (kind === "water") noise(0.18, 900, 0.08);
+    else if (kind === "plant") {
+      tone(523, t, 0.16, "triangle", 0.06);
+      tone(659, t + 0.08, 0.18, "sine", 0.05);
+    } else if (kind === "mimar") tone(784, t, 0.2, "sine", 0.05);
+    else if (kind === "bloom") {
+      [523, 659, 784, 1046].forEach((f, i) => tone(f, t + i * 0.09, 0.28, "sine", 0.06));
+    } else if (kind === "secret") {
+      [523, 659, 784, 880, 1046].forEach((f, i) => tone(f, t + i * 0.1, 0.36, "triangle", 0.07));
+    } else if (kind === "stone") {
+      tone(880, t, 0.4, "sine", 0.05);
+      tone(1320, t + 0.05, 0.45, "triangle", 0.03);
+    } else if (kind === "hug") {
+      [659, 784, 880, 784, 659, 587, 523].forEach((f, i) => tone(f, t + i * 0.16, 0.28, "sine", 0.05));
+    } else if (kind === "unlock") {
+      tone(698, t, 0.14, "triangle", 0.05);
+      tone(880, t + 0.1, 0.2, "sine", 0.05);
+    } else if (kind === "button") tone(520, t, 0.07, "sine", 0.03);
+  }
+
+  function setAmbient(night, nearFountain) {
+    if (!ctx || !master || muted) {
+      if (fountainGain) fountainGain.gain.value = 0;
+      return;
+    }
+    if (!fountainGain) {
+      const length = ctx.sampleRate;
+      const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < length; i += 1) data[i] = Math.random() * 2 - 1;
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+      src.loop = true;
+      const filter = ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.value = 700;
+      fountainGain = ctx.createGain();
+      fountainGain.gain.value = 0;
+      src.connect(filter);
+      filter.connect(fountainGain);
+      fountainGain.connect(master);
+      src.start();
+    }
+    const target = nearFountain ? 0.045 : 0;
+    fountainGain.gain.value += (target - fountainGain.gain.value) * 0.05;
+    if (night > 0.65 && Math.random() < 0.01) {
+      tone(1800 + Math.random() * 800, ctx.currentTime, 0.05, "sine", 0.015);
+    }
+  }
+
+  return {
+    unlock: ensure,
+    play,
+    setAmbient,
+    setMuted(next) {
+      muted = next;
+      if (muted && fountainGain) fountainGain.gain.value = 0;
+    },
+    get muted() {
+      return muted;
+    },
+    stop() {
+      if (fountainGain) fountainGain.gain.value = 0;
+    },
+  };
+}
+
+/* ===== bake.js ===== */
+const SW = 120;
+const SH = 168;
+
+function canvas(w, h) {
+  const c = document.createElement("canvas");
+  c.width = w;
+  c.height = h;
+  const ctx = c.getContext("2d");
+  return { c, ctx };
+}
+
+function leaf(ctx, x, y, rot, len, color) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(rot);
+  const g = ctx.createLinearGradient(0, 0, len, 0);
+  g.addColorStop(0, color);
+  g.addColorStop(1, "#d7efc4");
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.ellipse(len * 0.45, 0, len * 0.48, len * 0.2, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.45)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(4, 0);
+  ctx.lineTo(len * 0.8, 0);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function mound(ctx) {
+  const g = ctx.createLinearGradient(0, 146, 0, 166);
+  g.addColorStop(0, "#d7b48a");
+  g.addColorStop(1, "#a67c52");
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.ellipse(60, 156, 26, 9, 0, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function stem(ctx, y, color) {
+  ctx.strokeStyle = color || "#3f7a48";
+  ctx.lineWidth = 3.2;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(60, 154);
+  ctx.quadraticCurveTo(66, (154 + y) / 2, 60, y);
+  ctx.stroke();
+}
+
+function petal(ctx, x, y, rx, ry, rot, color, hi) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(rot);
+  const g = ctx.createRadialGradient(-rx * 0.2, -ry * 0.3, 1, 0, 0, ry);
+  g.addColorStop(0, hi || "rgba(255,255,255,0.85)");
+  g.addColorStop(0.45, color);
+  g.addColorStop(1, color);
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawKind(ctx, sp, stage) {
+  mound(ctx);
+  if (stage <= 0) {
+    ctx.fillStyle = "#6f9a5c";
+    ctx.beginPath();
+    ctx.ellipse(60, 148, 5, 7, 0, 0, Math.PI * 2);
+    ctx.fill();
+    return;
+  }
+  const leafC = sp.leaf;
+  if (sp.kind === "spike") {
+    stem(ctx, stage === 1 ? 118 : 78);
+    if (stage >= 2) {
+      leaf(ctx, 60, 130, 0.7, 28, leafC);
+      leaf(ctx, 60, 118, -0.8, 26, leafC);
+    }
+    if (stage >= 3) {
+      const n = stage === 3 ? 6 : 13;
+      for (let i = 0; i < n; i += 1) {
+        const y = (stage === 3 ? 96 : 108) - i * 5.2;
+        petal(ctx, 60, y, stage === 4 ? 8.5 - i * 0.28 : 6, 5.2, 0, i % 2 ? sp.petal : sp.petal2, "#fff");
+      }
+    }
+    return;
+  }
+  if (sp.kind === "tulip") {
+    stem(ctx, stage === 1 ? 120 : 86);
+    if (stage >= 2) {
+      leaf(ctx, 58, 128, 1.1, 36, leafC);
+      leaf(ctx, 62, 120, -0.9, 32, leafC);
+    }
+    if (stage === 3) petal(ctx, 60, 78, 9, 16, 0, sp.petal, sp.petal2);
+    if (stage >= 4) {
+      petal(ctx, 50, 78, 10, 18, -0.4, sp.petal2, "#fff");
+      petal(ctx, 70, 78, 10, 18, 0.4, sp.petal, "#fff");
+      petal(ctx, 60, 74, 9, 18, 0, sp.petal, sp.petal2);
+      ctx.fillStyle = sp.center;
+      ctx.beginPath();
+      ctx.ellipse(60, 86, 3, 5, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    return;
+  }
+  if (sp.kind === "berry") {
+    stem(ctx, 108, "#3f6b3c");
+    if (stage >= 2) {
+      leaf(ctx, 60, 112, 0.9, 30, leafC);
+      leaf(ctx, 60, 112, -1, 30, leafC);
+      leaf(ctx, 60, 100, 0.1, 22, leafC);
+    }
+    const berries = stage === 1 ? 0 : stage === 2 ? 1 : stage === 3 ? 2 : 3;
+    for (let i = 0; i < berries; i += 1) {
+      const x = 48 + i * 12;
+      const y = stage < 4 ? 96 : 88 + (i % 2) * 8;
+      const ripe = stage >= 4;
+      ctx.fillStyle = ripe ? (i === 1 ? sp.petal : sp.petal2) : "#b7c98a";
+      ctx.beginPath();
+      ctx.arc(x, y, ripe ? 9 : 6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,0.45)";
+      ctx.beginPath();
+      ctx.arc(x - 2, y - 3, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+      if (ripe) {
+        ctx.fillStyle = "#f7e7a0";
+        for (let s = 0; s < 4; s += 1) {
+          ctx.fillRect(x - 3 + (s % 2) * 5, y - 1 + Math.floor(s / 2) * 4, 1.4, 1.4);
+        }
+        ctx.fillStyle = leafC;
+        ctx.beginPath();
+        ctx.ellipse(x, y - 8, 6, 3, 0, Math.PI, 0);
+        ctx.fill();
+      }
+    }
+    return;
+  }
+  if (sp.kind === "hydro") {
+    stem(ctx, 96);
+    if (stage >= 2) {
+      leaf(ctx, 60, 124, 0.8, 34, leafC);
+      leaf(ctx, 60, 116, -0.7, 30, leafC);
+    }
+    if (stage === 3) petal(ctx, 60, 84, 12, 12, 0, sp.petal, "#fff");
+    if (stage >= 4) {
+      for (let i = 0; i < 10; i += 1) {
+        const a = (i / 10) * Math.PI * 2;
+        petal(ctx, 60 + Math.cos(a) * 14, 78 + Math.sin(a) * 10, 7, 7, a, i % 2 ? sp.petal : sp.petal2, "#fff");
+      }
+      petal(ctx, 60, 78, 8, 8, 0, sp.center, "#fff");
+    }
+    return;
+  }
+  if (sp.kind === "camellia") {
+    stem(ctx, 90);
+    if (stage >= 2) {
+      leaf(ctx, 54, 126, 0.6, 32, leafC);
+      leaf(ctx, 66, 118, -0.8, 28, leafC);
+    }
+    if (stage === 3) petal(ctx, 60, 78, 11, 14, 0, sp.petal, sp.petal2);
+    if (stage >= 4) {
+      for (let ring = 0; ring < 3; ring += 1) {
+        const n = 6 + ring;
+        for (let i = 0; i < n; i += 1) {
+          const a = (i / n) * Math.PI * 2 + ring;
+          const rad = 8 + ring * 6;
+          petal(ctx, 60 + Math.cos(a) * rad * 0.75, 76 + Math.sin(a) * rad * 0.6, 8, 11, a, ring % 2 ? sp.petal2 : sp.petal, "#fff");
+        }
+      }
+      ctx.fillStyle = sp.center;
+      ctx.beginPath();
+      ctx.arc(60, 76, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    return;
+  }
+  if (sp.kind === "wisteria") {
+    ctx.strokeStyle = "#6d5480";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(24, 70);
+    ctx.quadraticCurveTo(60, 48, 100, 74);
+    ctx.stroke();
+    if (stage <= 1) return;
+    const vines = stage === 2 ? 2 : stage === 3 ? 3 : 4;
+    for (let v = 0; v < vines; v += 1) {
+      const x = 36 + v * 16;
+      const len = stage === 4 ? 58 : 28;
+      ctx.strokeStyle = "#7d6a96";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x, 64);
+      ctx.quadraticCurveTo(x + 6, 80, x, 64 + len);
+      ctx.stroke();
+      if (stage >= 3) {
+        const drops = stage === 4 ? 5 : 2;
+        for (let i = 0; i < drops; i += 1) {
+          petal(ctx, x + Math.sin(i) * 3, 74 + i * 11, 5, 7, 0.2, i % 2 ? sp.petal : sp.petal2, "#fff");
+        }
+      }
+    }
+    return;
+  }
+  if (sp.kind === "lily") {
+    if (stage >= 1) {
+      leaf(ctx, 40, 150, -0.2, 36, leafC);
+      leaf(ctx, 78, 150, 0.3, 34, leafC);
+    }
+    if (stage === 2) petal(ctx, 60, 108, 8, 8, 0, sp.petal2, "#fff");
+    if (stage >= 3) {
+      const open = stage === 4;
+      const n = open ? 6 : 4;
+      for (let i = 0; i < n; i += 1) {
+        const a = (i / n) * Math.PI * 2;
+        petal(ctx, 60 + Math.cos(a) * (open ? 12 : 6), 100 + Math.sin(a) * (open ? 8 : 4), open ? 7 : 5, open ? 16 : 10, a + Math.PI / 2, i % 2 ? sp.petal : sp.petal2, "#fff");
+      }
+      ctx.strokeStyle = sp.center;
+      ctx.lineWidth = 1.4;
+      for (let i = 0; i < 4; i += 1) {
+        ctx.beginPath();
+        ctx.moveTo(60, 100);
+        ctx.lineTo(60 + Math.cos(i) * 4, 92 - i);
+        ctx.stroke();
+      }
+    }
+    return;
+  }
+  if (sp.kind === "star") {
+    stem(ctx, 96);
+    if (stage >= 2) {
+      leaf(ctx, 60, 124, 0.7, 26, leafC);
+      leaf(ctx, 60, 116, -0.6, 24, leafC);
+    }
+    if (stage >= 3) {
+      ctx.save();
+      ctx.translate(60, 78);
+      ctx.shadowColor = "rgba(255, 214, 140, 0.95)";
+      ctx.shadowBlur = stage === 4 ? 16 : 6;
+      ctx.fillStyle = stage === 4 ? sp.petal : sp.petal2;
+      ctx.beginPath();
+      for (let i = 0; i < 10; i += 1) {
+        const a = -Math.PI / 2 + (i * Math.PI) / 5;
+        const r = i % 2 === 0 ? (stage === 4 ? 22 : 12) : stage === 4 ? 9 : 5;
+        const x = Math.cos(a) * r;
+        const y = Math.sin(a) * r;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = "#fff";
+      ctx.beginPath();
+      ctx.arc(60, 78, stage === 4 ? 4 : 2.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    return;
+  }
+  if (sp.kind === "tiny") {
+    stem(ctx, 100);
+    if (stage >= 2) {
+      leaf(ctx, 60, 128, 0.8, 24, leafC);
+      leaf(ctx, 60, 120, -0.7, 22, leafC);
+    }
+    if (stage >= 3) {
+      const n = stage === 4 ? 6 : 2;
+      for (let i = 0; i < n; i += 1) {
+        const a = (i / n) * Math.PI * 2;
+        const x = 60 + Math.cos(a) * (stage === 4 ? 14 : 6);
+        const y = 84 + Math.sin(a) * (stage === 4 ? 10 : 4);
+        for (let p = 0; p < 5; p += 1) {
+          const pa = (p / 5) * Math.PI * 2;
+          petal(ctx, x + Math.cos(pa) * 4, y + Math.sin(pa) * 4, 3.2, 4.2, pa, p % 2 ? sp.petal : sp.petal2, "#fff");
+        }
+        ctx.fillStyle = sp.center;
+        ctx.beginPath();
+        ctx.arc(x, y, 2.1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    return;
+  }
+  if (sp.kind === "rose") {
+    stem(ctx, stage === 1 ? 120 : 84);
+    if (stage >= 2) {
+      leaf(ctx, 58, 122, 0.9, 30, leafC);
+      leaf(ctx, 64, 108, -0.85, 26, leafC);
+    }
+    if (stage === 3) {
+      petal(ctx, 60, 74, 8, 14, 0, sp.petal, sp.petal2);
+      petal(ctx, 60, 70, 5, 9, 0.2, sp.petal2, "#fff");
+    }
+    if (stage >= 4) {
+      for (let i = 0; i < 8; i += 1) {
+        const a = (i / 8) * Math.PI * 2;
+        petal(ctx, 60 + Math.cos(a) * 12, 72 + Math.sin(a) * 9, 8, 13, a, i % 2 ? sp.petal : sp.petal2, "#fff7fb");
+      }
+      petal(ctx, 60, 72, 7, 9, 0.4, sp.petal, "#fff");
+      petal(ctx, 60, 72, 4, 6, -0.3, sp.petal2, "#fff");
+    }
+    return;
+  }
+  stem(ctx, stage === 1 ? 122 : 88);
+  if (stage >= 2) {
+    leaf(ctx, 58, 126, 0.75, 28, leafC);
+    leaf(ctx, 64, 114, -0.8, 26, leafC);
+  }
+  if (stage === 3) petal(ctx, 60, 76, 8, 14, 0, sp.petal, "#fff");
+  if (stage >= 4) {
+    for (let i = 0; i < 12; i += 1) {
+      const a = (i / 12) * Math.PI * 2;
+      petal(ctx, 60 + Math.cos(a) * 14, 74 + Math.sin(a) * 10, 6, 13, a, i % 2 ? sp.petal : sp.petal2, "#fff");
+    }
+    const g = ctx.createRadialGradient(60, 74, 1, 60, 74, 8);
+    g.addColorStop(0, "#fff3c4");
+    g.addColorStop(1, sp.center);
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(60, 74, 7, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function bakePlant(sp, stage) {
+  const { c, ctx } = canvas(SW * 2, SH * 2);
+  ctx.scale(2, 2);
+  drawKind(ctx, sp, stage);
+  return c;
+}
+
+function bakeTree(variant) {
+  const { c, ctx } = canvas(280, 340);
+  ctx.translate(140, 300);
+  const trunk = ctx.createLinearGradient(-16, 0, 16, -120);
+  trunk.addColorStop(0, "#6b4634");
+  trunk.addColorStop(1, "#a87555");
+  ctx.fillStyle = trunk;
+  ctx.beginPath();
+  ctx.moveTo(-14, 10);
+  ctx.quadraticCurveTo(-10, -70, -6, -110);
+  ctx.lineTo(8, -100);
+  ctx.quadraticCurveTo(12, -40, 16, 10);
+  ctx.fill();
+  const colors = [
+    ["#f3b7cc", "#f7d0e0", "#e89ab4"],
+    ["#cbb8ee", "#e4d8fb", "#b79adf"],
+    ["#8fbf78", "#c5e2a8", "#6ea25e"],
+    ["#d7c2ef", "#f0e4fb", "#b89ad8"],
+  ][variant] || ["#f3b7cc", "#f7d0e0", "#e89ab4"];
+  const puffs = variant === 3
+    ? [[-40, -130, 54], [30, -120, 48], [0, -160, 46], [-10, -100, 36]]
+    : [[-34, -150, 58], [36, -140, 54], [0, -186, 62], [-8, -120, 40]];
+  puffs.forEach((p, i) => {
+    const g = ctx.createRadialGradient(p[0] - 10, p[1] - 12, 8, p[0], p[1], p[2]);
+    g.addColorStop(0, "rgba(255,255,255,0.65)");
+    g.addColorStop(0.4, colors[i % colors.length]);
+    g.addColorStop(1, colors[(i + 1) % colors.length]);
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(p[0], p[1], p[2], 0, Math.PI * 2);
+    ctx.fill();
+  });
+  if (variant === 3) {
+    ctx.strokeStyle = "rgba(176, 150, 200, 0.9)";
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 7; i += 1) {
+      ctx.beginPath();
+      ctx.moveTo(-30 + i * 12, -120);
+      ctx.quadraticCurveTo(-20 + i * 12, -70, -34 + i * 14, -30);
+      ctx.stroke();
+    }
+  }
+  const specks = variant === 2 ? "#d6455d" : "#fff6fb";
+  for (let i = 0; i < 18; i += 1) {
+    ctx.fillStyle = i % 3 === 0 ? specks : "rgba(255,255,255,0.8)";
+    ctx.beginPath();
+    ctx.arc(-50 + (i * 37) % 100, -170 + (i * 23) % 80, i % 4 === 0 ? 3 : 1.6, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  return c;
+}
+
+function bakeDeco(id) {
+  const { c, ctx } = canvas(180, 200);
+  ctx.translate(90, 170);
+  if (id === "farol") {
+    ctx.fillStyle = "#6b4634";
+    ctx.fillRect(-4, -70, 8, 74);
+    ctx.fillStyle = "#f6d98a";
+    round(ctx, -16, -108, 32, 40, 6);
+    ctx.fillStyle = "rgba(255,244,200,0.95)";
+    round(ctx, -8, -98, 16, 18, 4);
+    ctx.fillStyle = "#5a3a4a";
+    ctx.fillRect(-18, -112, 36, 6);
+  } else if (id === "campanas") {
+    ctx.strokeStyle = "#8a6a98";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(-28, -20);
+    ctx.lineTo(-28, -78);
+    ctx.quadraticCurveTo(0, -110, 28, -78);
+    ctx.lineTo(28, -20);
+    ctx.stroke();
+    [-12, 12].forEach((x, i) => {
+      ctx.fillStyle = i ? "#f3c1d2" : "#d7c6f2";
+      ctx.beginPath();
+      ctx.moveTo(x - 8, -70);
+      ctx.quadraticCurveTo(x, -46, x + 8, -70);
+      ctx.fill();
+      ctx.fillStyle = "#f0c36a";
+      ctx.beginPath();
+      ctx.arc(x, -44, 2, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  } else if (id === "nido") {
+    ctx.fillStyle = "#6b4634";
+    ctx.fillRect(-4, -64, 8, 68);
+    ctx.fillStyle = "#f0d2a4";
+    round(ctx, -22, -104, 44, 36, 8);
+    ctx.fillStyle = "#c4536a";
+    ctx.beginPath();
+    ctx.arc(0, -88, 5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#5a3a4a";
+    ctx.fillRect(-8, -70, 16, 12);
+  } else if (id === "banca") {
+    ctx.fillStyle = "#a87555";
+    ctx.fillRect(-36, -28, 10, 30);
+    ctx.fillRect(26, -28, 10, 30);
+    ctx.fillStyle = "#e7c4a4";
+    round(ctx, -40, -40, 80, 16, 6);
+    ctx.fillStyle = "#d7aa88";
+    round(ctx, -36, -62, 72, 14, 6);
+  } else if (id === "luna") {
+    const g = ctx.createRadialGradient(-6, -78, 4, 0, -70, 32);
+    g.addColorStop(0, "#fff");
+    g.addColorStop(0.5, "#f4e7ff");
+    g.addColorStop(1, "#cbb6e8");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(0, -70, 30, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,0.7)";
+    ctx.beginPath();
+    ctx.arc(-8, -80, 6, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (id === "arco") {
+    ctx.strokeStyle = "#f7e7ef";
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.moveTo(-40, 0);
+    ctx.lineTo(-40, -70);
+    ctx.quadraticCurveTo(0, -130, 40, -70);
+    ctx.lineTo(40, 0);
+    ctx.stroke();
+    for (let i = 0; i < 8; i += 1) {
+      const a = Math.PI + (i / 7) * Math.PI;
+      const x = Math.cos(a) * 40;
+      const y = -70 + Math.sin(a) * 40;
+      ctx.fillStyle = i % 2 ? "#e489a6" : "#f7c9d8";
+      ctx.beginPath();
+      ctx.arc(x, y, 6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  return c;
+}
+
+function round(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+  ctx.fill();
+}
+
+function bakeGrass() {
+  const { c, ctx } = canvas(128, 128);
+  ctx.fillStyle = "#b7d7a4";
+  ctx.fillRect(0, 0, 128, 128);
+  for (let i = 0; i < 26; i += 1) {
+    ctx.strokeStyle = i % 2 ? "rgba(95,140,80,0.35)" : "rgba(255,255,255,0.28)";
+    ctx.lineWidth = 1.2;
+    const x = (i * 47) % 128;
+    const y = (i * 29) % 128;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.quadraticCurveTo(x + 3, y - 6, x + 1, y - 12);
+    ctx.stroke();
+  }
+  ctx.fillStyle = "rgba(243,180,200,0.55)";
+  ctx.beginPath();
+  ctx.arc(30, 40, 2, 0, Math.PI * 2);
+  ctx.arc(90, 78, 1.6, 0, Math.PI * 2);
+  ctx.fill();
+  return c;
+}
+
+function bakeBush() {
+  const { c, ctx } = canvas(160, 120);
+  [[40, 70, 36, "#7eaa70"], [80, 60, 44, "#9ac888"], [112, 74, 34, "#d7a2bc"]].forEach((b) => {
+    const g = ctx.createRadialGradient(b[0] - 8, b[1] - 10, 4, b[0], b[1], b[2]);
+    g.addColorStop(0, "rgba(255,255,255,0.7)");
+    g.addColorStop(1, b[3]);
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(b[0], b[1], b[2], 0, Math.PI * 2);
+    ctx.fill();
+  });
+  return c;
+}
+
+function bakeAll() {
+  const plant = new Map();
+  for (const sp of SPECIES) {
+    for (let stage = 0; stage <= 4; stage += 1) {
+      plant.set(`${sp.id}-${stage}`, bakePlant(sp, stage));
+    }
+  }
+  const trees = [0, 1, 2, 3].map((v) => bakeTree(v));
+  const deco = new Map();
+  ["farol", "campanas", "nido", "banca", "luna", "arco"].forEach((id) => deco.set(id, bakeDeco(id)));
+  const thumbs = new Map();
+  for (const sp of SPECIES) thumbs.set(sp.id, plant.get(`${sp.id}-4`));
+  return { plant, trees, deco, grass: bakeGrass(), bush: bakeBush(), thumbs };
+}
+
+/* ===== sim.js ===== */
+const WING = ["#f3b4c8", "#e7d4fb", "#fff1f4", "#e7a0b4", "#d7c6f4", "#f6d0a8"];
+
+function createSim() {
+  const fly = polylineLengths(FIREFLY_PATH);
+  const snailPath = polylineLengths(PATH);
+  const butterflies = Array.from({ length: 7 }, (_, i) => ({
+    x: 700 + Math.random() * 800,
+    y: 600 + Math.random() * 500,
+    phase: Math.random() * 6,
+    color: WING[i % WING.length],
+    goal: null,
+    landed: 0,
+    plantX: 0,
+    plantY: 0,
+  }));
+  const fireflies = Array.from({ length: 22 }, () => ({
+    homeX: 300 + Math.random() * 1800,
+    homeY: 280 + Math.random() * 1200,
+    phase: Math.random() * 8,
+    rad: 18 + Math.random() * 36,
+    speed: 0.6 + Math.random() * 1.2,
+    x: 0,
+    y: 0,
+  }));
+  return {
+    time: 0,
+    wind: 0,
+    gust: 0,
+    nextGust: 8,
+    butterflies,
+    fireflies,
+    ladybugs: Array.from({ length: 4 }, () => ({ plant: null, u: Math.random(), phase: Math.random() * 5 })),
+    bunny: { x: 540, y: 1180, hop: 0, scare: 0, face: 1, baseX: 540, baseY: 1180 },
+    snail: { u: 0.15 },
+    snailPath,
+    birds: [
+      { tree: 0, phase: 1 },
+      { tree: 3, phase: 2.2 },
+    ],
+    particles: Array.from({ length: 90 }, () => ({ on: false })),
+    golden: { t: 0, x: GATE.x, y: GATE.y },
+    fly,
+    pointer: { x: -9999, y: -9999, sx: 0, sy: 0, down: false },
+    hug: 0,
+    ripples: [],
+  };
+}
+
+function takeParticle(sim) {
+  const p = sim.particles.find((item) => !item.on);
+  if (!p) return null;
+  p.on = true;
+  return p;
+}
+
+function burst(sim, x, y, kind, n) {
+  for (let i = 0; i < n; i += 1) {
+    const p = takeParticle(sim);
+    if (!p) return;
+    const a = Math.random() * Math.PI * 2;
+    const s = kind === "drop" ? 30 + Math.random() * 40 : 20 + Math.random() * 70;
+    p.x = x + (Math.random() - 0.5) * 12;
+    p.y = y + (Math.random() - 0.5) * 8;
+    p.vx = Math.cos(a) * s * (kind === "drop" ? 0.35 : 1);
+    p.vy = kind === "drop" ? 40 + Math.random() * 80 : Math.sin(a) * s - 30;
+    p.g = kind === "heart" ? -18 : kind === "drop" ? 180 : 16;
+    p.life = kind === "spark" ? 0.7 : 1.1;
+    p.max = p.life;
+    p.kind = kind;
+    p.size = kind === "heart" ? 7 : 3 + Math.random() * 3;
+    p.rot = Math.random() * 3;
+  }
+}
+
+function stepSim(sim, state, dt) {
+  sim.time += dt;
+  sim.gust = Math.max(0, sim.gust - dt * 0.55);
+  sim.wind = Math.sin(sim.time * 0.45) * 0.65 + sim.gust;
+  sim.hug = Math.max(0, sim.hug - dt * 0.7);
+  if (sim.time > sim.nextGust) {
+    sim.gust = 1.35;
+    sim.nextGust = sim.time + 16 + Math.random() * 12;
+    for (let i = 0; i < 14; i += 1) {
+      burst(sim, 200 + Math.random() * 2000, 200 + Math.random() * 1100, "petal", 1);
+    }
+  }
+
+  const blooms = state.plants.filter((p) => p.stage >= 4);
+  for (const b of sim.butterflies) {
+    b.phase += dt * (b.landed > 0 ? 6 : 13);
+    const flee = Math.hypot(b.x - sim.pointer.x, b.y - sim.pointer.y);
+    if (sim.pointer.down && flee < 110) {
+      b.landed = 0;
+      b.goal = {
+        x: clamp(b.x + (b.x - sim.pointer.x) * 1.4, 80, WORLD.w - 80),
+        y: clamp(b.y + (b.y - sim.pointer.y), 80, WORLD.h - 80),
+        land: false,
+      };
+    }
+    if (b.landed > 0) {
+      b.landed -= dt;
+      b.x += (b.plantX - b.x) * Math.min(1, dt * 4);
+      b.y += (b.plantY - b.y) * Math.min(1, dt * 4);
+      continue;
+    }
+    if (!b.goal || Math.random() < dt * 0.25) {
+      if (blooms.length && Math.random() < 0.72) {
+        const p = blooms[(Math.random() * blooms.length) | 0];
+        b.goal = { x: p.x + 6, y: p.y - 62, land: true };
+      } else {
+        b.goal = {
+          x: clamp(b.x + (Math.random() - 0.5) * 420, 100, WORLD.w - 100),
+          y: clamp(b.y + (Math.random() - 0.5) * 280, 180, WORLD.h - 120),
+          land: false,
+        };
+      }
+    }
+    const dx = b.goal.x - b.x;
+    const dy = b.goal.y - b.y;
+    const d = Math.hypot(dx, dy) || 1;
+    const spd = 78;
+    b.x += (dx / d) * spd * dt;
+    b.y += (dy / d) * spd * dt + Math.sin(b.phase) * 10 * dt;
+    if (d < 16 && b.goal.land) {
+      b.landed = 2.2 + Math.random() * 2.4;
+      b.plantX = b.goal.x;
+      b.plantY = b.goal.y;
+    }
+  }
+
+  for (const f of sim.fireflies) {
+    f.phase += dt * f.speed;
+    f.x = f.homeX + Math.sin(f.phase) * f.rad;
+    f.y = f.homeY + Math.cos(f.phase * 0.8) * f.rad * 0.55;
+  }
+  const u = (Math.sin(sim.golden.t) + 1) / 2;
+  sim.golden.t += dt * (0.35 + (Math.hypot(sim.golden.x - sim.pointer.x, sim.golden.y - sim.pointer.y) < 80 ? 0.45 : 0));
+  const gpos = pointOnPolyline(FIREFLY_PATH, sim.fly.lengths, sim.fly.total, u);
+  sim.golden.x = gpos.x;
+  sim.golden.y = gpos.y - 36 + Math.sin(sim.time * 3) * 8;
+
+  const bugPlants = state.plants.filter((p) => p.stage >= 2);
+  for (const bug of sim.ladybugs) {
+    bug.phase += dt;
+    bug.u += dt * 0.15;
+    if (!bug.plant || bug.u > 1) {
+      bug.u = 0;
+      bug.plant = bugPlants.length ? bugPlants[(Math.random() * bugPlants.length) | 0] : null;
+    }
+  }
+
+  const bunny = sim.bunny;
+  const bd = Math.hypot(bunny.x - sim.pointer.x, bunny.y - sim.pointer.y);
+  if (sim.pointer.down && bd < 130) bunny.scare = 1.4;
+  bunny.scare = Math.max(0, bunny.scare - dt);
+  bunny.hop += dt * (bunny.scare > 0 ? 10 : 4);
+  const homeX = bunny.baseX + (bunny.scare > 0 ? 70 : 0);
+  bunny.x += (homeX - bunny.x) * Math.min(1, dt * 1.6);
+  bunny.y = bunny.baseY - Math.abs(Math.sin(bunny.hop)) * (bunny.scare > 0 ? 16 : 8);
+  bunny.face = bunny.scare > 0 ? 1 : -1;
+
+  sim.snail.u = (sim.snail.u + dt * 0.012) % 1;
+
+  for (const p of sim.particles) {
+    if (!p.on) continue;
+    p.life -= dt;
+    if (p.life <= 0) {
+      p.on = false;
+      continue;
+    }
+    p.vy += p.g * dt;
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    p.rot += dt;
+  }
+
+  for (const plant of state.plants) {
+    if (Math.hypot(plant.x - sim.pointer.x, plant.y - 40 - sim.pointer.y) < 90) {
+      plant.touch = Math.max(plant.touch, 0.85);
+    }
+  }
+}
+
+function setNight(sim, star) {
+  sim.night = star;
+}
+
+/* ===== state.js ===== */
+const STARTERS = ["margarita", "rosa", "lavanda"];
+
+function defaultState() {
+  return {
+    v: 1,
+    name: "Nuestro Rinconcito",
+    sign: "Rincón del Osito",
+    dew: 20,
+    bloomsTotal: 0,
+    hugs: 0,
+    clock: 0.4,
+    timeMode: "auto",
+    path: "piedra",
+    fountain: "clasica",
+    ribbon: "rosa",
+    sound: true,
+    welcomed: false,
+    tutorial: 0,
+    toldHarvest: false,
+    unlocks: [...STARTERS],
+    bloomed: [],
+    secrets: { stone: false, wish: false, bug: false, berry: false, lily: false, bear: false },
+    key: false,
+    fountainTaps: 0,
+    pondTaps: 0,
+    sawNight: false,
+    lastVisit: Date.now(),
+    selectedSpecies: "margarita",
+    selectedDeco: "farol",
+    plants: [
+      { slot: "p1", species: "rosa", stage: 3, growth: 0.4, water: 0.7 },
+      { slot: "p5", species: "lavanda", stage: 2, growth: 0.25, water: 0.45 },
+      { slot: "e1", species: "margarita", stage: 1, growth: 0.4, water: 0.35 },
+    ],
+    decos: [],
+    soil: {},
+  };
+}
+
+function attach(state) {
+  state.plants = (state.plants || [])
+    .map((p) => {
+      const slot = slotById(p.slot);
+      if (!slot || slot.kind !== "plant") return null;
+      if (!speciesById(p.species)) return null;
+      return {
+        slot: p.slot,
+        species: p.species,
+        stage: clamp(p.stage | 0, 0, 4),
+        growth: clamp(Number(p.growth) || 0, 0, 1),
+        water: clamp(Number(p.water) || 0, 0, 1),
+        x: slot.x,
+        y: slot.y,
+        phase: Math.random() * Math.PI * 2,
+        touch: 0,
+        pop: 0,
+        mimarAt: 0,
+        dewAt: 0,
+      };
+    })
+    .filter(Boolean);
+  state.decos = (state.decos || [])
+    .map((d) => {
+      const slot = slotById(d.slot);
+      if (!slot || slot.kind !== "deco") return null;
+      return { slot: d.slot, id: d.id, x: slot.x, y: slot.y, phase: Math.random() * 4 };
+    })
+    .filter(Boolean);
+  return state;
+}
+
+function loadState() {
+  let raw = null;
+  try {
+    raw = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
+  } catch {
+    raw = null;
+  }
+  const base = defaultState();
+  if (!raw || raw.v !== 1) return { state: attach(base), note: null };
+  const state = {
+    ...base,
+    ...raw,
+    secrets: { ...base.secrets, ...(raw.secrets || {}) },
+    unlocks: Array.isArray(raw.unlocks) ? raw.unlocks.slice() : base.unlocks,
+    bloomed: Array.isArray(raw.bloomed) ? raw.bloomed.slice() : [],
+    plants: Array.isArray(raw.plants) ? raw.plants : base.plants,
+    decos: Array.isArray(raw.decos) ? raw.decos : [],
+    soil: raw.soil && typeof raw.soil === "object" ? { ...raw.soil } : {},
+  };
+  for (const id of STARTERS) {
+    if (!state.unlocks.includes(id)) state.unlocks.push(id);
+  }
+  state.name = String(state.name || base.name).slice(0, 28);
+  state.sign = String(state.sign || base.sign).slice(0, 28);
+  const note = catchUp(state);
+  state.lastVisit = Date.now();
+  return { state: attach(state), note };
+}
+
+function growPlant(p, dt, moistBonus) {
+  if (p.stage >= 4) return false;
+  if (p.water <= 0.12 && !moistBonus) return false;
+  const durations = [10, 13, 15, 17];
+  const rate = 1 / durations[p.stage];
+  const boost = moistBonus ? 0.55 : 0.4 + p.water * 0.75;
+  p.growth += dt * rate * boost;
+  let bloomed = false;
+  while (p.growth >= 1 && p.stage < 4) {
+    p.growth -= 1;
+    p.stage += 1;
+    p.pop = 1;
+    if (p.stage >= 4) {
+      p.stage = 4;
+      p.growth = 0;
+      bloomed = true;
+      break;
+    }
+  }
+  return bloomed;
+}
+
+function catchUp(state) {
+  const elapsed = Math.min(6 * 3600, (Date.now() - (state.lastVisit || Date.now())) / 1000);
+  if (elapsed < 20 * 60) return null;
+  const stages = Math.min(2, Math.floor(elapsed / (20 * 60)));
+  let grew = false;
+  let blooms = 0;
+  for (let s = 0; s < stages; s += 1) {
+    for (const raw of state.plants) {
+      const before = raw.stage | 0;
+      const p = {
+        stage: before,
+        growth: Number(raw.growth) || 0,
+        water: Math.max(0.55, Number(raw.water) || 0),
+        pop: 0,
+      };
+      const bloomed = growPlant(p, 18, true);
+      if (p.stage > before) grew = true;
+      if (bloomed) blooms += 1;
+      raw.stage = p.stage;
+      raw.growth = p.growth;
+      raw.water = 0.35;
+    }
+  }
+  if (blooms > 0) state.bloomsTotal = (state.bloomsTotal || 0) + blooms;
+  checkUnlocks(state, {});
+  return grew
+    ? "Mientras no estabas, alguna flor siguió creciendo."
+    : "El jardín te esperó, quieto y fresco.";
+}
+
+function saveState(state) {
+  const slim = {
+    v: 1,
+    name: state.name,
+    sign: state.sign,
+    dew: state.dew,
+    bloomsTotal: state.bloomsTotal,
+    hugs: state.hugs,
+    clock: state.clock,
+    timeMode: state.timeMode,
+    path: state.path,
+    fountain: state.fountain,
+    ribbon: state.ribbon,
+    sound: state.sound,
+    welcomed: state.welcomed,
+    tutorial: state.tutorial,
+    toldHarvest: state.toldHarvest,
+    unlocks: state.unlocks,
+    bloomed: state.bloomed,
+    secrets: state.secrets,
+    key: state.key,
+    fountainTaps: state.fountainTaps,
+    pondTaps: state.pondTaps,
+    sawNight: state.sawNight,
+    lastVisit: Date.now(),
+    selectedSpecies: state.selectedSpecies,
+    selectedDeco: state.selectedDeco,
+    plants: state.plants.map((p) => ({
+      slot: p.slot,
+      species: p.species,
+      stage: p.stage,
+      growth: p.growth,
+      water: p.water,
+    })),
+    decos: state.decos.map((d) => ({ slot: d.slot, id: d.id })),
+    soil: state.soil,
+  };
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(slim));
+  } catch {
+    /* el jardín sigue en memoria si el almacenamiento está lleno */
+  }
+}
+
+function tickGrowth(state, dt, hooks) {
+  for (const id of Object.keys(state.soil)) {
+    state.soil[id] = Math.max(0, state.soil[id] - dt * 0.04);
+    if (state.soil[id] <= 0.01) delete state.soil[id];
+  }
+  for (const p of state.plants) {
+    p.water = Math.max(0, p.water - dt * 0.035);
+    p.touch = Math.max(0, p.touch - dt * 1.6);
+    p.pop = Math.max(0, p.pop - dt * 1.8);
+    if (growPlant(p, dt, false)) {
+      state.bloomsTotal += 1;
+      state.dew += 10;
+      if (!state.bloomed.includes(p.species)) state.bloomed.push(p.species);
+      hooks.onBloom?.(p);
+      checkUnlocks(state, hooks);
+    }
+  }
+}
+
+function checkUnlocks(state, hooks) {
+  const grant = (id) => {
+    if (state.unlocks.includes(id)) return;
+    state.unlocks.push(id);
+    hooks.onUnlock?.(id);
+  };
+  const b = state.bloomsTotal;
+  if (b >= 3) {
+    grant("tulipan");
+    grant("nomeolvides");
+  }
+  if (b >= 6 || state.secrets.berry) grant("fresa");
+  if (b >= 6) grant("hortensia");
+  if (b >= 10) grant("camelia");
+  if (b >= 14) grant("glicina");
+  if (state.secrets.lily) grant("lirio");
+  if (state.secrets.wish) grant("estrella");
+}
+
+function plantInSlot(state, slot, hooks) {
+  if (state.plants.some((p) => p.slot === slot.id)) {
+    hooks.onNote?.("Aquí ya crece algo.");
+    return false;
+  }
+  const sp = speciesById(state.selectedSpecies);
+  if (!state.unlocks.includes(sp.id)) {
+    hooks.onNote?.("Esa semilla aún duerme.");
+    return false;
+  }
+  if (state.dew < sp.cost) {
+    hooks.onNote?.("Necesitas más rocío. Riega y mima las flores.");
+    return false;
+  }
+  state.dew -= sp.cost;
+  state.plants.push({
+    slot: slot.id,
+    species: sp.id,
+    stage: 0,
+    growth: 0,
+    water: state.soil[slot.id] || 0.2,
+    x: slot.x,
+    y: slot.y,
+    phase: Math.random() * Math.PI * 2,
+    touch: 1,
+    pop: 1,
+    mimarAt: 0,
+    dewAt: 0,
+  });
+  hooks.onPlant?.(sp);
+  return true;
+}
+
+function waterNear(state, x, y, now, hooks) {
+  let n = 0;
+  for (const p of state.plants) {
+    if (Math.hypot(p.x - x, p.y - y) > 74) continue;
+    p.water = 1;
+    p.growth = Math.min(1, p.growth + 0.035);
+    p.pop = Math.max(p.pop, 0.45);
+    n += 1;
+    if (now - p.dewAt > 2200) {
+      p.dewAt = now;
+      state.dew += 1;
+    }
+  }
+  for (const slot of SLOTS) {
+    if (slot.kind !== "plant") continue;
+    if (state.plants.some((p) => p.slot === slot.id)) continue;
+    if (Math.hypot(slot.x - x, slot.y - y) < 70) state.soil[slot.id] = 1;
+  }
+  if (n) hooks.onWater?.(n);
+  return n;
+}
+
+function placeDeco(state, slot, hooks) {
+  const existing = state.decos.find((d) => d.slot === slot.id);
+  if (existing) {
+    const info = speciesCostDeco(existing.id);
+    state.dew += Math.ceil(info / 2);
+    state.decos = state.decos.filter((d) => d !== existing);
+    hooks.onNote?.("Adorno guardado. Recuperaste parte del rocío.");
+    return true;
+  }
+  const id = state.selectedDeco;
+  if (id === "arco" && !state.secrets.bear) {
+    hooks.onNote?.("El arco aparece cuando se abre el seto.");
+    return false;
+  }
+  if (id === "luna" && !state.sawNight) {
+    hooks.onNote?.("La piedra luna se muestra tras pasar una noche aquí.");
+    return false;
+  }
+  const cost = speciesCostDeco(id);
+  if (state.dew < cost) {
+    hooks.onNote?.("Aún no alcanza el rocío.");
+    return false;
+  }
+  state.dew -= cost;
+  state.decos.push({ slot: slot.id, id, x: slot.x, y: slot.y, phase: Math.random() * 4 });
+  hooks.onNote?.("El jardín tiene un detalle nuevo.");
+  return true;
+}
+
+function speciesCostDeco(id) {
+  if (id === "farol") return 10;
+  if (id === "campanas") return 12;
+  if (id === "nido") return 14;
+  if (id === "banca") return 18;
+  if (id === "luna") return 16;
+  return 0;
+}
+
+function harvest(state, plant, hooks) {
+  if (plant.stage < 4) return;
+  plant.stage = 2;
+  plant.growth = 0;
+  plant.pop = 1;
+  state.dew += 12;
+  hooks.onNote?.("Un ramo suave. La planta volverá a florecer.");
+}
+
+function mimar(state, plant, now, hooks) {
+  plant.touch = 1;
+  plant.pop = Math.max(plant.pop, 0.6);
+  if (now - plant.mimarAt > 8000) {
+    plant.mimarAt = now;
+    state.dew += 1;
+  }
+  hooks.onMimar?.(plant);
+}
+
+function nearestSlot(x, y, max, kind) {
+  let best = null;
+  let bestD = max;
+  for (const slot of SLOTS) {
+    if (kind && slot.kind !== kind) continue;
+    const d = Math.hypot(slot.x - x, slot.y - y);
+    if (d < bestD) {
+      best = slot;
+      bestD = d;
+    }
+  }
+  return best;
+}
+
+function nearestPlant(state, x, y, max) {
+  let best = null;
+  let bestD = max;
+  for (const p of state.plants) {
+    const d = Math.hypot(p.x - x, p.y - y);
+    if (d < bestD) {
+      best = p;
+      bestD = d;
+    }
+  }
+  return best;
+}
+
+/* ===== render.js ===== */
+const pathGeom = polylineLengths(PATH);
+const pool = [];
+let poolUse = 0;
+
+const scenery = buildScenery();
+
+function buildScenery() {
+  let seed = 20261211;
+  const rand = () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const flowers = [];
+  const ids = ["margarita", "lavanda", "rosa", "nomeolvides"];
+  for (let i = 0; i < 56; i += 1) {
+    const x = 140 + rand() * (WORLD.w - 280);
+    const y = 240 + rand() * (WORLD.h - 360);
+    const blocked = SLOTS.some((s) => Math.hypot(s.x - x, s.y - y) < 78)
+      || Math.hypot(FOUNTAIN.x - x, FOUNTAIN.y - y) < 120
+      || Math.hypot(POND.x - x, POND.y - y) < 180;
+    if (blocked) continue;
+    flowers.push({ x, y, id: ids[i % ids.length], phase: rand() * 6, s: 0.58 + rand() * 0.28 });
+  }
+  const pebbles = [];
+  for (let i = 0; i < 70; i += 1) {
+    const p = pointOnPolyline(PATH, pathGeom.lengths, pathGeom.total, i / 70);
+    pebbles.push({
+      x: p.x + (rand() - 0.5) * 34,
+      y: p.y + (rand() - 0.5) * 16,
+      r: 3 + rand() * 5,
+    });
+  }
+  const stars = Array.from({ length: 42 }, () => ({
+    x: rand(),
+    y: rand() * 0.55,
+    s: 0.6 + rand() * 1.6,
+    p: rand() * 6,
+  }));
+  return { flowers, pebbles, stars };
+}
+
+function grab(y, kind, ref) {
+  const item = pool[poolUse] || (pool[poolUse] = { y: 0, kind: "", ref: null });
+  poolUse += 1;
+  item.y = y;
+  item.kind = kind;
+  item.ref = ref;
+  return item;
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function drawFrame(ctx, view, state, sim, art) {
+  const { w, h, dpr, cam } = view;
+  const sky = view.sky;
+  poolUse = 0;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+  ctx.imageSmoothingEnabled = true;
+
+  const screen = () => ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const world = () => {
+    ctx.setTransform(
+      dpr * cam.zoom,
+      0,
+      0,
+      dpr * cam.zoom,
+      dpr * (w / 2 - cam.x * cam.zoom),
+      dpr * (h / 2 - cam.y * cam.zoom),
+    );
+  };
+
+  screen();
+  drawSky(ctx, view, sky, sim);
+  world();
+  drawGround(ctx, view, state, art);
+  drawPond(ctx, sim, sky);
+  drawFountain(ctx, state, sim);
+  drawPlots(ctx, state, sim, view);
+
+  for (const tree of TREES) grab(tree.y, "tree", tree);
+  for (const flower of scenery.flowers) grab(flower.y, "wild", flower);
+  for (const plant of state.plants) grab(plant.y, "plant", plant);
+  for (const deco of state.decos) grab(deco.y, "deco", deco);
+  grab(sim.bunny.y, "bunny", sim.bunny);
+  const snailPos = pointOnPolyline(PATH, sim.snailPath.lengths, sim.snailPath.total, sim.snail.u);
+  grab(snailPos.y, "snail", snailPos);
+  grab(STONE.y, "stone", STONE);
+  grab(LEAVES.y, "leaves", LEAVES);
+  grab(BERRY.y, "berry", BERRY);
+  grab(ENTRANCE.y, "arch", ENTRANCE);
+  grab(GATE.y, "gate", GATE);
+  if (state.secrets.bear) grab(BEAR.y, "bear", BEAR);
+  for (const b of sim.butterflies) grab(b.y, "butterfly", b);
+  for (const bug of sim.ladybugs) {
+    if (!bug.plant) continue;
+    grab(bug.plant.y + 4, "bug", bug);
+  }
+  for (const bird of sim.birds) {
+    const tree = TREES[bird.tree];
+    if (tree) grab(tree.y - 150, "bird", { bird, tree });
+  }
+
+  const list = pool.slice(0, poolUse).sort((a, b) => a.y - b.y);
+  for (const item of list) {
+    if (!onScreen(item.ref?.x ?? item.y, item.y, view)) {
+      if (item.kind !== "butterfly" && item.kind !== "bug" && item.kind !== "bird" && item.kind !== "bunny" && item.kind !== "snail" && item.kind !== "bear") {
+        /* still check below */
+      }
+    }
+    drawItem(ctx, item, view, state, sim, art);
+  }
+
+  drawParticles(ctx, sim);
+
+  screen();
+  ctx.fillStyle = sky.light;
+  ctx.fillRect(0, 0, w, h);
+
+  world();
+  drawGlows(ctx, view, state, sim, sky);
+
+  screen();
+  drawVignette(ctx, w, h, sky.star);
+  if (view.tool === "regar" && sim.pointer.down) drawCan(ctx, sim.pointer.sx, sim.pointer.sy);
+}
+
+function onScreen(x, y, view) {
+  const reachX = view.w / (2 * view.cam.zoom) + 200;
+  const reachY = view.h / (2 * view.cam.zoom) + 220;
+  return Math.abs(x - view.cam.x) < reachX && Math.abs(y - view.cam.y) < reachY;
+}
+
+function drawSky(ctx, view, sky, sim) {
+  const { w, h } = view;
+  const g = ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, sky.top);
+  g.addColorStop(0.55, sky.mid);
+  g.addColorStop(1, sky.bot);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, h);
+  if (sky.star > 0.12) {
+    for (const star of scenery.stars) {
+      const tw = 0.35 + Math.sin(sim.time * 2 + star.p) * 0.35;
+      ctx.globalAlpha = sky.star * (0.3 + tw);
+      ctx.fillStyle = "#fff6ea";
+      ctx.beginPath();
+      ctx.arc(star.x * w, star.y * h * 0.7, star.s, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = "#f7f1e4";
+    ctx.beginPath();
+    ctx.arc(w * 0.78, 78, 16, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = sky.top;
+    ctx.beginPath();
+    ctx.arc(w * 0.78 + 7, 74, 13, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  if (sky.sun > 0.04) {
+    const u = clamp((view.clock - 0.08) / 0.74, 0, 1);
+    const x = 36 + u * (w - 72);
+    const y = 168 - Math.sin(u * Math.PI) * 120;
+    const halo = ctx.createRadialGradient(x, y, 4, x, y, 70);
+    halo.addColorStop(0, `rgba(255,244,220,${0.9 * sky.sun})`);
+    halo.addColorStop(1, "rgba(255,244,220,0)");
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(x, y, 70, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = `rgba(255,248,230,${sky.sun})`;
+    ctx.beginPath();
+    ctx.arc(x, y, 18, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.fillStyle = "rgba(255,255,255,0.38)";
+  for (let i = 0; i < 4; i += 1) {
+    const drift = ((sim.time * 14 + i * 220) % (w + 260)) - 130;
+    const y = 48 + i * 28;
+    const x = drift - view.cam.x * 0.03;
+    ctx.beginPath();
+    ctx.ellipse(x, y, 46, 16, 0, 0, Math.PI * 2);
+    ctx.ellipse(x + 28, y + 4, 28, 14, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function drawGround(ctx, view, state, art) {
+  const { cam, w, h } = view;
+  const zoom = cam.zoom;
+  const left = cam.x - w / (2 * zoom) - 140;
+  const right = cam.x + w / (2 * zoom) + 140;
+  const top = cam.y - h / (2 * zoom) - 140;
+  const bot = cam.y + h / (2 * zoom) + 140;
+  ctx.fillStyle = "#a9ce96";
+  ctx.fillRect(0, 0, WORLD.w, WORLD.h);
+  const tile = 128;
+  const x0 = Math.max(0, Math.floor(left / tile) * tile);
+  const y0 = Math.max(0, Math.floor(top / tile) * tile);
+  const x1 = Math.min(WORLD.w, right);
+  const y1 = Math.min(WORLD.h, bot);
+  for (let y = y0; y < y1; y += tile) {
+    for (let x = x0; x < x1; x += tile) ctx.drawImage(art.grass, x, y);
+  }
+  ctx.fillStyle = "rgba(255,255,255,0.16)";
+  ctx.beginPath();
+  ctx.ellipse(700, 980, 420, 160, 0, 0, Math.PI * 2);
+  ctx.ellipse(1600, 700, 380, 140, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "rgba(90,130,78,0.16)";
+  ctx.beginPath();
+  ctx.ellipse(400, 700, 260, 90, 0, 0, Math.PI * 2);
+  ctx.ellipse(1900, 1100, 300, 100, 0, 0, Math.PI * 2);
+  ctx.fill();
+  const pathColor = state.path === "petalos" ? "#f3d0de" : state.path === "musgo" ? "#8fb88a" : "#e6d7ea";
+  ctx.strokeStyle = pathColor;
+  ctx.lineWidth = 46;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.beginPath();
+  PATH.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+  ctx.stroke();
+  ctx.strokeStyle = "rgba(255,255,255,0.35)";
+  ctx.lineWidth = 10;
+  ctx.stroke();
+  for (const pebble of scenery.pebbles) {
+    if (pebble.x < left || pebble.x > right) continue;
+    ctx.fillStyle = state.path === "petalos" ? (pebble.r > 5 ? "#f3b4c8" : "#fff") : state.path === "musgo" ? "#6f9a68" : "#f7f1f8";
+    ctx.beginPath();
+    ctx.ellipse(pebble.x, pebble.y, pebble.r, pebble.r * 0.72, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function drawPlots(ctx, state, sim, view) {
+  for (const slot of SLOTS) {
+    if (!onScreen(slot.x, slot.y, view)) continue;
+    if (slot.kind === "plant") {
+      const moist = state.soil[slot.id] || 0;
+      const planted = state.plants.some((p) => p.slot === slot.id);
+      ctx.fillStyle = moist > 0.2 ? "#8d6244" : "#c4a07a";
+      roundRect(ctx, slot.x - 34, slot.y - 16, 68, 34, 12);
+      ctx.fill();
+      ctx.strokeStyle = "#f3e4d4";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      if (!planted && view.tool === "sembrar") {
+        ctx.strokeStyle = `rgba(196, 83, 106, ${0.35 + Math.sin(sim.time * 4) * 0.25})`;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+    } else if (view.tool === "adornar") {
+      ctx.strokeStyle = `rgba(120, 90, 150, ${0.35 + Math.sin(sim.time * 4 + slot.x) * 0.2})`;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.arc(slot.x, slot.y, 18, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+  }
+}
+
+function drawPond(ctx, sim, sky) {
+  ctx.save();
+  ctx.translate(POND.x, POND.y);
+  const g = ctx.createRadialGradient(-20, -16, 8, 0, 0, 170);
+  g.addColorStop(0, "rgba(255,255,255,0.85)");
+  g.addColorStop(0.45, sky.star > 0.4 ? "#9a86c4" : "#d5c4f0");
+  g.addColorStop(1, sky.star > 0.4 ? "#3c315c" : "#b7a4dc");
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 172, 72, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.45)";
+  ctx.lineWidth = 4;
+  ctx.stroke();
+  for (let i = 0; i < 3; i += 1) {
+    const p = (sim.time * 0.35 + i / 3) % 1;
+    ctx.strokeStyle = `rgba(255,255,255,${0.28 * (1 - p)})`;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 28 + p * 130, 12 + p * 50, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  [[-40, 8], [36, -6]].forEach((pad, i) => {
+    ctx.fillStyle = i ? "#7eaa72" : "#9ac888";
+    ctx.beginPath();
+    ctx.ellipse(pad[0], pad[1], 22, 10, i ? 0.4 : -0.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.4)";
+    ctx.beginPath();
+    ctx.moveTo(pad[0] - 8, pad[1]);
+    ctx.lineTo(pad[0] + 10, pad[1]);
+    ctx.stroke();
+  });
+  ctx.restore();
+}
+
+function drawFountain(ctx, state, sim) {
+  const { x, y } = FOUNTAIN;
+  ctx.fillStyle = "rgba(70,50,90,0.13)";
+  ctx.beginPath();
+  ctx.ellipse(x, y + 36, 86, 22, 0, 0, Math.PI * 2);
+  ctx.fill();
+  const pool = ctx.createRadialGradient(x - 10, y + 10, 6, x, y + 18, 80);
+  pool.addColorStop(0, "rgba(255,255,255,0.95)");
+  pool.addColorStop(0.5, state.fountain === "luciernagas" ? "#d9ccfb" : "#e7d4f4");
+  pool.addColorStop(1, "#c3addf");
+  ctx.fillStyle = pool;
+  ctx.beginPath();
+  ctx.ellipse(x, y + 22, 78, 28, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = "#f7eef8";
+  ctx.lineWidth = 6;
+  ctx.stroke();
+  ctx.fillStyle = "#f4e7f2";
+  roundRect(ctx, x - 14, y - 34, 28, 52, 8);
+  ctx.fill();
+  ctx.fillStyle = "#e7d0ea";
+  ctx.beginPath();
+  ctx.ellipse(x, y - 34, 24, 10, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.85)";
+  ctx.lineWidth = 2;
+  const jets = state.fountain === "fresas" ? 5 : 7;
+  for (let i = 0; i < jets; i += 1) {
+    const a = sim.time * 2.2 + (i / jets) * Math.PI * 2;
+    const h = 34 + Math.sin(sim.time * 3 + i) * 8;
+    ctx.beginPath();
+    ctx.moveTo(x, y - 36);
+    ctx.quadraticCurveTo(x + Math.cos(a) * 16, y - h, x + Math.cos(a) * 30, y + 4);
+    ctx.stroke();
+  }
+  if (state.fountain === "fresas") {
+    for (let i = 0; i < 5; i += 1) {
+      const a = (i / 5) * Math.PI * 2 + 0.3;
+      ctx.fillStyle = i % 2 ? "#d6455d" : "#f08a98";
+      ctx.beginPath();
+      ctx.arc(x + Math.cos(a) * 62, y + 18 + Math.sin(a) * 18, 6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  if (state.fountain === "luciernagas") {
+    for (let i = 0; i < 6; i += 1) {
+      const a = sim.time * 1.4 + i;
+      ctx.fillStyle = "rgba(255, 236, 190, 0.9)";
+      ctx.beginPath();
+      ctx.arc(x + Math.cos(a) * 40, y - 10 + Math.sin(a) * 16, 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+}
+
+function drawItem(ctx, item, view, state, sim, art) {
+  const ref = item.ref;
+  if (item.kind === "tree") return drawTree(ctx, ref, art);
+  if (item.kind === "wild") return drawWild(ctx, ref, sim, art);
+  if (item.kind === "plant") return drawPlant(ctx, ref, sim, view, art);
+  if (item.kind === "deco") return drawDeco(ctx, ref, sim, art);
+  if (item.kind === "bunny") return drawBunny(ctx, ref, sim);
+  if (item.kind === "snail") return drawSnail(ctx, ref, sim);
+  if (item.kind === "stone") return drawStone(ctx, state, sim);
+  if (item.kind === "leaves") return drawLeaves(ctx, state, sim);
+  if (item.kind === "berry") return drawShinyBerry(ctx, state, sim);
+  if (item.kind === "arch") return drawArch(ctx, state);
+  if (item.kind === "gate") return drawGate(ctx, state, sim, art);
+  if (item.kind === "bear") return drawBear(ctx, state, sim);
+  if (item.kind === "butterfly") return drawButterfly(ctx, ref);
+  if (item.kind === "bug") return drawLadybug(ctx, ref);
+  if (item.kind === "bird") return drawBird(ctx, ref.bird, ref.tree, sim);
+}
+
+function shadow(ctx, x, y, rx, ry) {
+  ctx.fillStyle = "rgba(70, 45, 80, 0.16)";
+  ctx.beginPath();
+  ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function drawTree(ctx, tree, art) {
+  const dw = 190 * tree.s;
+  const dh = 230 * tree.s;
+  shadow(ctx, tree.x, tree.y + 8, 42 * tree.s, 12);
+  ctx.drawImage(art.trees[tree.v], tree.x - dw * (140 / 280), tree.y - dh * (300 / 340), dw, dh);
+}
+
+function drawWild(ctx, flower, sim, art) {
+  const sprite = art.plant.get(`${flower.id}-4`);
+  if (!sprite) return;
+  ctx.save();
+  ctx.translate(flower.x, flower.y);
+  ctx.rotate(Math.sin(sim.time * 1.2 + flower.phase) * 0.08);
+  ctx.scale(flower.s, flower.s);
+  ctx.drawImage(sprite, -60, -156, 120, 168);
+  ctx.restore();
+}
+
+function drawPlant(ctx, plant, sim, view, art) {
+  const sprite = art.plant.get(`${plant.species}-${plant.stage}`);
+  if (!sprite) return;
+  shadow(ctx, plant.x, plant.y + 4, 20, 7);
+  const amp = view.reduced ? 0.015 : 0.07 + Math.abs(sim.wind) * 0.045;
+  const lean = plant.touch * clamp((sim.pointer.x - plant.x) / 140, -0.4, 0.4);
+  const sway = Math.sin(sim.time * 1.45 + plant.phase) * amp + lean;
+  const grow = 0.86 + plant.growth * 0.14;
+  const sc = grow * (1 + plant.pop * 0.1);
+  ctx.save();
+  ctx.translate(plant.x, plant.y);
+  ctx.rotate(sway);
+  ctx.scale(sc, sc);
+  ctx.drawImage(sprite, -60, -156, 120, 168);
+  ctx.restore();
+  if (view.tool === "regar" && plant.water < 0.45) {
+    ctx.fillStyle = "rgba(196, 83, 106, 0.85)";
+    ctx.beginPath();
+    ctx.ellipse(plant.x + 16, plant.y - 78, 5, 7, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  if (plant.species === "estrella" && plant.stage >= 4) {
+    ctx.fillStyle = "rgba(255, 230, 170, 0.28)";
+    ctx.beginPath();
+    ctx.arc(plant.x, plant.y - 78, 26 + Math.sin(sim.time * 3) * 3, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function drawDeco(ctx, deco, sim, art) {
+  const sprite = art.deco.get(deco.id);
+  if (!sprite) return;
+  shadow(ctx, deco.x, deco.y + 6, 24, 8);
+  ctx.save();
+  ctx.translate(deco.x, deco.y);
+  if (deco.id === "campanas") ctx.rotate(Math.sin(sim.time * 2 + deco.phase) * 0.06);
+  ctx.drawImage(sprite, -50, -130, 100, 140);
+  ctx.restore();
+  if (deco.id === "farol") {
+    ctx.fillStyle = `rgba(255, 214, 140, ${0.25 + Math.sin(sim.time * 4) * 0.08})`;
+    ctx.beginPath();
+    ctx.arc(deco.x, deco.y - 78, 18, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function drawBunny(ctx, bunny) {
+  ctx.save();
+  ctx.translate(bunny.x, bunny.y);
+  ctx.scale(bunny.face, 1);
+  shadow(ctx, 0, 8, 16, 5);
+  ctx.fillStyle = "#f7e7ea";
+  ctx.beginPath();
+  ctx.ellipse(0, -10, 16, 12, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(10, -20, 9, 8, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#f3b4c8";
+  ctx.beginPath();
+  ctx.ellipse(-4, -28, 4, 10, -0.1, 0, Math.PI * 2);
+  ctx.ellipse(6, -28, 4, 10, 0.15, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#3d2a44";
+  ctx.beginPath();
+  ctx.arc(14, -22, 1.3, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#e489a6";
+  ctx.beginPath();
+  ctx.arc(16, -18, 1.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawSnail(ctx, pos, sim) {
+  ctx.save();
+  ctx.translate(pos.x, pos.y);
+  ctx.fillStyle = "#f0c9a0";
+  ctx.beginPath();
+  ctx.ellipse(8, 0, 10, 4, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#e7b4c8";
+  ctx.beginPath();
+  ctx.arc(-2, -3, 6, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.7)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.arc(-2, -3, 3, sim.time, sim.time + 2);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawStone(ctx, state, sim) {
+  shadow(ctx, STONE.x, STONE.y + 6, 18, 6);
+  const g = ctx.createRadialGradient(STONE.x - 4, STONE.y - 10, 2, STONE.x, STONE.y, 20);
+  g.addColorStop(0, "#fff");
+  g.addColorStop(1, state.secrets.stone ? "#e7d4f6" : "#d9cbe2");
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.ellipse(STONE.x, STONE.y, 18, 12, 0, 0, Math.PI * 2);
+  ctx.fill();
+  if (!state.secrets.stone) {
+    ctx.globalAlpha = 0.4 + Math.sin(sim.time * 3) * 0.2;
+    ctx.strokeStyle = "#fff";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
+}
+
+function drawLeaves(ctx, state) {
+  ctx.fillStyle = "#6e9a62";
+  ctx.beginPath();
+  ctx.ellipse(LEAVES.x, LEAVES.y, 26, 12, -0.4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#c5e2a8";
+  ctx.beginPath();
+  ctx.ellipse(LEAVES.x + 10, LEAVES.y - 2, 16, 8, 0.5, 0, Math.PI * 2);
+  ctx.fill();
+  if (state.secrets.bug) {
+    ctx.save();
+    ctx.translate(LEAVES.x + 6, LEAVES.y - 8);
+    drawBugBody(ctx, 1);
+    ctx.restore();
+  }
+}
+
+function drawShinyBerry(ctx, state, sim) {
+  ctx.save();
+  ctx.translate(BERRY.x, BERRY.y);
+  if (!state.secrets.berry) {
+    ctx.strokeStyle = `rgba(255,255,255,${0.4 + Math.sin(sim.time * 4) * 0.35})`;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(0, -8, 16 + Math.sin(sim.time * 3) * 2, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.fillStyle = "#d6455d";
+  ctx.beginPath();
+  ctx.arc(0, -6, 9, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#6e9a62";
+  ctx.beginPath();
+  ctx.ellipse(0, -14, 7, 3.5, 0, Math.PI, 0);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawArch(ctx, state) {
+  ctx.save();
+  ctx.translate(ENTRANCE.x, ENTRANCE.y);
+  ctx.strokeStyle = "#f7eef4";
+  ctx.lineWidth = 8;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(-70, 10);
+  ctx.lineTo(-70, -50);
+  ctx.quadraticCurveTo(0, -120, 70, -50);
+  ctx.lineTo(70, 10);
+  ctx.stroke();
+  for (let i = 0; i < 9; i += 1) {
+    const a = Math.PI + (i / 8) * Math.PI;
+    ctx.fillStyle = i % 2 ? "#e489a6" : "#f7c9d8";
+    ctx.beginPath();
+    ctx.arc(Math.cos(a) * 70, -50 + Math.sin(a) * 55, 7, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.fillStyle = "#f4e7d4";
+  roundRect(ctx, -46, -18, 92, 28, 6);
+  ctx.fill();
+  ctx.fillStyle = "#3d2a44";
+  ctx.font = "700 13px Fraunces, Georgia, serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  const label = state.name.length > 18 ? `${state.name.slice(0, 17)}…` : state.name;
+  ctx.fillText(label, 0, -4);
+  ctx.restore();
+}
+
+function drawGate(ctx, state, sim, art) {
+  if (state.secrets.bear) {
+    ctx.drawImage(art.bush, GATE.x - 150, GATE.y - 20, 90, 70);
+    ctx.drawImage(art.bush, GATE.x + 60, GATE.y - 16, 90, 70);
+    return;
+  }
+  ctx.drawImage(art.bush, GATE.x - 130, GATE.y - 30, 110, 84);
+  ctx.drawImage(art.bush, GATE.x + 20, GATE.y - 34, 120, 90);
+  ctx.fillStyle = "#a87555";
+  roundRect(ctx, GATE.x - 16, GATE.y - 36, 32, 44, 6);
+  ctx.fill();
+  ctx.fillStyle = "#f0c36a";
+  ctx.beginPath();
+  ctx.arc(GATE.x + 8, GATE.y - 14, 2, 0, Math.PI * 2);
+  ctx.fill();
+  const glow = state.key || (sim.night || 0) > 0.45;
+  if (glow) {
+    ctx.strokeStyle = `rgba(255, 226, 160, ${0.45 + Math.sin(sim.time * 3) * 0.25})`;
+    ctx.lineWidth = 3;
+    ctx.strokeRect(GATE.x - 18, GATE.y - 38, 36, 48);
+  }
+}
+
+function drawBear(ctx, state, sim) {
+  const ribbon = RIBBONS.find((r) => r.id === state.ribbon) || RIBBONS[0];
+  const bob = Math.sin(sim.time * 2) * 2;
+  const hug = Math.sin(Math.min(1, sim.hug) * Math.PI);
+  ctx.save();
+  ctx.translate(BEAR.x, BEAR.y + bob);
+  ctx.scale(1 + hug * 0.06, 1 + hug * 0.08);
+  shadow(ctx, 0, 8, 36, 10);
+  ctx.fillStyle = "#f3c7d4";
+  ctx.beginPath();
+  ctx.ellipse(-22, -6, 12, 8, 0.4, 0, Math.PI * 2);
+  ctx.ellipse(22, -6, 12, 8, -0.4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#f7d5e0";
+  ctx.beginPath();
+  ctx.ellipse(0, -28, 34, 30, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#ffeef3";
+  ctx.beginPath();
+  ctx.ellipse(0, -18, 16, 14, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#f3b7c8";
+  ctx.beginPath();
+  ctx.arc(-16, -48, 10, 0, Math.PI * 2);
+  ctx.arc(16, -48, 10, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#fff6f8";
+  ctx.beginPath();
+  ctx.arc(-16, -48, 5, 0, Math.PI * 2);
+  ctx.arc(16, -48, 5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = "#6d4a5c";
+  ctx.lineWidth = 2;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.arc(-8, -34, 4, 0.15, Math.PI - 0.15);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(8, -34, 4, 0.15, Math.PI - 0.15);
+  ctx.stroke();
+  ctx.fillStyle = "#d6455d";
+  heart(ctx, 0, -24, 4.2);
+  ctx.fillStyle = "rgba(232, 120, 140, 0.45)";
+  ctx.beginPath();
+  ctx.ellipse(-14, -26, 4, 2.4, 0, 0, Math.PI * 2);
+  ctx.ellipse(14, -26, 4, 2.4, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = ribbon.color;
+  ctx.beginPath();
+  ctx.ellipse(-10, -8, 8, 6, -0.6, 0, Math.PI * 2);
+  ctx.ellipse(10, -8, 8, 6, 0.6, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(0, -6, 4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#fff";
+  ctx.font = "700 11px Nunito, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#f4e7d4";
+  roundRect(ctx, -52, 12, 104, 20, 6);
+  ctx.fill();
+  ctx.fillStyle = "#3d2a44";
+  const sign = state.sign.length > 16 ? `${state.sign.slice(0, 15)}…` : state.sign;
+  ctx.fillText(sign, 0, 26);
+  for (let i = 0; i < 3; i += 1) {
+    ctx.fillStyle = i === 1 ? "#d6455d" : "#f08a98";
+    ctx.beginPath();
+    ctx.arc(-12 + i * 12, -64, 4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawButterfly(ctx, b) {
+  ctx.save();
+  ctx.translate(b.x, b.y);
+  const flap = Math.sin(b.phase) * 0.65;
+  ctx.fillStyle = b.color;
+  ctx.save();
+  ctx.rotate(-0.5 - flap);
+  ctx.beginPath();
+  ctx.ellipse(-10, -1, 11, 7, -0.4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+  ctx.save();
+  ctx.rotate(0.5 + flap);
+  ctx.beginPath();
+  ctx.ellipse(10, -1, 11, 7, 0.4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+  ctx.fillStyle = "#5c3d55";
+  ctx.fillRect(-1, -7, 2, 12);
+  ctx.strokeStyle = "#5c3d55";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(0, -6);
+  ctx.quadraticCurveTo(-6, -12, -5, -15);
+  ctx.moveTo(0, -6);
+  ctx.quadraticCurveTo(6, -12, 5, -15);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawLadybug(ctx, bug) {
+  const x = bug.plant.x + Math.sin(bug.u * Math.PI * 2) * 12;
+  const y = bug.plant.y - 36 - Math.sin(bug.u * Math.PI) * 28;
+  ctx.save();
+  ctx.translate(x, y);
+  drawBugBody(ctx, 0.85);
+  ctx.restore();
+}
+
+function drawBugBody(ctx, s) {
+  ctx.scale(s, s);
+  ctx.fillStyle = "#3d2a44";
+  ctx.beginPath();
+  ctx.arc(6, 0, 3.2, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#d6455d";
+  ctx.beginPath();
+  ctx.ellipse(-2, 0, 7, 5, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = "#3d2a44";
+  ctx.beginPath();
+  ctx.moveTo(-2, -4);
+  ctx.lineTo(-2, 4);
+  ctx.stroke();
+  ctx.fillStyle = "#3d2a44";
+  ctx.beginPath();
+  ctx.arc(-4, -1, 1, 0, Math.PI * 2);
+  ctx.arc(1, 1, 1, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function drawBird(ctx, bird, tree, sim) {
+  const flap = Math.sin(sim.time * 6 + bird.phase);
+  ctx.save();
+  ctx.translate(tree.x + 20, tree.y - 168 + Math.sin(sim.time * 2 + bird.phase) * 3);
+  ctx.fillStyle = "#f7e7ee";
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 8, 5, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#e7d4f4";
+  ctx.beginPath();
+  ctx.ellipse(-2, -2, 6, 3 + flap, -0.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#f0c36a";
+  ctx.beginPath();
+  ctx.moveTo(7, 0);
+  ctx.lineTo(12, 1);
+  ctx.lineTo(7, 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawParticles(ctx, sim) {
+  for (const p of sim.particles) {
+    if (!p.on) continue;
+    ctx.globalAlpha = clamp(p.life / p.max, 0, 1);
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot);
+    if (p.kind === "heart") {
+      ctx.fillStyle = "#e489a6";
+      heart(ctx, 0, 0, p.size * 0.5);
+    } else if (p.kind === "drop") {
+      ctx.fillStyle = "#efe6ff";
+      ctx.beginPath();
+      ctx.ellipse(0, 0, p.size * 0.45, p.size * 0.7, 0, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (p.kind === "petal") {
+      ctx.fillStyle = p.life > 0.5 ? "#f3b4c8" : "#e7d4fb";
+      ctx.beginPath();
+      ctx.ellipse(0, 0, p.size, p.size * 0.6, 0, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      ctx.fillStyle = "#fff6d8";
+      ctx.beginPath();
+      ctx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+  ctx.globalAlpha = 1;
+}
+
+function drawGlows(ctx, view, state, sim, sky) {
+  if (sky.star < 0.18) return;
+  ctx.globalCompositeOperation = "lighter";
+  for (const f of sim.fireflies) {
+    const a = sky.star * (0.25 + 0.75 * (0.5 + 0.5 * Math.sin(f.phase * 2)));
+    const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, 16);
+    g.addColorStop(0, `rgba(255, 236, 180, ${a})`);
+    g.addColorStop(1, "rgba(255, 236, 180, 0)");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(f.x, f.y, 16, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  if (!state.secrets.bear && sky.star > 0.4) {
+    const x = sim.golden.x;
+    const y = sim.golden.y;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, 28);
+    g.addColorStop(0, "rgba(255, 220, 140, 0.95)");
+    g.addColorStop(1, "rgba(255, 220, 140, 0)");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, 28, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#fff6d0";
+    ctx.beginPath();
+    ctx.arc(x, y, 3.2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalCompositeOperation = "source-over";
+}
+
+function drawVignette(ctx, w, h, star) {
+  const g = ctx.createRadialGradient(w / 2, h / 2, w * 0.2, w / 2, h / 2, w * 0.72);
+  g.addColorStop(0, "rgba(0,0,0,0)");
+  g.addColorStop(1, `rgba(36, 18, 48, ${0.16 + star * 0.22})`);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, h);
+}
+
+function drawCan(ctx, x, y) {
+  ctx.save();
+  ctx.translate(x + 16, y - 26);
+  ctx.rotate(-0.4);
+  ctx.fillStyle = "#f4c1d2";
+  roundRect(ctx, -8, -6, 22, 14, 4);
+  ctx.fill();
+  ctx.strokeStyle = "#fff";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(12, -2);
+  ctx.lineTo(22, -8);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function heart(ctx, x, y, s) {
+  ctx.beginPath();
+  ctx.moveTo(x, y + s);
+  ctx.bezierCurveTo(x - s * 2, y - s, x - s * 0.4, y - s * 1.6, x, y - s * 0.4);
+  ctx.bezierCurveTo(x + s * 0.4, y - s * 1.6, x + s * 2, y - s, x, y + s);
+  ctx.fill();
+}
+
+function thumbURL(canvas) {
+  try {
+    return canvas.toDataURL("image/png");
+  } catch {
+    return "";
+  }
+}
+
+/* ===== garden.js ===== */
+const HINTS = {
+  explorar: "Desliza para caminar. Toca para mimar o descubrir.",
+  sembrar: "Toca un cuadro de tierra vacío.",
+  regar: "Desliza el agua sobre las plantas. En el borde, la vista se mueve.",
+  adornar: "Toca un círculo marcado para poner o quitar.",
+};
+
+const ICONS = {
+  explorar: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3.5M12 18v3.5M2.5 12H6M18 12h3.5"/></svg>`,
+  sembrar: `<svg viewBox="0 0 24 24"><path d="M12 21V10"/><path d="M12 14c-4-1-6-4-6-8 4 0 7 2 8 5"/><path d="M12 12c3-1 6-1 8-4-1 5-4 7-8 7"/></svg>`,
+  regar: `<svg viewBox="0 0 24 24"><path d="M6 10h8l2 3H8z"/><path d="M14 11c2-3 5-3 6-1"/><path d="M8 16c.6 1.4 2 1.4 2.4 0M12 17c.6 1.4 2 1.4 2.4 0"/></svg>`,
+  adornar: `<svg viewBox="0 0 24 24"><path d="M12 3v3M8 8h8v5l-2 2H10L8 13z"/><path d="M10 18h4M12 15v5"/></svg>`,
+  album: `<svg viewBox="0 0 24 24"><path d="M6 4h9a3 3 0 0 1 3 3v13H8a2 2 0 0 0-2 2z"/><path d="M6 4v16"/></svg>`,
+};
+
+function el(root, name) {
+  return root.querySelector(`[data-el="${name}"]`);
+}
+
+function ensureCss() {
+  if (!document.getElementById("nr-jardin-font")) {
+    const link = document.createElement("link");
+    link.id = "nr-jardin-font";
+    link.rel = "stylesheet";
+    link.href = "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Nunito:wght@600;700;800&display=swap";
+    document.head.appendChild(link);
+  }
+}
+
+function mountGarden(root) {
+  ensureCss();
+  root.replaceChildren();
+  root.insertAdjacentHTML("beforeend", TEMPLATE);
+
+  const canvas = el(root, "canvas");
+  const ctx = canvas.getContext("2d", { alpha: false });
+  const art = bakeAll();
+  const loaded = loadState();
+  const state = loaded.state;
+  const sim = createSim();
+  const audio = createAudio();
+  audio.setMuted(!state.sound);
+
+  const cam = { x: ENTRANCE.x, y: 1420, zoom: 0.92, glide: false, tx: ENTRANCE.x, ty: 1420 };
+  const view = { w: 1, h: 1, dpr: 1, cam, tool: "explorar", sky: skyAt(state.clock), clock: state.clock, reduced: false };
+  const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches || false;
+  view.reduced = reduced;
+
+  let tool = "explorar";
+  let alive = true;
+  let raf = 0;
+  let last = performance.now();
+  let saveAt = 0;
+  let lastSquirt = 0;
+  let lastWaterSound = 0;
+  let fountainTapAt = 0;
+  let watering = false;
+  let edge = null;
+  const pointers = new Map();
+  let pinch = null;
+  let drag = null;
+  let holdTimer = 0;
+
+  const nameEl = el(root, "name");
+  const dewEl = el(root, "dew");
+  const clockEl = el(root, "clock");
+  const hintEl = el(root, "hint");
+  const placesEl = el(root, "places");
+  const toolsEl = el(root, "tools");
+  const sheet = el(root, "sheet");
+  const panel = el(root, "panel");
+  const toasts = el(root, "toasts");
+  const welcome = el(root, "welcome");
+  const soundBtn = el(root, "sound");
+
+  const ac = new AbortController();
+  const { signal } = ac;
+
+  function toast(message) {
+    const item = document.createElement("p");
+    item.className = "jg-toast";
+    item.textContent = message;
+    toasts.appendChild(item);
+    window.setTimeout(() => item.remove(), 3400);
+    while (toasts.children.length > 3) toasts.firstElementChild?.remove();
+  }
+
+  const hooks = {
+    onNote: toast,
+    onBloom(plant) {
+      const sp = speciesById(plant.species);
+      toast(`Se abrió la ${sp.name.toLowerCase()}.`);
+      audio.play("bloom");
+      burst(sim, plant.x, plant.y - 70, "petal", 12);
+    },
+    onUnlock(id) {
+      const sp = speciesById(id);
+      toast(`Nueva semilla: ${sp.name}.`);
+      audio.play("unlock");
+    },
+    onPlant() {
+      audio.play("plant");
+      toast("Semilla en la tierra. Riégala para verla crecer.");
+    },
+    onWater() {
+      if (state.tutorial === 1) {
+        state.tutorial = 2;
+        toast("Cuando una flor se abra, habrá semillas nuevas.");
+      }
+    },
+    onMimar() {
+      audio.play("mimar");
+    },
+  };
+
+  function saveSoon() {
+    saveAt = performance.now() + 400;
+  }
+
+  function paintChrome() {
+    nameEl.textContent = state.name;
+    dewEl.textContent = `${state.dew} rocío`;
+    clockEl.textContent = view.sky?.name || "Día";
+    hintEl.textContent = HINTS[tool] || "";
+    soundBtn.textContent = state.sound ? "Sonido" : "Silencio";
+    soundBtn.setAttribute("aria-pressed", state.sound ? "true" : "false");
+    for (const button of toolsEl.querySelectorAll("[data-tool]")) {
+      button.classList.toggle("is-on", button.dataset.tool === tool && button.dataset.tool !== "album");
+    }
+  }
+
+  function buildTools() {
+    toolsEl.replaceChildren();
+    for (const id of ["explorar", "sembrar", "regar", "adornar", "album"]) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "jg-tool";
+      button.dataset.tool = id;
+      button.innerHTML = `${ICONS[id]}<span>${labelTool(id)}</span>`;
+      button.addEventListener("click", () => {
+        audio.unlock();
+        audio.play("button");
+        if (id === "album") {
+          openAlbum();
+          return;
+        }
+        tool = id;
+        view.tool = tool;
+        paintChrome();
+        if (id === "sembrar") openSpecies();
+        if (id === "adornar") openDecos();
+      });
+      toolsEl.appendChild(button);
+    }
+  }
+
+  function labelTool(id) {
+    if (id === "explorar") return "Explorar";
+    if (id === "sembrar") return "Sembrar";
+    if (id === "regar") return "Regar";
+    if (id === "adornar") return "Adornar";
+    return "Álbum";
+  }
+
+  function updatePlaces() {
+    placesEl.replaceChildren();
+    for (const place of PLACES) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "jg-chip";
+      const secretName = place.secret && state.secrets.bear ? "Osito" : place.name;
+      button.textContent = secretName;
+      button.addEventListener("click", () => {
+        audio.play("button");
+        cam.tx = place.x;
+        cam.ty = place.y;
+        cam.glide = true;
+        closeSheet();
+      });
+      placesEl.appendChild(button);
+    }
+  }
+
+  function closeSheet() {
+    sheet.hidden = true;
+    panel.replaceChildren();
+  }
+
+  function openSheet(title, build) {
+    panel.replaceChildren();
+    const head = document.createElement("div");
+    head.className = "jg-sheet-head";
+    const h = document.createElement("h2");
+    h.textContent = title;
+    const close = document.createElement("button");
+    close.type = "button";
+    close.className = "jg-primary jg-small";
+    close.textContent = "Cerrar";
+    close.addEventListener("click", closeSheet);
+    head.append(h, close);
+    panel.appendChild(head);
+    build(panel);
+    sheet.hidden = false;
+  }
+
+  function openSpecies() {
+    openSheet("Semillas", (box) => {
+      const grid = document.createElement("div");
+      grid.className = "jg-grid";
+      for (const sp of SPECIES) {
+        const unlocked = state.unlocks.includes(sp.id);
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "jg-card";
+        card.disabled = !unlocked;
+        if (sp.id === state.selectedSpecies) card.classList.add("is-on");
+        const img = document.createElement("img");
+        img.alt = "";
+        img.src = thumbURL(art.thumbs.get(sp.id));
+        const name = document.createElement("strong");
+        name.textContent = sp.name;
+        const meta = document.createElement("span");
+        meta.textContent = unlocked ? (sp.cost ? `${sp.cost} rocío` : "Gratis") : sp.rule;
+        card.append(img, name, meta);
+        card.addEventListener("click", () => {
+          state.selectedSpecies = sp.id;
+          tool = "sembrar";
+          view.tool = tool;
+          audio.play("button");
+          closeSheet();
+          paintChrome();
+          hintEl.textContent = `Sembrar: ${sp.name}. Toca un cuadro de tierra.`;
+          saveSoon();
+        });
+        grid.appendChild(card);
+      }
+      box.appendChild(grid);
+    });
+  }
+
+  function openDecos() {
+    openSheet("Adornos", (box) => {
+      const note = document.createElement("p");
+      note.className = "jg-note";
+      note.textContent = "Toca un adorno y luego un círculo del jardín. Si el círculo está ocupado, se guarda.";
+      box.appendChild(note);
+      const grid = document.createElement("div");
+      grid.className = "jg-grid";
+      for (const deco of DECOS) {
+        const locked = (deco.id === "arco" && !state.secrets.bear) || (deco.id === "luna" && !state.sawNight);
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "jg-card";
+        card.disabled = locked;
+        if (deco.id === state.selectedDeco) card.classList.add("is-on");
+        const img = document.createElement("img");
+        img.alt = "";
+        img.src = thumbURL(art.deco.get(deco.id));
+        const name = document.createElement("strong");
+        name.textContent = deco.name;
+        const meta = document.createElement("span");
+        meta.textContent = locked ? deco.rule : deco.cost ? `${deco.cost} rocío` : "Regalo";
+        card.append(img, name, meta);
+        card.addEventListener("click", () => {
+          state.selectedDeco = deco.id;
+          tool = "adornar";
+          view.tool = tool;
+          audio.play("button");
+          closeSheet();
+          paintChrome();
+          saveSoon();
+        });
+        grid.appendChild(card);
+      }
+      box.appendChild(grid);
+    });
+  }
+
+  function openAlbum() {
+    const found = Object.values(state.secrets).filter(Boolean).length;
+    openSheet("Álbum del jardín", (box) => {
+      const stats = document.createElement("p");
+      stats.className = "jg-note";
+      stats.textContent = `${state.bloomsTotal} flores abiertas · ${state.hugs} abrazos · ${found}/6 secretos · ${state.dew} rocío`;
+      box.appendChild(stats);
+
+      box.appendChild(field("Nombre del jardín", state.name, (value) => {
+        state.name = value || "Nuestro Rinconcito";
+        paintChrome();
+        saveSoon();
+      }));
+
+      const seeds = document.createElement("div");
+      seeds.className = "jg-section";
+      const sh = document.createElement("h3");
+      sh.textContent = "Colección";
+      seeds.appendChild(sh);
+      const row = document.createElement("div");
+      row.className = "jg-mini";
+      for (const sp of SPECIES) {
+        const chip = document.createElement("span");
+        const on = state.bloomed.includes(sp.id) || state.plants.some((p) => p.species === sp.id && p.stage >= 4);
+        chip.textContent = state.unlocks.includes(sp.id) ? sp.name : "¿?";
+        chip.className = on ? "is-on" : "";
+        row.appendChild(chip);
+      }
+      seeds.appendChild(row);
+      box.appendChild(seeds);
+
+      box.appendChild(secretList());
+      box.appendChild(choiceBlock("Luz", TIME_MODES, state.timeMode, (id) => {
+        state.timeMode = id;
+        const mode = TIME_MODES.find((m) => m.id === id);
+        if (mode && mode.clock != null) state.clock = mode.clock;
+        saveSoon();
+      }));
+      box.appendChild(choiceBlock("Camino", [
+        { id: "piedra", name: "Piedra" },
+        { id: "petalos", name: "Pétalos" },
+        { id: "musgo", name: "Musgo" },
+      ], state.path, (id) => { state.path = id; saveSoon(); }));
+      box.appendChild(choiceBlock("Fuente", [
+        { id: "clasica", name: "Clásica" },
+        { id: "fresas", name: "Fresas" },
+        { id: "luciernagas", name: "Luces" },
+      ], state.fountain, (id) => { state.fountain = id; saveSoon(); }));
+
+      if (state.secrets.bear) {
+        box.appendChild(field("Cartel del osito", state.sign, (value) => {
+          state.sign = value || "Rincón del Osito";
+          saveSoon();
+        }));
+        box.appendChild(choiceBlock("Cinta del osito", RIBBONS, state.ribbon, (id) => {
+          state.ribbon = id;
+          saveSoon();
+        }));
+      }
+
+      const help = document.createElement("div");
+      help.className = "jg-section";
+      help.innerHTML = `<h3>Cómo cuidar</h3>
+        <p>Riega para que crezcan. Una flor abierta se puede mimar con un toque.</p>
+        <p>Mantén pulsada una flor abierta para recoger un ramo y verla crecer otra vez.</p>
+        <p>De noche, una luciérnaga dorada cruza hacia el seto del norte.</p>`;
+      box.appendChild(help);
+
+      const reset = document.createElement("button");
+      reset.type = "button";
+      reset.className = "jg-quiet";
+      reset.textContent = "Empezar de nuevo";
+      reset.addEventListener("click", () => {
+        if (reset.dataset.arm !== "1") {
+          reset.dataset.arm = "1";
+          reset.textContent = "Sí, borrar este jardín";
+          return;
+        }
+        localStorage.removeItem(SAVE_KEY);
+        window.location.reload();
+      });
+      box.appendChild(reset);
+    });
+  }
+
+  function field(label, value, onInput) {
+    const wrap = document.createElement("label");
+    wrap.className = "jg-field";
+    wrap.append(document.createTextNode(label));
+    const input = document.createElement("input");
+    input.maxLength = 28;
+    input.value = value;
+    input.autocomplete = "off";
+    input.addEventListener("input", () => onInput(input.value.trim().slice(0, 28)));
+    wrap.appendChild(input);
+    return wrap;
+  }
+
+  function choiceBlock(title, options, current, onPick) {
+    const wrap = document.createElement("div");
+    wrap.className = "jg-section";
+    const h = document.createElement("h3");
+    h.textContent = title;
+    const row = document.createElement("div");
+    row.className = "jg-row";
+    for (const option of options) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "jg-choice";
+      if (option.id === current) button.classList.add("is-on");
+      button.textContent = option.name;
+      button.addEventListener("click", () => {
+        onPick(option.id);
+        audio.play("button");
+        for (const peer of row.children) peer.classList.remove("is-on");
+        button.classList.add("is-on");
+        paintChrome();
+      });
+      row.appendChild(button);
+    }
+    wrap.append(h, row);
+    return wrap;
+  }
+
+  function secretList() {
+    const wrap = document.createElement("div");
+    wrap.className = "jg-section";
+    const h = document.createElement("h3");
+    h.textContent = "Secretos";
+    wrap.appendChild(h);
+    const items = [
+      ["stone", "Piedra cantarina", "Una piedra clara junto a la entrada."],
+      ["wish", "Deseo de la fuente", "Toca la fuente varias veces, con calma."],
+      ["bug", "Mariquita", "Hay hojas junto al huerto de fresas."],
+      ["berry", "Fresa brillante", "Brilla en el huerto, sin que nadie la plantara."],
+      ["lily", "Estanque", "Toca el agua del estanque."],
+      ["bear", "Rincón del osito", "De noche sigue la luz dorada hasta el seto, o la llave del árbol grande."],
+    ];
+    for (const [key, title, hint] of items) {
+      const p = document.createElement("p");
+      p.className = "jg-secret";
+      const strong = document.createElement("strong");
+      strong.textContent = state.secrets[key] ? title : "Aún escondido";
+      p.append(strong, document.createTextNode(` — ${state.secrets[key] ? "encontrado" : hint}`));
+      wrap.appendChild(p);
+    }
+    return wrap;
+  }
+
+  function screenPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+  }
+
+  function toWorld(sx, sy) {
+    return {
+      x: (sx - view.w / 2) / cam.zoom + cam.x,
+      y: (sy - view.h / 2) / cam.zoom + cam.y,
+    };
+  }
+
+  function clearHold() {
+    if (holdTimer) window.clearTimeout(holdTimer);
+    holdTimer = 0;
+  }
+
+  function squirt(x, y) {
+    const now = performance.now();
+    lastSquirt = now;
+    const n = waterNear(state, x, y, now, hooks);
+    if (now - lastWaterSound > 180) {
+      lastWaterSound = now;
+      audio.play("water");
+    }
+    burst(sim, x, y - 20, "drop", n ? 4 : 2);
+    saveSoon();
+  }
+
+  function handleTap(x, y) {
+    if (tool === "sembrar") {
+      const slot = nearestSlot(x, y, 62, "plant");
+      if (!slot) {
+        toast("Busca un cuadro de tierra. Los círculos suaves marcan el sitio.");
+        return;
+      }
+      if (plantInSlot(state, slot, hooks)) {
+        const plant = state.plants[state.plants.length - 1];
+        burst(sim, plant.x, plant.y - 20, "spark", 8);
+        saveSoon();
+      }
+      return;
+    }
+    if (tool === "adornar") {
+      const slot = nearestSlot(x, y, 58, "deco");
+      if (!slot) {
+        toast("Busca un círculo marcado en el camino.");
+        return;
+      }
+      if (placeDeco(state, slot, hooks)) {
+        audio.play("plant");
+        saveSoon();
+      }
+      return;
+    }
+    if (tool === "regar") {
+      squirt(x, y);
+      return;
+    }
+    interact(x, y);
+  }
+
+  function interact(x, y) {
+    const hits = [];
+    const add = (type, px, py, r) => {
+      const d = Math.hypot(px - x, py - y);
+      if (d <= r) hits.push({ type, d });
+    };
+    if (state.secrets.bear) add("bear", BEAR.x, BEAR.y - 20, 90);
+    add("gate", GATE.x, GATE.y, 70);
+    add("stone", STONE.x, STONE.y, 40);
+    add("leaves", LEAVES.x, LEAVES.y, 42);
+    add("berry", BERRY.x, BERRY.y, 40);
+    add("fountain", FOUNTAIN.x, FOUNTAIN.y, 84);
+    add("pond", POND.x, POND.y, 110);
+    add("tree", BIG_TREE.x, BIG_TREE.y - 40, 86);
+    hits.sort((a, b) => a.d - b.d);
+    if (hits.length) {
+      runHit(hits[0].type, x, y);
+      return;
+    }
+    const plant = nearestPlant(state, x, y, 58);
+    if (plant) {
+      mimar(state, plant, performance.now(), hooks);
+      burst(sim, plant.x, plant.y - 64, "spark", 6);
+      if (plant.stage >= 4 && !state.toldHarvest) {
+        state.toldHarvest = true;
+        toast("Mantén pulsada una flor abierta para recoger un ramo.");
+      }
+      saveSoon();
+      return;
+    }
+  }
+
+  function runHit(type) {
+    if (type === "bear") {
+      sim.hug = 1.1;
+      state.hugs += 1;
+      audio.play("hug");
+      burst(sim, BEAR.x, BEAR.y - 40, "heart", 8);
+      if (state.hugs === 1) toast("El osito te devuelve un abrazo.");
+      else if (state.hugs % 5 === 0) toast(`Van ${state.hugs} abrazos.`);
+      saveSoon();
+      return;
+    }
+    if (type === "gate") {
+      if (state.secrets.bear) {
+        cam.tx = BEAR.x;
+        cam.ty = BEAR.y;
+        cam.glide = true;
+        toast("El rincón del osito está en calma.");
+        return;
+      }
+      const night = skyAt(state.clock).star > 0.45;
+      if (state.key || night) {
+        state.secrets.bear = true;
+        state.dew += 25;
+        audio.play("secret");
+        burst(sim, GATE.x, GATE.y - 20, "petal", 16);
+        burst(sim, BEAR.x, BEAR.y - 30, "heart", 8);
+        toast("El seto se abre. Encontraste el rincón del osito.");
+        cam.tx = BEAR.x;
+        cam.ty = BEAR.y - 10;
+        cam.glide = true;
+        updatePlaces();
+        saveSoon();
+      } else {
+        toast("El seto duerme. Vuelve de noche o busca la llave del árbol grande.");
+      }
+      return;
+    }
+    if (type === "stone") {
+      audio.play("stone");
+      burst(sim, STONE.x, STONE.y - 10, "spark", 6);
+      if (!state.secrets.stone) {
+        state.secrets.stone = true;
+        state.dew += 8;
+        toast("La piedra cantarina despierta.");
+        saveSoon();
+      }
+      return;
+    }
+    if (type === "leaves") {
+      burst(sim, LEAVES.x, LEAVES.y - 8, "spark", 5);
+      if (!state.secrets.bug) {
+        state.secrets.bug = true;
+        state.dew += 8;
+        audio.play("secret");
+        toast("Una mariquita vivía bajo las hojas.");
+        saveSoon();
+      }
+      return;
+    }
+    if (type === "berry") {
+      if (!state.secrets.berry) {
+        state.secrets.berry = true;
+        state.dew += 10;
+        checkUnlocks(state, hooks);
+        audio.play("secret");
+        toast("La fresa brillante comparte sus semillas.");
+        saveSoon();
+      }
+      burst(sim, BERRY.x, BERRY.y - 10, "spark", 6);
+      return;
+    }
+    if (type === "fountain") {
+      const now = performance.now();
+      if (now - fountainTapAt > 4000) state.fountainTaps = 0;
+      fountainTapAt = now;
+      state.fountainTaps += 1;
+      audio.play("tap");
+      burst(sim, FOUNTAIN.x, FOUNTAIN.y - 20, "drop", 6);
+      if (!state.secrets.wish && state.fountainTaps >= 5) {
+        state.secrets.wish = true;
+        state.dew += 15;
+        checkUnlocks(state, hooks);
+        audio.play("secret");
+        toast("La fuente escuchó. Nació la flor de estrella.");
+        saveSoon();
+      } else if (!state.secrets.wish) {
+        toast(`La fuente escucha… ${state.fountainTaps}/5`);
+      }
+      return;
+    }
+    if (type === "pond") {
+      state.pondTaps += 1;
+      burst(sim, POND.x, POND.y, "drop", 5);
+      audio.play("tap");
+      if (!state.secrets.lily && state.pondTaps >= 3) {
+        state.secrets.lily = true;
+        state.dew += 12;
+        checkUnlocks(state, hooks);
+        audio.play("secret");
+        toast("El estanque te regala el lirio de agua.");
+        saveSoon();
+      } else if (!state.secrets.lily) {
+        toast(`El estanque se mueve… ${state.pondTaps}/3`);
+      }
+      return;
+    }
+    if (type === "tree") {
+      burst(sim, BIG_TREE.x, BIG_TREE.y - 120, "petal", 6);
+      if (state.key) return;
+      if (state.bloomsTotal >= 4 || state.dew >= 48) {
+        state.key = true;
+        state.dew += 5;
+        audio.play("secret");
+        toast("Una llavecita de pétalo. El seto del norte te espera.");
+        saveSoon();
+      } else {
+        toast("Este árbol guarda algo. Cuida unas flores más.");
+      }
+    }
+  }
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    const cap = rect.width < 520 ? 1.35 : 1.7;
+    const dpr = Math.min(window.devicePixelRatio || 1, cap);
+    view.w = Math.max(1, rect.width);
+    view.h = Math.max(1, rect.height);
+    view.dpr = dpr;
+    canvas.width = Math.max(1, Math.round(view.w * dpr));
+    canvas.height = Math.max(1, Math.round(view.h * dpr));
+  }
+
+  function clampCam() {
+    const hw = view.w / (2 * cam.zoom);
+    const hh = view.h / (2 * cam.zoom);
+    const minX = Math.min(hw - 30, 1180);
+    const maxX = Math.max(2400 - hw + 30, 1180);
+    const minY = Math.min(hh - 30, 800);
+    const maxY = Math.max(1700 - hh + 30, 800);
+    cam.x = clamp(cam.x, minX, maxX);
+    cam.y = clamp(cam.y, minY, maxY);
+  }
+
+  function frame(now) {
+    if (!alive) return;
+    const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
+    last = now;
+    if (state.timeMode === "auto") state.clock = (state.clock + dt / 210) % 1;
+    const sky = skyAt(state.clock);
+    if (sky.star > 0.72) state.sawNight = true;
+    view.sky = sky;
+    view.clock = state.clock;
+    view.tool = tool;
+    setNight(sim, sky.star);
+    if (cam.glide) {
+      cam.x += (cam.tx - cam.x) * Math.min(1, dt * 3);
+      cam.y += (cam.ty - cam.y) * Math.min(1, dt * 3);
+      if (Math.hypot(cam.tx - cam.x, cam.ty - cam.y) < 3) cam.glide = false;
+    }
+    if (watering && edge) {
+      const m = 52;
+      if (edge.x < m) cam.x -= dt * 280;
+      if (edge.x > view.w - m) cam.x += dt * 280;
+      if (edge.y < m) cam.y -= dt * 280;
+      if (edge.y > view.h - m) cam.y += dt * 280;
+    }
+    clampCam();
+    tickGrowth(state, dt, hooks);
+    stepSim(sim, state, dt);
+    if (view.w > 2 && view.h > 2) drawFrame(ctx, view, state, sim, art);
+    const near = Math.hypot(cam.x - FOUNTAIN.x, cam.y - FOUNTAIN.y) < 460;
+    audio.setAmbient(sky.star, near);
+    if ((now / 200 | 0) !== (lastHud | 0)) {
+      clockEl.textContent = sky.name;
+      dewEl.textContent = `${state.dew} rocío`;
+      lastHud = now / 200;
+    }
+    if (saveAt && now > saveAt) {
+      saveAt = 0;
+      saveState(state);
+    }
+    raf = window.requestAnimationFrame(frame);
+  }
+
+  let lastHud = 0;
+
+  canvas.addEventListener("pointerdown", (e) => {
+    audio.unlock();
+    if (e.cancelable) e.preventDefault();
+    canvas.setPointerCapture?.(e.pointerId);
+    const p = screenPos(e);
+    pointers.set(e.pointerId, p);
+    if (pointers.size >= 2) {
+      const pts = [...pointers.values()];
+      pinch = { dist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1, zoom: cam.zoom };
+      clearHold();
+      drag = null;
+      watering = false;
+      return;
+    }
+    const world = toWorld(p.x, p.y);
+    sim.pointer.down = true;
+    sim.pointer.x = world.x;
+    sim.pointer.y = world.y;
+    sim.pointer.sx = p.x;
+    sim.pointer.sy = p.y;
+    drag = { id: e.pointerId, x: p.x, y: p.y, camx: cam.x, camy: cam.y, moved: false, held: false, wx: world.x, wy: world.y };
+    if (tool === "regar") {
+      watering = true;
+      edge = p;
+      squirt(world.x, world.y);
+    } else {
+      clearHold();
+      holdTimer = window.setTimeout(() => {
+        if (!drag) return;
+        drag.held = true;
+        const plant = nearestPlant(state, drag.wx, drag.wy, 64);
+        if (plant && plant.stage >= 4 && tool === "explorar") {
+          harvest(state, plant, hooks);
+          audio.play("bloom");
+          burst(sim, plant.x, plant.y - 60, "petal", 10);
+          saveSoon();
+        }
+      }, 520);
+    }
+  }, { signal });
+
+  canvas.addEventListener("pointermove", (e) => {
+    if (!pointers.has(e.pointerId)) return;
+    const p = screenPos(e);
+    pointers.set(e.pointerId, p);
+    if (pointers.size >= 2 && pinch) {
+      const pts = [...pointers.values()];
+      const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1;
+      cam.zoom = clamp(pinch.zoom * (d / pinch.dist), 0.55, 1.45);
+      cam.glide = false;
+      return;
+    }
+    if (!drag || drag.id !== e.pointerId) return;
+    const dx = p.x - drag.x;
+    const dy = p.y - drag.y;
+    const world = toWorld(p.x, p.y);
+    sim.pointer.x = world.x;
+    sim.pointer.y = world.y;
+    sim.pointer.sx = p.x;
+    sim.pointer.sy = p.y;
+    if (Math.hypot(dx, dy) > 12) {
+      drag.moved = true;
+      clearHold();
+    }
+    if (tool === "regar") {
+      edge = p;
+      if (performance.now() - lastSquirt > 80) squirt(world.x, world.y);
+      return;
+    }
+    if (drag.moved) {
+      cam.x = drag.camx - dx / cam.zoom;
+      cam.y = drag.camy - dy / cam.zoom;
+      cam.glide = false;
+      if (state.tutorial === 0 && state.welcomed) {
+        state.tutorial = 1;
+        toast("Toca Regar y cuida las plantas que ya viven aquí.");
+        saveSoon();
+      }
+    }
+  }, { signal });
+
+  const endPointer = (e) => {
+    pointers.delete(e.pointerId);
+    if (pointers.size < 2) pinch = null;
+    if (drag && drag.id === e.pointerId) {
+      const tap = !drag.moved && !drag.held;
+      const wx = drag.wx;
+      const wy = drag.wy;
+      drag = null;
+      clearHold();
+      if (tap) handleTap(wx, wy);
+    }
+    if (pointers.size === 0) {
+      sim.pointer.down = false;
+      watering = false;
+      edge = null;
+    }
+  };
+  canvas.addEventListener("pointerup", endPointer, { signal });
+  canvas.addEventListener("pointercancel", endPointer, { signal });
+
+  canvas.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    cam.zoom = clamp(cam.zoom * (e.deltaY > 0 ? 0.92 : 1.08), 0.55, 1.45);
+  }, { passive: false, signal });
+
+  window.addEventListener("keydown", (e) => {
+    const tag = e.target && e.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    const step = 80 / cam.zoom;
+    if (e.key === "ArrowLeft") cam.x -= step;
+    else if (e.key === "ArrowRight") cam.x += step;
+    else if (e.key === "ArrowUp") cam.y -= step;
+    else if (e.key === "ArrowDown") cam.y += step;
+    else if (e.key === "+" || e.key === "=") cam.zoom = clamp(cam.zoom * 1.08, 0.55, 1.45);
+    else if (e.key === "-" || e.key === "_") cam.zoom = clamp(cam.zoom * 0.92, 0.55, 1.45);
+    else if (e.key === "Escape") closeSheet();
+    else return;
+    cam.glide = false;
+    e.preventDefault();
+  }, { signal });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) saveState(state);
+  }, { signal });
+
+  el(root, "zoom-in").addEventListener("click", () => {
+    cam.zoom = clamp(cam.zoom * 1.12, 0.55, 1.45);
+    audio.play("button");
+  });
+  el(root, "zoom-out").addEventListener("click", () => {
+    cam.zoom = clamp(cam.zoom * 0.9, 0.55, 1.45);
+    audio.play("button");
+  });
+  soundBtn.addEventListener("click", () => {
+    state.sound = !state.sound;
+    audio.setMuted(!state.sound);
+    if (state.sound) audio.unlock();
+    audio.play("button");
+    paintChrome();
+    saveSoon();
+  });
+
+  sheet.addEventListener("click", (e) => {
+    if (e.target === sheet) closeSheet();
+  });
+  panel.addEventListener("click", (e) => e.stopPropagation());
+
+  const form = el(root, "form");
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    audio.unlock();
+    const input = form.querySelector("input");
+    state.name = (input.value || "Nuestro Rinconcito").trim().slice(0, 28) || "Nuestro Rinconcito";
+    state.welcomed = true;
+    welcome.hidden = true;
+    paintChrome();
+    toast("Desliza para explorar. Las plantas ya te esperan.");
+    if (loaded.note) toast(loaded.note);
+    saveState(state);
+  });
+
+  buildTools();
+  updatePlaces();
+  paintChrome();
+  welcome.hidden = state.welcomed;
+  if (state.welcomed && loaded.note) toast(loaded.note);
+
+  const observer = new ResizeObserver(() => resize());
+  observer.observe(root);
+  resize();
+  raf = window.requestAnimationFrame(frame);
+
+  window.__jardin = {
+    ready: true,
+    get dew() { return state.dew; },
+    get name() { return state.name; },
+    get tool() { return tool; },
+    get secrets() { return { ...state.secrets }; },
+    get plants() { return state.plants.map((p) => ({ species: p.species, stage: p.stage, water: p.water })); },
+  };
+
+  return () => {
+    alive = false;
+    window.cancelAnimationFrame(raf);
+    clearHold();
+    ac.abort();
+    observer.disconnect();
+    audio.stop();
+    if (window.__jardin) window.__jardin.ready = false;
+    root.replaceChildren();
+  };
+}
+
+const TEMPLATE = `
+<div class="jg">
+  <canvas data-el="canvas"></canvas>
+  <div class="jg-hud">
+    <header class="jg-top">
+      <div>
+        <p class="jg-kicker">Nuestro Rinconcito</p>
+        <p class="jg-name" data-el="name">Nuestro Rinconcito</p>
+      </div>
+      <div class="jg-top-actions">
+        <p class="jg-dew" data-el="dew">0 rocío</p>
+        <button type="button" class="jg-iconbtn" data-el="sound" aria-pressed="true">Sonido</button>
+      </div>
+    </header>
+    <div class="jg-sub">
+      <p class="jg-clock" data-el="clock">Día</p>
+      <div class="jg-places" data-el="places"></div>
+    </div>
+  </div>
+  <div class="jg-zoom">
+    <button type="button" data-el="zoom-in" aria-label="Acercar">+</button>
+    <button type="button" data-el="zoom-out" aria-label="Alejar">−</button>
+  </div>
+  <div class="jg-toasts" data-el="toasts"></div>
+  <p class="jg-hint" data-el="hint"></p>
+  <nav class="jg-tools" data-el="tools" aria-label="Herramientas del jardín"></nav>
+  <div class="jg-sheet" data-el="sheet" hidden>
+    <div class="jg-panel" data-el="panel"></div>
+  </div>
+  <div class="jg-welcome" data-el="welcome">
+    <form class="jg-hero" data-el="form">
+      <p class="jg-kicker">Un jardín vivo</p>
+      <h2>El jardín que crece contigo</h2>
+      <p>Planta, riega y quédate a mirar. Hay secretos entre las hojas.</p>
+      <label class="jg-field">Nombre del jardín
+        <input name="gardenName" maxlength="28" value="Nuestro Rinconcito" autocomplete="off" />
+      </label>
+      <button class="jg-primary" type="submit">Entrar al jardín</button>
+    </form>
+  </div>
+</div>`;
+
+window.__JardinModule = { mountGarden };
+
+window.mountGarden = mountGarden;
+
+    </script>
+    <script>
+      (function(){
+        const root = document.getElementById("jardin-root");
+        if (root && window.mountGarden) window.mountGarden(root);
+      })();
+    </script>
+  </body>
+</html>
