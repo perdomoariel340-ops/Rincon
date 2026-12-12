@@ -562,7 +562,125 @@ header .sub{font-size:.95rem;text-wrap:balance}
 @media(max-height:650px){#mg.cook-mode .cook-app{grid-template-rows:auto minmax(130px,1fr) auto auto auto auto;gap:3px}#mg.cook-mode .cook-ingredient{min-height:37px}#mg.cook-mode .cook-tip{font-size:.55rem}}
 @media(prefers-reduced-motion:reduce){.cook-serve,.cook-ingredient{transition:none}}
 </style>
-<style id="nr-expansion-style">.nrMovieDoor{border-color:#ccbdcf!important;background:linear-gradient(110deg,#f5eef8,#fff)!important;color:#755c78!important}.nrMovieDoor small{color:#807083}</style></head>
+<style id="nr-expansion-style">.nrMovieDoor{border-color:#ccbdcf!important;background:linear-gradient(110deg,#f5eef8,#fff)!important;color:#755c78!important}.nrMovieDoor small{color:#807083}</style><style id="nr-v2-inicio-musica">
+/* ===== v2 · Frasco de razones, Cita sorpresa, Sobre del día y Música ===== */
+.rj-tools[hidden],.dt-acts[hidden],.dy-open[hidden],.dy-tap[hidden],.te-ov[hidden],.mp-edit[hidden]{display:none!important}
+.hm-card .reason-add button.x,.rj-item button.x{flex:none;width:36px;height:36px;padding:0;margin:0;background:#fbe4ee;color:#a05c7d;font-size:.9rem;border-radius:50%}
+.rj-item button.x.sure{width:auto;min-width:36px;padding:0 11px;border-radius:99px;background:#d9457a;color:#fff;font-size:.72rem}
+
+/* --- Frasco --- */
+.rj-stage{position:relative;display:grid;place-items:center;height:152px;margin:0 auto 4px}
+.rj-jar{position:relative;z-index:1;width:118px;height:140px;padding:0;background:none!important;border-radius:0;box-shadow:none!important;transform:rotate(-2deg);-webkit-tap-highlight-color:transparent;transition:transform .2s}
+.rj-jar:active{transform:rotate(-2deg) scale(.95)}
+.rj-jar svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 14px #b65a8033)}
+.rj-jar .rj-glow{animation:rj-glow 3s ease-in-out infinite}
+@keyframes rj-glow{50%{opacity:.55}}
+.rj-jar.shake{animation:rj-shake .6s ease-in-out}
+@keyframes rj-shake{0%,100%{transform:rotate(-2deg)}15%{transform:rotate(-10deg) translateY(-4px)}35%{transform:rotate(9deg) translateY(-6px)}55%{transform:rotate(-7deg) translateY(-3px)}78%{transform:rotate(4deg)}}
+.rj-slip{position:absolute;z-index:2;left:50%;top:24px;width:44px;height:30px;margin-left:-22px;border:2px solid #f0a9c6;border-radius:6px;background:linear-gradient(145deg,#fff,#ffe6f0);box-shadow:0 4px 10px #b65a8033;opacity:0;pointer-events:none;animation:rj-slip .9s ease-out forwards}
+.rj-slip:after{content:"♥";position:absolute;inset:0;display:grid;place-items:center;color:#e0527f;font-size:.9rem}
+@keyframes rj-slip{0%{opacity:0;transform:translateY(24px) rotate(-12deg) scale(.55)}25%{opacity:1}100%{opacity:0;transform:translateY(-22px) rotate(8deg) scale(1.25)}}
+.rj-h{position:absolute;z-index:2;left:50%;top:42%;font-size:1.1rem;opacity:0;pointer-events:none;animation:rj-float 1.5s ease-out forwards}
+@keyframes rj-float{0%{opacity:0;transform:translate(0,0) scale(.5)}18%{opacity:1}100%{opacity:0;transform:translate(var(--dx,0),-92px) scale(1.15)}}
+.rj-note-wrap{max-width:390px;margin:0 auto 10px}
+.reason-note{margin-bottom:8px}
+.reason-note.pop{animation:rj-unfold .55s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes rj-unfold{from{opacity:0;transform:translateY(16px) scale(.9)}to{opacity:1;transform:none}}
+.rj-tools{display:flex;justify-content:center;gap:8px}
+.rj-tool{min-height:40px;padding:9px 15px;font-size:.8rem;background:#fde7f0;color:#a83e75;border:1px solid #f3cadb}
+.rj-tool.on{background:linear-gradient(135deg,#e0688f,#c4457a);color:#fff;border-color:transparent}
+.rj-msg{min-height:1.1em;margin:6px 0 0;font-size:.74rem;color:#a05c7d}
+.reason-draw:disabled,.date-draw:disabled{opacity:.7}
+.rj-prog{max-width:290px;height:6px;margin:11px auto 0;border-radius:6px;background:#f8dce8;overflow:hidden}
+.rj-prog i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#f5a3c4,#d9548a);transition:width .5s}
+.reason-count{margin-top:7px}
+.reason-add summary span,.dt-saved summary span{font-weight:600;opacity:.8}
+.rj-list{display:grid;gap:7px;margin-top:9px}
+.rj-item{display:flex;align-items:center;gap:8px;padding:9px 9px 9px 12px;border:1px solid #f6dce8;border-radius:15px;background:#fff9fc;text-align:left}
+.rj-item .rj-read{flex:1;min-width:0;padding:0;background:none;color:#75465d;border-radius:0;text-align:left;font-family:Georgia,serif;font-size:.84rem;font-weight:400;line-height:1.45}
+.rj-item p{flex:1;min-width:0;margin:0;font-family:Georgia,serif;font-size:.84rem;line-height:1.45;color:#75465d;overflow-wrap:anywhere}
+.rj-empty{padding:9px;text-align:center;color:#a17b8e;font-size:.78rem;line-height:1.45}
+.rj-sub{margin:12px 2px 0;font-size:.66rem;letter-spacing:.2em;font-weight:800;color:#c06b91;text-transform:uppercase}
+
+/* --- Cita sorpresa --- */
+.date-moods{grid-template-columns:repeat(2,1fr)}
+.date-moods button{flex-direction:row;justify-content:center;gap:8px;min-height:50px;padding:10px 6px;font-size:.82rem}
+.date-moods button i{font-size:1.3rem}
+.date-reveal{min-height:118px}
+.date-reveal small{max-width:330px;font-size:.84rem;line-height:1.5;color:#8a5f75}
+.date-reveal p b{font-weight:700}
+.date-reveal .dt-tag{display:inline-block;margin:0;padding:3px 10px;border-radius:99px;background:#fde7f0;color:#b13c70;font-size:.68rem;font-weight:800;letter-spacing:.04em}
+.date-reveal.think>span{animation:dt-bounce .45s ease-in-out infinite alternate}
+@keyframes dt-bounce{to{transform:translateY(-7px) rotate(10deg)}}
+.dt-acts{display:flex;justify-content:center;gap:8px;margin:0 0 11px}
+.dt-chk{flex:none;width:36px;height:36px;padding:0;border-radius:50%;background:#fff;color:#c06b91;border:2px solid #efb3cb;font-size:1rem}
+.dt-item.done .dt-chk{background:#e0688f;border-color:#e0688f;color:#fff}
+.dt-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:left}
+.dt-tx b{font-size:.86rem;color:#8d2f66;overflow-wrap:anywhere}
+.dt-tx small{margin:0;text-align:left;font-size:.76rem;line-height:1.4;color:#98677e}
+.dt-item.done .dt-tx b{text-decoration:line-through;opacity:.6}
+.dt-item.done .dt-tx small{opacity:.6}
+.reason-add input{width:100%;margin:0 0 7px;padding:11px 12px;border:1.5px solid #f3bfd5;border-radius:14px;font:inherit;font-size:.86rem;color:#6b4054;background:#fff;outline:0}
+.reason-add input:focus{border-color:#e0668f;box-shadow:0 0 0 3px #f7a9c855}
+.reason-add textarea{margin-bottom:0}
+
+/* --- Sobre del día --- */
+.dy-wrap{display:grid;place-items:center;padding-top:40px;margin:6px 0 2px}
+.dy-env{position:relative;width:158px;height:108px;padding:0;background:none!important;border-radius:0;box-shadow:none!important;perspective:520px;transform:rotate(-2deg);-webkit-tap-highlight-color:transparent;animation:dy-bob 3.2s ease-in-out infinite}
+.dy-env.open,.dy-env.done{animation:none}
+@keyframes dy-bob{50%{transform:rotate(-2deg) translateY(-5px)}}
+.dy-env>span{position:absolute;display:block}
+.dy-back{inset:0;z-index:0;border-radius:11px;background:linear-gradient(150deg,#f9c4da,#f0a0c1);box-shadow:0 14px 24px #b65a8033}
+.dy-paper{left:13px;right:13px;top:12px;bottom:8px;z-index:1;border-radius:7px;background:#fff;box-shadow:0 2px 8px #b65a8022;transition:transform .85s cubic-bezier(.2,.85,.25,1) .3s}
+.dy-paper:before{content:"";position:absolute;left:14px;right:14px;top:12px;height:3px;border-radius:3px;background:#f3c5d8;box-shadow:0 9px 0 #f3c5d8,0 18px 0 #f3c5d8}
+.dy-paper:after{content:"♥";position:absolute;left:0;right:0;top:-1px;text-align:center;color:#e0527f;font-size:.8rem;line-height:1;transform:translateY(-8px);opacity:0}
+.dy-env.open .dy-paper{transform:translateY(-46px)}
+.dy-front{inset:0;z-index:2;border-radius:11px;background:linear-gradient(160deg,#ffdbe9,#f6b0cd);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.dy-flap{left:0;right:0;top:0;height:60%;z-index:3;border-radius:11px 11px 0 0;background:linear-gradient(180deg,#f48db5,#f8b4ce);clip-path:polygon(0 0,100% 0,50% 93%);transform-origin:50% 0;transition:transform .6s ease,z-index 0s .3s}
+.dy-env.open .dy-flap{transform:rotateX(180deg);z-index:0}
+.dy-seal{left:50%;top:44%;z-index:4;width:34px;height:34px;margin:-17px 0 0 -17px;display:grid!important;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9cbd,#d9457a);color:#fff;font-size:1rem;box-shadow:0 3px 8px #8d2f6655;transition:opacity .3s}
+.dy-env.open .dy-seal{opacity:0}
+.dy-spark{position:absolute;z-index:1;color:#d95f91;font-size:1rem;pointer-events:none;animation:daily-twinkle 2.2s ease-in-out infinite}
+.dy-spark.a{left:calc(50% + 74px);top:34px}.dy-spark.b{left:calc(50% - 94px);top:78px;animation-delay:-1s;font-size:.8rem}
+.dy-tap{margin:8px 0 0;text-align:center;color:#b24a7c;font-size:.84rem;font-weight:700;animation:dy-pulse 2s ease-in-out infinite}
+@keyframes dy-pulse{50%{opacity:.55}}
+.dy-open{margin-top:10px;animation:dy-in .6s ease both}
+@keyframes dy-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.daily-content{font-size:1.05rem;line-height:1.65}
+.daily-answer label{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.daily-answer label .dy-count{flex:none;font-weight:600;font-size:.68rem;color:#b08098}
+.dy-acts{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;margin-top:7px}
+.dy-acts button{margin:0!important;min-height:44px}
+.dy-acts #dailyShare{background:#fde7f0!important;color:#a83e75;border:1px solid #f3cadb}
+.daily-history-wrap summary span{font-weight:600;opacity:.8}
+.daily-history-item{position:relative;padding-right:46px}
+.daily-history-item .dy-kind{display:block;margin:0 0 2px;font-size:.62rem;letter-spacing:.14em;font-weight:800;color:#c06b91}
+.daily-history-item button.x{position:absolute;right:6px;top:6px}
+.daily-note{margin-top:8px}
+
+/* --- Música: editar nombre y artista --- */
+.mp-edit{position:absolute!important;right:14px;top:14px;width:40px!important;height:40px!important;z-index:3}
+.track-act.edit{color:#d49ab5}
+.track-act.edit svg{width:18px;height:18px}
+#tracks .track-act{width:36px}
+#tracks li.edited .track-text b:after{content:" ✎";font-size:.7em;color:#c991ad}
+.te-ov{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;overscroll-behavior:contain;padding:max(14px,env(safe-area-inset-top)) 14px 14px;padding-top:max(14px,7vh);background:#2a0f2acf;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.te-box{width:100%;max-width:400px;margin:0 auto;padding:22px 18px 16px;border-radius:26px;background:linear-gradient(160deg,#fff,#fff2f8);color:#75465d;box-shadow:0 24px 50px #0006;animation:dy-in .3s ease both}
+.te-box h3{margin:0 0 2px;text-align:center;font-family:Georgia,serif;font-style:italic;font-weight:400;font-size:1.4rem;color:#7d2c57}
+.te-file{margin:2px 0 0;text-align:center;font-size:.72rem;color:#a17b8e;overflow-wrap:anywhere}
+.te-box label{display:block;margin:13px 0 0;font-size:.72rem;font-weight:800;letter-spacing:.08em;color:#a05c7d;text-transform:uppercase}
+.te-box input{display:block;width:100%;margin-top:5px;padding:13px 14px;border:1.5px solid #f3bfd5;border-radius:15px;font:inherit;font-size:1rem;letter-spacing:0;text-transform:none;color:#6b4054;background:#fff;outline:0}
+.te-box input:focus{border-color:#e0668f;box-shadow:0 0 0 3px #f7a9c855}
+.te-swap{display:block;margin:11px auto 0;min-height:40px;padding:9px 15px;font-size:.8rem;background:#f6d6e4;color:#944768}
+.te-acts{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-top:16px}
+.te-acts button{min-height:48px;padding:12px;font-size:.95rem}
+#teCancel{background:#f6d6e4;color:#944768}
+.te-reset{display:block;margin:10px auto 0;padding:8px 10px;background:transparent;color:#a83e75;font-size:.8rem;text-decoration:underline}
+.te-reset[hidden]{display:none}
+.te-msg{min-height:1.1em;margin:6px 0 0;font-size:.78rem;color:#b13c70}
+@media(prefers-reduced-motion:reduce){.rj-jar.shake,.rj-jar .rj-glow,.rj-slip,.rj-h,.reason-note.pop,.date-reveal.think>span,.dy-env,.dy-tap,.dy-open,.dy-spark,.te-box{animation:none}.dy-paper,.dy-flap{transition:none}}
+</style>
+</head>
 <body>
 <main>
 <div class="room" id="r-inicio">
@@ -572,7 +690,7 @@ header .sub{font-size:.95rem;text-wrap:balance}
   <p class="sub">Un mundo pequeño, un cariño enorme. 🍓</p>
 </header>
 <section class="home-hero"><p class="welcome" id="hi"></p><div class="count" id="count"></div><div class="qd" id="qd"></div></section><section class="panel hm-card"><div class="rc-head"><span class="music-kicker">PARA TI</span><h2>Te amo como...</h2></div><button type="button" class="gx-launch" id="tlOpen"><span class="gx-launch-ic">💞</span><span class="gx-launch-tx"><small>NUESTRAS</small><b>Historias de amor</b><span>9 parejas, 9 maneras de decirte cuánto te amo ✨</span></span></button></section>
-<section class="panel hm-card reason-card"><div class="rc-head"><span class="music-kicker">UN POQUITO DE CARIÑO</span><h2>Frasco de razones</h2><p>Por si hoy necesitas recordar por qué eres tan especial 💗</p></div><div class="reason-jar" aria-hidden="true"><span>💌</span><i>✦</i><i>♥</i><i>✧</i></div><p class="reason-note" id="reasonText" aria-live="polite">Dentro hay razones para sonreír. ¿Sacamos una?</p><button type="button" class="reason-draw" id="reasonDraw">Sacar una razón ✨</button><div class="reason-count" id="reasonCount"></div><details class="reason-add"><summary>＋ Escribir una razón tuya</summary><div><textarea id="reasonInput" maxlength="180" placeholder="Por ejemplo: Me encanta cómo te ríes cuando…" aria-label="Escribe una razón especial"></textarea><button type="button" id="reasonSave">Guardar en el frasco 💗</button><small id="reasonFeedback" aria-live="polite"></small></div></details></section><section class="panel hm-card date-card"><div class="rc-head"><span class="music-kicker">UNA IDEA PARA LOS DOS</span><h2>Cita sorpresa</h2><p>Elige el mood y Lotso les propone un plan bonito ✨</p></div><div class="date-moods" id="dateMoods" role="group" aria-label="Tipo de cita"><button type="button" class="on" data-date="home"><i>🏡</i>En casa</button><button type="button" data-date="out"><i>🌆</i>Salir</button><button type="button" data-date="simple"><i>🍓</i>Sencillito</button></div><div class="date-reveal" id="dateReveal" aria-live="polite"><span>💌</span><p>¿Listos para una idea linda juntos?</p></div><button type="button" class="date-draw" id="dateDraw">Sorpréndenos, Lotso 💗</button><small class="date-count" id="dateCount"></small></section><section class="panel hm-card daily-card"><div class="rc-head"><span class="music-kicker">UNA SORPRESA PARA HOY</span><h2>Sobre del día</h2><p>Un mensajito, una pregunta o una mini misión para compartir 💌</p></div><div class="daily-envelope" aria-hidden="true"><span>💌</span><i>✦</i></div><div class="daily-content" id="dailyContent" aria-live="polite"></div><div class="daily-kind" id="dailyKind"></div><div class="daily-answer"><label for="dailyReply">Tu respuesta o pensamiento de hoy</label><textarea id="dailyReply" maxlength="500" placeholder="Escribe aquí lo que quieras recordar…"></textarea><button type="button" id="dailySave">Guardar mi respuesta 💗</button><small id="dailyStatus" aria-live="polite"></small></div><details class="daily-history-wrap"><summary>Ver mis respuestas anteriores</summary><div id="dailyHistory"></div></details><small class="daily-note">Vuelve mañana para abrir otro sobre ✨</small></section><section class="panel hm-card"><div class="rc-head"><span class="music-kicker">PRÓXIMAMENTE</span><h2>Nuestras fechas</h2></div><div class="cdw" id="cd"></div></section>
+<section class="panel hm-card reason-card" id="reasonCard"><div class="rc-head"><span class="music-kicker">UN POQUITO DE CARIÑO</span><h2>Frasco de razones</h2><p>Por si hoy necesitas recordar por qué eres tan especial 💗</p></div><div class="rj-stage" id="rjStage"><button type="button" class="rj-jar" id="reasonJar" aria-label="Tocar el frasco para sacar una razón"><svg viewBox="0 0 120 140" aria-hidden="true"><defs><linearGradient id="rjGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".96"/><stop offset="1" stop-color="#ffd3e6" stop-opacity=".92"/></linearGradient><linearGradient id="rjLid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8c3d8"/><stop offset="1" stop-color="#e68db2"/></linearGradient></defs><ellipse class="rj-glow" cx="60" cy="74" rx="52" ry="58" fill="#ffc6dd" opacity=".35"/><path d="M27 32Q27 23 36 23H84Q93 23 93 32V117Q93 132 78 132H42Q27 132 27 117Z" fill="url(#rjGlass)" stroke="#ec9dbd" stroke-width="3"/><g stroke="#f1a6c4" stroke-width="1.6"><rect x="34" y="92" width="30" height="19" rx="3" fill="#ffe3ef" transform="rotate(-14 49 101)"/><rect x="58" y="96" width="30" height="19" rx="3" fill="#fff" transform="rotate(10 73 105)"/><rect x="36" y="108" width="32" height="18" rx="3" fill="#fde9c9" transform="rotate(6 52 117)"/><rect x="60" y="112" width="26" height="15" rx="3" fill="#e9defe" transform="rotate(-9 73 119)"/><rect x="42" y="78" width="26" height="17" rx="3" fill="#fff" transform="rotate(20 55 86)"/></g><path d="M60 100C49 91 44 85 44 79C44 74 48 71 52 71C56 71 59 73 60 76C61 73 64 71 68 71C72 71 76 74 76 79C76 85 71 91 60 100Z" fill="#e0527f"/><path d="M50 76C51 74 53 73 55 74" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".7"/><path d="M35 40V70" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/><rect x="31" y="9" width="58" height="19" rx="7" fill="url(#rjLid)" stroke="#e07aa5" stroke-width="2.5"/><path d="M38 15H70" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/><path d="M96 46l2.2 5 5 2.2-5 2.2-2.2 5-2.2-5-5-2.2 5-2.2z" fill="#e0527f" opacity=".85"/><path d="M18 62l1.6 3.6 3.6 1.6-3.6 1.6-1.6 3.6-1.6-3.6-3.6-1.6 3.6-1.6z" fill="#d95f91" opacity=".7"/></svg></button></div><div class="rj-note-wrap"><p class="reason-note" id="reasonText" aria-live="polite">Dentro hay razones para sonreír. ¿Sacamos una?</p><div class="rj-tools" id="rjTools" hidden><button type="button" class="rj-tool" id="rjFav" aria-pressed="false">♡ Guardar</button><button type="button" class="rj-tool" id="rjShare">Compartir 💌</button></div><small class="rj-msg" id="rjMsg" aria-live="polite"></small></div><button type="button" class="reason-draw" id="reasonDraw">Sacar una razón ✨</button><div class="rj-prog" aria-hidden="true"><i id="rjBar"></i></div><div class="reason-count" id="reasonCount"></div><details class="reason-add" id="rjFavWrap"><summary>💗 Mis razones favoritas <span id="rjFavN"></span></summary><div><div class="rj-list" id="rjFavList"></div></div></details><details class="reason-add"><summary>＋ Escribir una razón tuya</summary><div><textarea id="reasonInput" maxlength="180" placeholder="Por ejemplo: Me encanta cómo te ríes cuando…" aria-label="Escribe una razón especial"></textarea><button type="button" id="reasonSave">Guardar en el frasco 💗</button><small id="reasonFeedback" aria-live="polite"></small><div id="rjMineWrap"><p class="rj-sub">Las que escribiste <span id="rjMineN"></span></p><div class="rj-list" id="rjMine"></div></div></div></details></section><section class="panel hm-card date-card" id="dateCard"><div class="rc-head"><span class="music-kicker">UNA IDEA PARA LOS DOS</span><h2>Cita sorpresa</h2><p>Elige el mood y Lotso les propone un plan bonito ✨</p></div><div class="date-moods" id="dateMoods" role="group" aria-label="Tipo de cita"><button type="button" class="on" data-date="home" aria-pressed="true"><i>🏡</i>En casa</button><button type="button" data-date="out" aria-pressed="false"><i>🌆</i>Salir</button><button type="button" data-date="simple" aria-pressed="false"><i>🍓</i>Sencillito</button><button type="button" data-date="far" aria-pressed="false"><i>📱</i>A distancia</button></div><div class="date-reveal" id="dateReveal" aria-live="polite"><span>💌</span><p>¿Listos para una idea linda juntos?</p></div><div class="dt-acts" id="dtActs" hidden><button type="button" class="rj-tool" id="dtSave" aria-pressed="false">🔖 Guardar plan</button><button type="button" class="rj-tool" id="dtShare">Compartir 💌</button></div><button type="button" class="date-draw" id="dateDraw">Sorpréndenos, Lotso 💗</button><small class="date-count" id="dateCount"></small><small class="rj-msg" id="dtMsg" aria-live="polite"></small><details class="reason-add dt-saved" id="dtSavedWrap"><summary>🔖 Planes guardados <span id="dtSavedN"></span></summary><div><div class="rj-list" id="dtSavedList"></div></div></details><details class="reason-add"><summary>＋ Proponer una idea nuestra</summary><div><input id="dtOwnT" maxlength="40" placeholder="Ej.: 🍦 Noche de helado" aria-label="Título de la idea"><textarea id="dtOwnD" maxlength="170" placeholder="Cuéntanos en qué consiste…" aria-label="Descripción de la idea"></textarea><button type="button" id="dtOwnSave">Guardar en este mood 💗</button><small id="dtOwnMsg" aria-live="polite"></small><div id="dtOwnWrap"><p class="rj-sub">Las ideas que agregaron <span id="dtOwnN"></span></p><div class="rj-list" id="dtOwnList"></div></div></div></details></section><section class="panel hm-card daily-card" id="dailyCard"><div class="rc-head"><span class="music-kicker">UNA SORPRESA PARA HOY</span><h2>Sobre del día</h2><p>Un mensajito, una pregunta o una mini misión para compartir 💌</p></div><div class="dy-wrap"><span class="dy-spark a" aria-hidden="true">✦</span><span class="dy-spark b" aria-hidden="true">✧</span><button type="button" class="dy-env" id="dailyEnv" aria-label="Abrir el sobre de hoy" aria-expanded="false"><span class="dy-back"></span><span class="dy-paper"></span><span class="dy-front"></span><span class="dy-flap"></span><span class="dy-seal">💌</span></button></div><p class="dy-tap" id="dailyTap">Toca el sobre para abrirlo 💌</p><div class="dy-open" id="dailyOpen" hidden><div class="daily-content" id="dailyContent" aria-live="polite"></div><div class="daily-kind" id="dailyKind"></div><div class="daily-answer"><label for="dailyReply"><span id="dailyLabel">Tu respuesta o pensamiento de hoy</span><span class="dy-count" id="dailyCount">0/500</span></label><textarea id="dailyReply" maxlength="500" placeholder="Escribe aquí lo que quieras recordar…"></textarea><div class="dy-acts"><button type="button" id="dailySave">Guardar mi respuesta 💗</button><button type="button" id="dailyShare">Compartir</button></div><small id="dailyStatus" aria-live="polite"></small></div></div><details class="daily-history-wrap"><summary>Ver mis respuestas anteriores <span id="dailyHisN"></span></summary><div id="dailyHistory"></div></details><small class="daily-note" id="dailyNote">Vuelve mañana para abrir otro sobre ✨</small></section><section class="panel hm-card"><div class="rc-head"><span class="music-kicker">PRÓXIMAMENTE</span><h2>Nuestras fechas</h2></div><div class="cdw" id="cd"></div></section>
 <section class="panel hm-card"><div class="rc-head"><span class="music-kicker">TU CORAZÓN</span><h2>¿Cómo estás hoy?</h2></div><div class="seg mood" id="mood"><button data-m="0"><i>😊</i>Feliz</button><button data-m="1"><i>😴</i>Cansada</button><button data-m="2"><i>😢</i>Triste</button><button data-m="3"><i>😠</i>Enojada</button><button data-m="4"><i>🥰</i>Enamorada</button></div><small id="moodl"></small></section>
 <section class="panel hm-card" id="bear-panel">
   <div class="rc-head"><span class="music-kicker">TU COMPAÑERO</span><h2>Lotso</h2></div>
@@ -601,6 +719,7 @@ header .sub{font-size:.95rem;text-wrap:balance}
   </div>
   <div class="mp-card" id="mpCard">
     <button type="button" class="mp-ib mp-fav" id="curFav" aria-label="Marcar como favorita"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+    <button type="button" class="mp-ib mp-edit" id="curEdit" aria-label="Cambiar nombre y artista de esta canción" style="display:none"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button>
     <div class="mp-art"><div id="disc" aria-hidden="true"><span>♥</span></div><div class="mp-arm" aria-hidden="true"></div></div>
     <div class="mp-meta">
       <span class="mp-over">SONANDO AHORA</span>
@@ -628,7 +747,7 @@ header .sub{font-size:.95rem;text-wrap:balance}
     <ol id="tracks" aria-label="Lista de canciones"></ol>
     <label class="music-import" for="musicFiles">＋ Añadir canciones nuevas</label>
     <input id="musicFiles" class="music-file-input" type="file" accept="audio/*,.mp3,.m4a,.aac,.ogg,.wav,.flac,.opus" multiple>
-    <p class="music-hint">Elige uno o varios audios de tu teléfono. Se guardan aquí para la próxima vez ✨ <br>Tip: si el archivo se llama «Artista - Título», lo muestro bien ordenadito.</p>
+    <p class="music-hint">Elige uno o varios audios de tu teléfono. Se guardan aquí para la próxima vez ✨ <br>Tip: si el archivo se llama «Artista - Título», lo muestro bien ordenadito.<br>¿Algo salió mal con el nombre? Toca ✎ en cualquier canción para cambiar su nombre y su artista.</p>
     <div id="msg" class="err" style="display:none" role="status"></div>
   </div>
   <audio id="audio" preload="metadata" playsinline></audio>
@@ -655,6 +774,7 @@ header .sub{font-size:.95rem;text-wrap:balance}
 <div id="mini"><img class="mp-a" src="lotso-1.png" alt=""><img class="mp-b" src="lotso-2.png" alt=""></div><div id="mbub"></div>
 <div id="mg"><div id="mgh"><b id="mgt"></b><span id="mgs"></span><button class="secondary" id="cookFull" aria-label="Activar pantalla completa" title="Pantalla completa">⛶</button><button class="secondary" id="mgx">Salir</button></div><div id="mgb"></div></div>
 <div class="ov album-view" id="albumView" role="dialog" aria-modal="true" aria-labelledby="albumViewTitle"><div><button type="button" class="album-view-close" id="albumViewClose" aria-label="Cerrar">×</button><h2 id="albumViewTitle"></h2><img id="albumViewImg" alt="Foto del álbum"><p class="album-view-date" id="albumViewDate"></p><p class="album-view-note" id="albumViewNote"></p><button type="button" class="secondary" id="albumDelete">Borrar esta foto</button></div></div>
+<div class="te-ov" id="trkEdit" role="dialog" aria-modal="true" aria-labelledby="teTitle" hidden><form class="te-box" id="teForm" autocomplete="off" novalidate><h3 id="teTitle">Cambiar nombre y artista</h3><p class="te-file" id="teFile"></p><label for="teName">Nombre de la canción<input id="teName" maxlength="90" placeholder="Nombre de la canción" enterkeyhint="next" autocapitalize="sentences"></label><label for="teArtist">Artista<input id="teArtist" maxlength="90" placeholder="Quién la canta" enterkeyhint="done" autocapitalize="words"></label><button type="button" class="te-swap" id="teSwap">⇄ Intercambiar canción y artista</button><div class="te-acts"><button type="submit" id="teSave">Guardar 💗</button><button type="button" id="teCancel">Cancelar</button></div><button type="button" class="te-reset" id="teReset" hidden>Volver al nombre original</button><small class="te-msg" id="teMsg" aria-live="polite"></small></form></div>
 <div class="ov" id="lt"><div><h3 id="ltt"></h3><p id="ltx"></p><div class="cx-letter-actions"><button type="button" class="secondary" id="cxCopy">Copiar carta</button><button type="button" class="secondary" id="cxShare">Compartir</button><button type="button" id="ltc">Cerrar 💗</button></div><small id="cxFeedback" aria-live="polite"></small></div></div>
 <div class="ov" id="sh"><div><h2>Ajustes</h2>
 <h3>Lotso</h3><label class="row">Voz de Lotso <input type="checkbox" id="sv" class="sw"></label>
@@ -695,6 +815,9 @@ const TRK=[
   ['Niñita','Los Jaivas']
 ];
 const TR=TRK.map((t,i)=>({title:t[0],artist:t[1],src:'cancion-'+(i+1)+'.mp3',imp:false,key:'b'+(i+1)}));
+/* nombres cambiados por ti en las canciones del proyecto */
+let OV={}; try{ OV=JSON.parse(LS.g('r_tr_over','{}'))||{} }catch(e){ OV={} }
+TR.forEach(t=>{ t.origTitle=t.title; t.origArtist=t.artist; const o=OV[t.key]; if(o){ if(o.title) t.title=o.title; if(o.artist) t.artist=o.artist } });
 const audio=$('audio'), now=$('now'), play=$('play'), card=$('mpCard');
 const list=$('tracks'), shuffleBtn=$('shuffle'), repeatBtn=$('repeat'), msg=$('msg');
 const musicFiles=$('musicFiles'), trackCount=$('trackCount'), curFav=$('curFav');
@@ -711,6 +834,7 @@ function makeOrder(first){
 order=makeOrder();
 function showMsg(t,ms){ clearTimeout(msgT); msg.textContent=t; msg.style.display=t?'block':'none'; if(t&&ms) msgT=setTimeout(()=>showMsg(''),ms) }
 const ICO={
+  edit:'<svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>',
   heart:'<svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'
 };
 function renderState(){
@@ -720,6 +844,7 @@ function renderState(){
   repeatBtn.setAttribute('aria-label',repeat==='all'?'Repetir todas':repeat==='one'?'Repetir una':'Sin repetir');
   curFav.classList.toggle('on',!!t&&favs.has(t.key));
   list.classList.toggle('paused',audio.paused);
+  const ce=$('curEdit'); if(ce) ce.style.display=audio.getAttribute('src')?'':'none';
 }
 function render(scroll){
   const t0=cur(), frag=document.createDocumentFragment(); let n=0, activeLi=null;
@@ -729,7 +854,7 @@ function render(scroll){
   shown.forEach(i=>{
     const t=TR[i]; n++;
     const active=t===t0&&audio.src!=='';
-    const li=document.createElement('li'); li.className=(active?'active':'')+(t.imp?' imported':'');
+    const li=document.createElement('li'); li.className=(active?'active':'')+(t.imp?' imported':'')+((t.title!==t.origTitle||t.artist!==t.origArtist)?' edited':'');
     if(active) li.setAttribute('aria-current','true');
     const btn=document.createElement('button'); btn.type='button'; btn.className='track-main'; btn.setAttribute('aria-label','Reproducir '+t.title+' de '+t.artist);
     const num=document.createElement('span'); num.className='track-number';
@@ -741,6 +866,7 @@ function render(scroll){
     li.appendChild(btn);
     const fv=document.createElement('button'); fv.type='button'; fv.className='track-act'+(favs.has(t.key)?' on':''); fv.innerHTML=ICO.heart; fv.setAttribute('aria-label','Favorita');
     fv.addEventListener('click',()=>toggleFav(t)); li.appendChild(fv);
+    const ed=document.createElement('button'); ed.type='button'; ed.className='track-act edit'; ed.innerHTML=ICO.edit; ed.setAttribute('aria-label','Cambiar nombre y artista de '+t.title); ed.addEventListener('click',()=>openEdit(t)); li.appendChild(ed);
     if(t.imp){ const d=document.createElement('button'); d.type='button'; d.className='track-act del'; d.textContent='✕'; d.setAttribute('aria-label','Quitar de la lista'); d.addEventListener('click',()=>removeTrack(t)); li.appendChild(d) }
     if(active) activeLi=li;
     frag.appendChild(li);
@@ -755,13 +881,16 @@ function toggleFav(t){
   if(favs.has(t.key)) favs.delete(t.key); else favs.add(t.key);
   LS.s('r_favs',JSON.stringify([...favs])); render();
 }
-async function load(autoplay,scroll=true){
-  if(!order.length) return;
-  const t=cur(); showMsg('');
+function paintNow(t){
   now.replaceChildren();
   const title=document.createElement('b'); title.textContent=t.title;
   const artist=document.createElement('small'); artist.textContent=t.artist;
   now.append(title,artist);
+}
+async function load(autoplay,scroll=true){
+  if(!order.length) return;
+  const t=cur(); showMsg('');
+  paintNow(t);
   audio.src=t.src; audio.load();
   seek.value=0; seek.style.setProperty('--p','0%'); $('tc').textContent='0:00'; $('td').textContent='0:00';
   render(scroll);
@@ -838,16 +967,20 @@ const DB={
   open(){ return new Promise((res,rej)=>{ if(!window.indexedDB) return rej(new Error('sin IndexedDB')); const r=indexedDB.open('rinconcito-music',1); r.onupgradeneeded=()=>r.result.createObjectStore('songs',{keyPath:'id',autoIncrement:true}); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error) }) },
   async all(){ const d=await this.open(); return new Promise((res,rej)=>{ const q=d.transaction('songs').objectStore('songs').getAll(); q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error) }) },
   async add(rec){ const d=await this.open(); return new Promise((res,rej)=>{ const q=d.transaction('songs','readwrite').objectStore('songs').add(rec); q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error) }) },
+  async update(id,patch){ const d=await this.open(); return new Promise((res,rej)=>{ const tx=d.transaction('songs','readwrite'), st=tx.objectStore('songs'), g=st.get(id); g.onsuccess=()=>{ const r=g.result; if(!r){ rej(new Error('no existe')); return } Object.assign(r,patch); const p=st.put(r); p.onsuccess=()=>res(r); p.onerror=()=>rej(p.error) }; g.onerror=()=>rej(g.error); tx.onabort=()=>rej(tx.error) }) },
   async del(id){ const d=await this.open(); return new Promise((res,rej)=>{ const q=d.transaction('songs','readwrite').objectStore('songs').delete(id); q.onsuccess=()=>res(); q.onerror=()=>rej(q.error) }) }
 };
 function parseName(n){
-  const base=n.replace(/\.[^.]+$/,'').replace(/_/g,' ').replace(/\s+/g,' ').trim();
+  let base=n.replace(/\.[^.]+$/,'').replace(/_/g,' ');
+  base=base.replace(/^\s*\d{1,3}\s*[-–—.)]\s*(?=\S)/,'');
+  base=base.replace(/\s*[\(\[]\s*(?:official|oficial|video|vídeo|audio|lyrics?|letra|lyric video|music video|visualizer|hd|hq|4k)[^\)\]]*[\)\]]/gi,'');
+  base=base.replace(/\s+/g,' ').trim();
   const m=base.split(/\s[-–—]\s/);
   if(m.length>=2) return {artist:m[0].trim(),title:m.slice(1).join(' - ').trim()};
   return {title:base||'Canción nueva',artist:'Añadida por ti'};
 }
 function addImported(rec,blob){
-  const t={title:rec.title,artist:rec.artist,src:URL.createObjectURL(blob),imp:true,id:rec.id,key:'i'+(rec.id!==undefined?rec.id:Math.random().toString(36).slice(2))};
+  const t={title:rec.title,artist:rec.artist,origTitle:rec.origTitle||rec.title,origArtist:rec.origArtist||rec.artist,fileName:rec.fileName||'',src:URL.createObjectURL(blob),imp:true,id:rec.id,key:'i'+(rec.id!==undefined?rec.id:Math.random().toString(36).slice(2))};
   TR.push(t); return t;
 }
 musicFiles.addEventListener('change',async()=>{
@@ -856,12 +989,12 @@ musicFiles.addEventListener('change',async()=>{
   if(!valid.length){ showMsg('No encontré archivos de audio compatibles.',4000); musicFiles.value=''; return }
   const keep=cur(); let first=null, saved=true;
   for(const file of valid){
-    const p=parseName(file.name), rec={title:p.title,artist:p.artist,type:file.type,blob:file};
+    const p=parseName(file.name), rec={title:p.title,artist:p.artist,origTitle:p.title,origArtist:p.artist,fileName:file.name,type:file.type,blob:file};
     try{ rec.id=await DB.add(rec) }catch(e){ saved=false }
     const t=addImported(rec,file); if(!first) first=t;
   }
   order=makeOrder(TR.indexOf(first)); index=0;
-  showMsg(valid.length+' '+(valid.length===1?'canción añadida':'canciones añadidas')+(saved?' y guardadas en tu teléfono 💗':'. (Solo durarán mientras esta página siga abierta)'),5000);
+  showMsg(valid.length+' '+(valid.length===1?'canción añadida':'canciones añadidas')+(saved?' y guardadas en tu teléfono 💗 Toca ✎ si quieres cambiarles el nombre o el artista.':'. (Solo durarán mientras esta página siga abierta)'),7000);
   musicFiles.value=''; load(true);
 });
 async function removeTrack(t){
@@ -889,6 +1022,59 @@ function setMediaSession(t){
     navigator.mediaSession.setActionHandler('pause',()=>audio.pause());
   }catch(e){}
 }
+const curEdit=$('curEdit');
+/* ===== v2 · Cambiar nombre y artista de una canción ===== */
+const teOv=$('trkEdit'), teName=$('teName'), teArtist=$('teArtist'), teMsgEl=$('teMsg'), teResetBtn=$('teReset');
+let teTrack=null, teBusy=false, teFocusBack=null;
+const cleanTxt=s=>String(s||'').replace(/\s+/g,' ').trim();
+function teMsg(t){ teMsgEl.textContent=t||'' }
+function openEdit(t){
+  if(!t) return;
+  teTrack=t; teBusy=false; teMsg('');
+  teName.value=t.title; teArtist.value=(t.artist==='Añadida por ti')?'':t.artist;
+  $('teFile').textContent=t.fileName?'Archivo: '+t.fileName:'';
+  $('teFile').style.display=t.fileName?'':'none';
+  teResetBtn.hidden=!(t.title!==t.origTitle||t.artist!==t.origArtist);
+  teFocusBack=document.activeElement;
+  teOv.hidden=false; document.body.style.overflow='hidden';
+  setTimeout(()=>{ try{ teName.focus(); teName.select() }catch(e){} },60);
+}
+function closeEdit(){
+  teOv.hidden=true; teTrack=null; document.body.style.overflow='';
+  try{ if(teFocusBack&&teFocusBack.focus&&document.contains(teFocusBack)) teFocusBack.focus() }catch(e){}
+}
+function persistOverride(t){
+  if(t.title===t.origTitle&&t.artist===t.origArtist) delete OV[t.key]; else OV[t.key]={title:t.title,artist:t.artist};
+  LS.s('r_tr_over',JSON.stringify(OV));
+}
+async function applyEdit(title,artist,okMsg){
+  const t=teTrack; if(!t||teBusy) return; teBusy=true;
+  let saved=true;
+  t.title=title; t.artist=artist;
+  if(t.imp){
+    if(t.id!==undefined){
+      try{ await DB.update(t.id,{title,artist,origTitle:t.origTitle,origArtist:t.origArtist}) }catch(e){ saved=false }
+    } else saved=false;
+  } else persistOverride(t);
+  if(audio.getAttribute('src')&&cur()===t){ paintNow(t); setMediaSession(t) }
+  render();
+  closeEdit();
+  showMsg(okMsg+(saved?'':' (Solo se verá mientras esta página siga abierta)'),4200);
+}
+$('teForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const title=cleanTxt(teName.value); let artist=cleanTxt(teArtist.value);
+  if(!title){ teMsg('Escribe un nombre para la canción 🎶'); teName.focus(); return }
+  if(!artist) artist=(teTrack&&teTrack.origArtist)||'Sin artista';
+  applyEdit(title,artist,'Listo: ahora se llama «'+title+'» de '+artist+' 💗');
+});
+$('teSwap').onclick=()=>{ const a=teName.value; teName.value=teArtist.value; teArtist.value=a; teMsg(''); teName.focus() };
+$('teCancel').onclick=closeEdit;
+teResetBtn.onclick=()=>{ const t=teTrack; if(!t) return; applyEdit(t.origTitle,t.origArtist,'Volvió a su nombre original 🎵') };
+teOv.addEventListener('click',e=>{ if(e.target===teOv) closeEdit() });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!teOv.hidden) closeEdit() });
+curEdit.onclick=()=>{ if(audio.getAttribute('src')) openEdit(cur()) };
+renderState();
 render();
 </script>
 
@@ -1027,16 +1213,6 @@ const RAZONES=[
 'Porque incluso a la distancia puedo llevarte conmigo en mis pensamientos.',
 'Porque haces que quiera construir más momentos bonitos a tu lado.'
 ];
-function userReasons(){try{return JSON.parse(LS.g('r_reasons','[]'))}catch(e){return []}}
-function reasonSeen(){try{return new Set(JSON.parse(LS.g('r_reason_seen','[]')))}catch(e){return new Set()}}
-function updateReasonCount(){const all=[...RAZONES,...userReasons()];$('reasonCount').textContent=reasonSeen().size+' de '+all.length+' razones descubiertas en esta vuelta 💌'}
-function drawReason(){const all=[...RAZONES,...userReasons()];let seen=reasonSeen();let remaining=all.filter(x=>!seen.has(x));if(!remaining.length){seen=new Set();remaining=all.slice();$('reasonText').textContent='¡Ya descubriste todas! El frasco se llenó otra vez de cariño…';}
-  const last=LS.g('r_reason_last','');if(remaining.length>1&&remaining.every(x=>x===last))remaining=remaining.filter(x=>x!==last);
-  const phrase=remaining[Math.floor(Math.random()*remaining.length)];seen.add(phrase);LS.s('r_reason_seen',JSON.stringify([...seen]));LS.s('r_reason_last',phrase);$('reasonText').textContent='“'+phrase+'”';$('reasonDraw').classList.add('reason-pop');setTimeout(()=>$('reasonDraw').classList.remove('reason-pop'),350);updateReasonCount();
-}
-$('reasonDraw').onclick=drawReason;
-$('reasonSave').onclick=()=>{const input=$('reasonInput'),text=input.value.trim();if(!text){$('reasonFeedback').textContent='Escribe una razón antes de guardarla 💗';return}const arr=userReasons();if(arr.some(x=>x.toLocaleLowerCase('es')===text.toLocaleLowerCase('es'))){$('reasonFeedback').textContent='Esa razón ya está guardada en el frasco 🌷';return}arr.push(text);LS.s('r_reasons',JSON.stringify(arr));input.value='';$('reasonFeedback').textContent='¡Guardada! Ya forma parte del frasco 💌';updateReasonCount();setTimeout(()=>$('reasonFeedback').textContent='',2800)};
-updateReasonCount();
 
 const D=(y,m,d)=>new Date(y,m-1,d);
 const dleft=d=>{ const n=new Date(); return Math.round((d-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5) };
@@ -1217,13 +1393,6 @@ const DATE_PLANS={
   ['🎲 El otro elige','Cada uno propone dos actividades gratis o sencillas; sorteen cuál hacen primero.']
  ]
 };
-let dateMode='home';
-function dateSeen(){try{return JSON.parse(LS.g('r_date_seen_'+dateMode,'[]'))}catch(e){return []}}
-function updateDateCount(){const plans=DATE_PLANS[dateMode],n=dateSeen().length;$('dateCount').textContent=n+' de '+plans.length+' ideas descubiertas en este mood';}
-document.querySelectorAll('#dateMoods button').forEach(b=>b.onclick=()=>{dateMode=b.dataset.date;document.querySelectorAll('#dateMoods button').forEach(x=>x.classList.toggle('on',x===b));$('dateReveal').innerHTML='<span>💌</span><p>Un plan bonito puede empezar con algo sencillo.</p>';updateDateCount()});
-$('dateDraw').onclick=()=>{const plans=DATE_PLANS[dateMode];let seen=dateSeen(),available=plans.map((_,i)=>i).filter(i=>!seen.includes(i));if(!available.length){seen=[];available=plans.map((_,i)=>i);$('dateReveal').innerHTML='<span>🎉</span><p>¡Ya probaron todas las ideas de este mood! Aquí va otra vuelta de inspiración…</p>';}
- const i=available[Math.floor(Math.random()*available.length)];seen.push(i);LS.s('r_date_seen_'+dateMode,JSON.stringify(seen));const [title,desc]=plans[i];const box=$('dateReveal');box.innerHTML='<span>'+title.split(' ')[0]+'</span><p><b>'+esc(title.slice(title.indexOf(' ')+1))+'</b></p><small>'+esc(desc)+'</small>';box.classList.remove('pop');void box.offsetWidth;box.classList.add('pop');updateDateCount();};
-updateDateCount();
 
 
 const SOBRE_DIA=[
@@ -1258,15 +1427,6 @@ const SOBRE_DIA=[
  {tipo:'PREGUNTA PARA COMPARTIR',icon:'💫',texto:'¿Qué cosa nueva te gustaría probar, aunque sea una vez, conmigo?'},
  {tipo:'MINI MISIÓN',icon:'💗',texto:'Antes de dormir, recuerda una cosa buena de hoy, por pequeña que parezca. Guárdala como una estrellita.'}
 ];
-function dailyStamp(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function showDaily(){let saved;try{saved=JSON.parse(LS.g('r_daily','null'))}catch(e){}const today=dailyStamp();if(!saved||saved.day!==today){let choices=SOBRE_DIA.map((_,i)=>i);if(saved&&SOBRE_DIA.length>1)choices=choices.filter(i=>i!==saved.idx);saved={day:today,idx:choices[Math.floor(Math.random()*choices.length)]};LS.s('r_daily',JSON.stringify(saved))}const item=SOBRE_DIA[saved.idx]||SOBRE_DIA[0];$('dailyContent').textContent=item.icon+'  '+item.texto;$('dailyKind').textContent=item.tipo}
-showDaily();
-
-function readDailyAnswers(){try{return JSON.parse(LS.g('r_daily_answers','{}'))}catch(e){return {}}}
-function renderDailyHistory(){const box=$('dailyHistory'),data=readDailyAnswers(),entries=Object.entries(data).sort((a,b)=>b[0].localeCompare(a[0]));box.replaceChildren();if(!entries.length){const e=document.createElement('p');e.className='daily-history-empty';e.textContent='Todavía no has guardado respuestas. Puedes empezar con la de hoy 💌';box.appendChild(e);return}entries.forEach(([date,item])=>{const article=document.createElement('article');article.className='daily-history-item';const time=document.createElement('time');time.textContent=new Date(date+'T12:00:00').toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'});const prompt=document.createElement('b');prompt.textContent=item.prompt;const answer=document.createElement('p');answer.textContent=item.answer;article.append(time,prompt,answer);box.appendChild(article)})}
-function loadDailyReply(){const item=SOBRE_DIA[(JSON.parse(LS.g('r_daily','{}'))||{}).idx]||SOBRE_DIA[0],saved=readDailyAnswers()[dailyStamp()];$('dailyReply').value=saved?saved.answer:'';renderDailyHistory()}
-$('dailySave').onclick=()=>{const answer=$('dailyReply').value.trim();if(!answer){$('dailyStatus').textContent='Escribe algo antes de guardar 💗';return}const data=readDailyAnswers(),today=dailyStamp(),item=SOBRE_DIA[(JSON.parse(LS.g('r_daily','{}'))||{}).idx]||SOBRE_DIA[0];data[today]={prompt:item.tipo+': '+item.texto,answer};const keys=Object.keys(data).sort();while(keys.length>180)delete data[keys.shift()];LS.s('r_daily_answers',JSON.stringify(data));$('dailyStatus').textContent='Guardada con la fecha de hoy. La encontrarás en respuestas anteriores 💌';renderDailyHistory();setTimeout(()=>$('dailyStatus').textContent='',3500)};
-loadDailyReply();
 
 
 function frase(){ const d=Math.floor((new Date().setHours(0,0,0,0)-new Date(anniversaryDate().getFullYear(),anniversaryDate().getMonth(),anniversaryDate().getDate()))/864e5); $('qd').textContent='“'+FR[((d%FR.length)+FR.length)%FR.length]+'”' }
@@ -1592,6 +1752,440 @@ for(let i=0;i<14;i++){ const s=document.createElement('span'); s.className='fl';
 $('gok').onclick=enter; ['gn','gp'].forEach(i=>$(i).addEventListener('keydown',e=>{ if(e.key==='Enter') enter() }));
 go('inicio');
 
+</script>
+<script>
+/* ===== v2 · Frasco de razones, Cita sorpresa y Sobre del día ===== */
+(function(){
+'use strict';
+try{
+var $=function(id){return document.getElementById(id)};
+var LSg=function(k,d){try{var v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}};
+var LSs=function(k,v){try{localStorage.setItem(k,v)}catch(e){}};
+var J=function(k,d){try{var v=JSON.parse(LSg(k,''));return v==null?d:v}catch(e){return d}};
+var JA=function(k){var a=J(k,[]);return Array.isArray(a)?a:[]};
+var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+var rnd=function(n){return Math.floor(Math.random()*n)};
+var pad=function(n){return String(n).padStart(2,'0')};
+var stamp=function(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+var snd=function(f){try{if(typeof pop==='function')pop(f)}catch(e){}};
+var buzz=function(ms){try{if(navigator.vibrate)navigator.vibrate(ms)}catch(e){}};
+function say(el,text,ms){if(!el)return;el.textContent=text;clearTimeout(el._t);if(ms)el._t=setTimeout(function(){el.textContent=''},ms)}
+function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+/* primer toque arma el botón, el segundo confirma (sin ventanas emergentes) */
+function twoTap(btn,action){
+  btn.addEventListener('click',function(){
+    if(btn.classList.contains('sure')){clearTimeout(btn._t);btn.classList.remove('sure');btn.textContent='✕';action();return}
+    btn.classList.add('sure');btn.textContent='¿Borrar?';clearTimeout(btn._t);
+    btn._t=setTimeout(function(){btn.classList.remove('sure');btn.textContent='✕'},3000);
+  });
+}
+function xBtn(label,action){var b=mk('button','x','✕');b.type='button';b.setAttribute('aria-label',label);twoTap(b,action);return b}
+async function shareText(text,title,fb){
+  try{if(navigator.share){await navigator.share({title:title,text:text});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text);fb('Copiado: ya puedes pegarlo 💌')}
+  catch(e){
+    try{var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');ta.remove();fb(ok?'Copiado: ya puedes pegarlo 💌':'No se pudo copiar desde este dispositivo.')}
+    catch(e2){fb('No se pudo compartir desde este dispositivo.')}
+  }
+}
+
+/* ======================= FRASCO DE RAZONES ======================= */
+if($('reasonDraw')&&typeof RAZONES!=='undefined'){
+  [
+   'Porque contigo hasta lo cotidiano se vuelve un recuerdo bonito.',
+   'Porque tu risa es de mis sonidos favoritos en el mundo.',
+   'Porque cuando hablas de lo que te importa, se te iluminan los ojos.',
+   'Porque me das calma incluso en los días más ruidosos.',
+   'Porque tienes una forma de cuidar que se siente de verdad.',
+   'Porque contigo me dan ganas de ser mejor, sin sentir presión.',
+   'Porque tus mensajes tienen el poder de cambiarme el día.',
+   'Porque admiro lo fuerte que eres, incluso cuando dices que no puedes más.',
+   'Porque me encanta que seas tan tú, con todas tus rarezas bonitas.',
+   'Porque la distancia se me hace más corta cada vez que pienso en ti.',
+   'Porque aunque estemos lejos, tu cariño me alcanza igual.',
+   'Porque contigo aprendí que querer también es tener paciencia.',
+   'Porque tienes una ternura que no se aprende: se nace con ella.',
+   'Porque me encanta imaginar todos los planes que todavía nos faltan.',
+   'Porque contigo es fácil ser sincero.',
+   'Porque solo pensar en tu abrazo ya me arregla el día.',
+   'Porque eres de esas personas que dejan cada lugar mejor de como lo encontraron.',
+   'Porque tu manera de quererme me hace sentir en casa.',
+   'Porque me haces querer cuidar hasta los detalles más pequeños.',
+   'Porque cuando algo bueno pasa, me dan ganas de contártelo primero a ti.',
+   'Porque aprecio cada esfuerzo que haces, incluso los que no cuentas.',
+   'Porque tú le pones color a los días grises.'
+  ].forEach(function(r){if(RAZONES.indexOf(r)<0)RAZONES.push(r)});
+  var R={
+    user:function(){return JA('r_reasons').filter(function(x){return typeof x==='string'&&x.trim()})},
+    seen:function(){return new Set(JA('r_reason_seen'))},
+    fav:function(){return JA('r_reason_fav').filter(function(x){return typeof x==='string'})},
+    all:function(){return RAZONES.concat(R.user())}
+  };
+  var curReason='',rBusy=false,rCountT=0;
+  function paintCount(){
+    var all=R.all(),s=R.seen(),n=all.filter(function(x){return s.has(x)}).length;
+    $('reasonCount').textContent=n+' de '+all.length+' razones descubiertas en esta vuelta 💌';
+    $('rjBar').style.width=(all.length?n/all.length*100:0)+'%';
+  }
+  function paintFavBtn(){
+    var on=!!curReason&&R.fav().indexOf(curReason)>=0,b=$('rjFav');
+    b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'♥ Guardada':'♡ Guardar';
+  }
+  function showReason(text){
+    curReason=text;var t=$('reasonText');t.textContent='“'+text+'”';
+    t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop');
+    $('rjTools').hidden=false;paintFavBtn();$('reasonDraw').textContent='Sacar otra razón ✨';
+  }
+  function fx(){
+    var st=$('rjStage'),jar=$('reasonJar');
+    jar.classList.remove('shake');void jar.offsetWidth;if(!reduce)jar.classList.add('shake');
+    if(reduce)return;
+    var s=mk('span','rj-slip');st.appendChild(s);setTimeout(function(){s.remove()},1000);
+    var em=['💗','✨','💕','🍓','💌','🌸'];
+    for(var i=0;i<6;i++){(function(i){var h=mk('span','rj-h',em[i%em.length]);h.style.setProperty('--dx',(rnd(110)-55)+'px');h.style.marginLeft=(rnd(40)-20)+'px';h.style.animationDelay=(i*80)+'ms';st.appendChild(h);setTimeout(function(){h.remove()},1900)})(i)}
+  }
+  function drawReason(){
+    if(rBusy)return;rBusy=true;$('reasonDraw').disabled=true;
+    var all=R.all(),seen=R.seen(),rem=all.filter(function(x){return!seen.has(x)}),refilled=false;
+    if(!rem.length){seen=new Set();rem=all.slice();refilled=true}
+    var last=LSg('r_reason_last','');
+    if(rem.length>1)rem=rem.filter(function(x){return x!==last});
+    var phrase=rem[rnd(rem.length)];
+    seen.add(phrase);LSs('r_reason_seen',JSON.stringify(Array.from(seen)));LSs('r_reason_last',phrase);
+    fx();snd(560);buzz(18);
+    setTimeout(function(){
+      showReason(phrase);rBusy=false;$('reasonDraw').disabled=false;
+      if(refilled){$('reasonCount').textContent='¡Ya descubriste todas! El frasco se llenó otra vez de cariño 💌';$('rjBar').style.width='0%';clearTimeout(rCountT);rCountT=setTimeout(paintCount,4500)}
+      else paintCount();
+    },reduce?0:560);
+  }
+  function renderFavs(){
+    var f=R.fav(),box=$('rjFavList');box.replaceChildren();
+    $('rjFavN').textContent=f.length?'('+f.length+')':'';
+    if(!f.length){box.appendChild(mk('div','rj-empty','Cuando una razón te llegue al corazón, toca ♡ Guardar y la tendrás aquí.'));return}
+    f.forEach(function(text){
+      var it=mk('div','rj-item'),rd=mk('button','rj-read','“'+text+'”');rd.type='button';
+      rd.addEventListener('click',function(){showReason(text);try{$('rjStage').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}catch(e){}});
+      it.append(rd,xBtn('Quitar de favoritas',function(){
+        var n=R.fav().filter(function(x){return x!==text});LSs('r_reason_fav',JSON.stringify(n));renderFavs();paintFavBtn();
+      }));
+      box.appendChild(it);
+    });
+  }
+  function renderMine(){
+    var u=R.user(),box=$('rjMine');box.replaceChildren();
+    $('rjMineN').textContent=u.length?'('+u.length+')':'';
+    $('rjMineWrap').hidden=!u.length;
+    u.forEach(function(text){
+      var it=mk('div','rj-item'),p=mk('p',null,text);
+      it.append(p,xBtn('Borrar esta razón',function(){
+        LSs('r_reasons',JSON.stringify(R.user().filter(function(x){return x!==text})));
+        LSs('r_reason_seen',JSON.stringify(JA('r_reason_seen').filter(function(x){return x!==text})));
+        LSs('r_reason_fav',JSON.stringify(R.fav().filter(function(x){return x!==text})));
+        if(curReason===text){curReason='';$('rjTools').hidden=true;$('reasonText').textContent='Dentro hay razones para sonreír. ¿Sacamos una?'}
+        renderMine();renderFavs();paintCount();
+      }));
+      box.appendChild(it);
+    });
+  }
+  $('reasonDraw').onclick=drawReason;
+  $('reasonJar').onclick=drawReason;
+  $('rjFav').onclick=function(){
+    if(!curReason)return;var f=R.fav(),i=f.indexOf(curReason);
+    if(i>=0)f.splice(i,1);else f.push(curReason);
+    LSs('r_reason_fav',JSON.stringify(f));paintFavBtn();renderFavs();snd(i>=0?460:700);buzz(12);
+    say($('rjMsg'),i>=0?'Quitada de tus favoritas':'Guardada en tus favoritas 💗',2200);
+  };
+  $('rjShare').onclick=function(){
+    if(!curReason)return;
+    shareText('“'+curReason+'” 💗\n\n— del frasco de razones de nuestro rinconcito 🍓','Una razón para sonreír',function(m){say($('rjMsg'),m,3000)});
+  };
+  $('reasonSave').onclick=function(){
+    var input=$('reasonInput'),text=input.value.trim(),fb=$('reasonFeedback');
+    if(!text){say(fb,'Escribe una razón antes de guardarla 💗',3000);return}
+    var arr=R.user();
+    if(arr.concat(RAZONES).some(function(x){return x.toLocaleLowerCase('es')===text.toLocaleLowerCase('es')})){say(fb,'Esa razón ya está guardada en el frasco 🌷',3000);return}
+    arr.push(text);LSs('r_reasons',JSON.stringify(arr));input.value='';
+    say(fb,'¡Guardada! Ya forma parte del frasco 💌',3000);renderMine();paintCount();snd(640);
+  };
+  paintCount();renderFavs();renderMine();
+}
+
+/* ======================= CITA SORPRESA ======================= */
+if($('dateDraw')&&typeof DATE_PLANS!=='undefined'){
+  var DP=DATE_PLANS;
+  var EXTRA={
+   home:[
+    ['🍕 Pizza a su manera','Cada uno arma su mini pizza o tostada con lo que haya y la presentan como si fuera de restaurante.'],
+    ['🧩 Armen algo en equipo','Un rompecabezas, un dibujo o una manualidad: un trazo cada uno, y al final le ponen título.'],
+    ['🕯️ Cena de velitas','Pongan la mesa bonito, bajen las luces y cenen como si fuera una ocasión especial.'],
+    ['📖 Lectura en voz alta','Elijan un cuento, un poema o un capítulo y léanse por turnos. Gana quien haga mejor las voces.'],
+    ['💆 Masajito de cinco minutos','Turnos de cinco minutos para consentirse los hombros o las manos, con música tranquila.'],
+    ['🌌 Noche de estrellas','Apaguen las luces, pongan una lucecita tenue y cuéntense cuál sería su constelación favorita.']
+   ],
+   out:[
+    ['🎡 Día de feria','Si hay una feria o un parque cerca, suban a algo y compartan un antojito.'],
+    ['🌸 Paseo de fotos','Busquen tres lugares bonitos y tómense una foto juntos en cada uno.'],
+    ['🍽️ Restaurante nuevo','Elijan un lugar al que nunca hayan ido y pidan algo para compartir.'],
+    ['🎳 Plan de juegos','Bolos, billar, mini golf o arcade: quien pierda invita el postre.'],
+    ['🧺 Picnic en el parque','Lleven una manta y algo rico, y busquen una sombrita para conversar sin prisa.'],
+    ['🎞️ Cine y helado','Vayan a una función que les llame la atención y terminen con un helado.']
+   ],
+   simple:[
+    ['🍫 Antojito compartido','Elijan un dulce o una bebida que les guste y compártanlo mientras se cuentan cómo estuvo el día.'],
+    ['🎧 Una canción, una historia','Cada uno elige una canción y cuenta por qué le recuerda al otro.'],
+    ['✏️ Lista de deseos','Escriban cada uno tres cosas que quieran hacer juntos este año.'],
+    ['😂 Fotos feas oficiales','Tómense las fotos más chistosas posibles y elijan la ganadora.'],
+    ['🌿 Un detalle para el rincón','Elijan algo pequeño y bonito para cuidar juntos o para decorar su espacio.'],
+    ['🤝 Reto de elogios','Díganse tres cosas lindas que admiran del otro, sin repetir ninguna.']
+   ],
+   far:[
+    ['📹 Videollamada con peli','Elijan la misma película, den play a la vez y háganse comentarios por el chat.'],
+    ['🎧 Misma playlist, mismo momento','Escuchen la misma lista de canciones al mismo tiempo y cuéntense cuál les gustó más.'],
+    ['🍳 Cocinen a distancia','Elijan una receta, cocinen cada uno en su casa con la videollamada abierta y prueben el resultado juntos.'],
+    ['💌 Carta para leer en llamada','Escribe una cartita para el otro y léela en voz alta durante la próxima videollamada.'],
+    ['🌇 Atardecer sincronizado','Salgan a mirar el cielo a la misma hora y envíense una foto de lo que ven.'],
+    ['🎮 Partida a distancia','Jueguen algo en línea o por turnos en el celular. Quien pierda manda un audio cantando.'],
+    ['☕ Café virtual','Prepárense algo calientito y conversen como en una cafetería, con el teléfono apoyado en la mesa.'],
+    ['📸 Un día en fotos','Durante el día, envíense una foto de cada cosa bonita que vean y armen un mini álbum de la jornada.'],
+    ['🌙 Buenas noches largas','Hagan una llamada tranquila antes de dormir y cuéntense lo mejor del día, sin prisa.'],
+    ['🗺️ Viaje imaginario','Elijan un lugar del mundo, búsquenlo juntos en fotos y planeen cómo sería su viaje ideal.'],
+    ['🎤 Karaoke por videollamada','Elijan una canción conocida y cántenla a la vez, aunque el audio se desfase y se rían más.'],
+    ['🧸 Cuenta regresiva','Pongan una cuenta regresiva para su próximo encuentro y elijan juntos lo primero que harán al verse.'],
+    ['🎁 Sorpresa de voz','Graba un audio de un minuto contándole algo que te alegró y envíaselo sin avisar.']
+   ]
+  };
+  Object.keys(EXTRA).forEach(function(k){
+    var cur=DP[k]||[];
+    EXTRA[k].forEach(function(p){if(!cur.some(function(q){return q[0]===p[0]}))cur.push(p)});
+    DP[k]=cur;
+  });
+  var MOODS={home:'🏡 En casa',out:'🌆 Salir',simple:'🍓 Sencillito',far:'📱 A distancia'};
+  var mode='home',dBusy=false,shownPlan=null;
+  var baseOf=function(m){return(DP[m]||[]).map(function(p,i){return{t:p[0],d:p[1],k:i,m:m}})};
+  var ownAll=function(){return JA('r_date_own').filter(function(x){return x&&typeof x.t==='string'&&DP[x.m]})};
+  var plansOf=function(m){return baseOf(m).concat(ownAll().filter(function(x){return x.m===m}).map(function(x){return{t:x.t,d:x.d||'',k:'o:'+x.t,m:m}}))};
+  var seenOf=function(m){return JA('r_date_seen_'+m)};
+  var savedAll=function(){return JA('r_date_saved').filter(function(x){return x&&typeof x.t==='string'})};
+  var isSaved=function(m,t){return savedAll().some(function(x){return x.m===m&&x.t===t})};
+  function paintDateCount(){
+    var p=plansOf(mode),s=seenOf(mode).filter(function(k){return p.some(function(x){return x.k===k})}).length;
+    $('dateCount').textContent=s+' de '+p.length+' ideas descubiertas en este mood';
+  }
+  function paintSaveBtn(){
+    var b=$('dtSave'),on=!!shownPlan&&isSaved(shownPlan.m,shownPlan.t);
+    b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'🔖 Guardado':'🔖 Guardar plan';
+  }
+  var EMO;
+  try{EMO=new RegExp('^(\\p{Extended_Pictographic}(?:\\uFE0F|\\u200D\\p{Extended_Pictographic})*)\\s*','u')}
+  catch(e){EMO={exec:function(s){var m=/^(\S+)\s+/.exec(s);return m&&/[^A-Za-z0-9\u00C0-\u00FF]/.test(m[1])?m:null}}}
+  function revealPlan(p){
+    shownPlan=p;var box=$('dateReveal'),m=EMO.exec(p.t),icon=m?m[1]:'💌',title=m?p.t.slice(m[0].length):p.t;
+    box.className='date-reveal';box.replaceChildren();
+    var sp=mk('span',null,icon),pp=mk('p'),b=mk('b',null,title);pp.appendChild(b);
+    box.append(sp,pp);if(p.d)box.appendChild(mk('small',null,p.d));
+    box.appendChild(mk('span','dt-tag',MOODS[p.m]||''));
+    void box.offsetWidth;box.classList.add('pop');
+    $('dtActs').hidden=false;paintSaveBtn();
+  }
+  function drawDate(){
+    if(dBusy)return;dBusy=true;$('dateDraw').disabled=true;
+    var p=plansOf(mode),seen=seenOf(mode).filter(function(k){return p.some(function(x){return x.k===k})}),
+        avail=p.filter(function(x){return seen.indexOf(x.k)<0}),refilled=false;
+    if(!avail.length){seen=[];avail=p.slice();refilled=true}
+    var last=LSg('r_date_last_'+mode,'');
+    if(avail.length>1)avail=avail.filter(function(x){return String(x.k)!==last});
+    var pick=avail[rnd(avail.length)];
+    var box=$('dateReveal');box.className='date-reveal think';box.replaceChildren(mk('span',null,'🍓'),mk('p',null,'Lotso está eligiendo un plan…'));
+    $('dtActs').hidden=true;snd(520);
+    setTimeout(function(){
+      seen.push(pick.k);LSs('r_date_seen_'+mode,JSON.stringify(seen));LSs('r_date_last_'+mode,String(pick.k));
+      revealPlan(pick);paintDateCount();snd(720);buzz(18);dBusy=false;$('dateDraw').disabled=false;
+      if(refilled)say($('dtMsg'),'¡Ya probaron todas las ideas de este mood! Empieza otra vuelta de inspiración 🎉',4500);
+    },reduce?0:650);
+  }
+  function renderSaved(){
+    var a=savedAll(),box=$('dtSavedList');box.replaceChildren();
+    var pend=a.filter(function(x){return!x.done}).length;
+    $('dtSavedN').textContent=a.length?'('+pend+' pendiente'+(pend===1?'':'s')+')':'';
+    if(!a.length){box.appendChild(mk('div','rj-empty','Cuando una idea les guste, guárdala con 🔖 y la tendrán aquí para no olvidarla.'));return}
+    a.map(function(x,i){return{x:x,i:i}}).sort(function(p,q){return (p.x.done?1:0)-(q.x.done?1:0)||p.i-q.i}).forEach(function(o){
+      var x=o.x,it=mk('div','rj-item dt-item'+(x.done?' done':'')),chk=mk('button','dt-chk',x.done?'✓':'');
+      chk.type='button';chk.setAttribute('aria-label',x.done?'Marcar como pendiente':'Marcar como hecho');
+      chk.addEventListener('click',function(){
+        var all=savedAll(),j=all.findIndex(function(y){return y.m===x.m&&y.t===x.t});if(j<0)return;
+        all[j].done=!all[j].done;LSs('r_date_saved',JSON.stringify(all));renderSaved();
+        if(all[j].done){snd(780);buzz(20);say($('dtMsg'),'¡Plan cumplido! Qué lindo recuerdo 💗',3000)}
+      });
+      var tx=mk('div','dt-tx'),b=mk('b',null,x.t);tx.appendChild(b);if(x.d)tx.appendChild(mk('small',null,x.d));
+      it.append(chk,tx,xBtn('Quitar de guardados',function(){
+        LSs('r_date_saved',JSON.stringify(savedAll().filter(function(y){return!(y.m===x.m&&y.t===x.t)})));renderSaved();paintSaveBtn();
+      }));
+      box.appendChild(it);
+    });
+  }
+  function renderOwn(){
+    var a=ownAll(),box=$('dtOwnList');box.replaceChildren();
+    $('dtOwnN').textContent=a.length?'('+a.length+')':'';$('dtOwnWrap').hidden=!a.length;
+    a.forEach(function(x){
+      var it=mk('div','rj-item'),tx=mk('div','dt-tx');tx.append(mk('b',null,x.t),mk('small',null,(MOODS[x.m]||'')+(x.d?' · '+x.d:'')));
+      it.append(tx,xBtn('Borrar esta idea',function(){
+        LSs('r_date_own',JSON.stringify(ownAll().filter(function(y){return!(y.m===x.m&&y.t===x.t)})));renderOwn();paintDateCount();
+      }));
+      box.appendChild(it);
+    });
+  }
+  document.querySelectorAll('#dateMoods button').forEach(function(b){
+    b.onclick=function(){
+      mode=b.dataset.date;
+      document.querySelectorAll('#dateMoods button').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b?'true':'false')});
+      shownPlan=null;$('dtActs').hidden=true;
+      var box=$('dateReveal');box.className='date-reveal';box.replaceChildren(mk('span',null,'💌'),mk('p',null,mode==='far'?'Aunque estén lejos, un plan bonito siempre los acerca.':'Un plan bonito puede empezar con algo sencillo.'));
+      paintDateCount();
+    };
+  });
+  $('dateDraw').onclick=drawDate;
+  $('dtSave').onclick=function(){
+    if(!shownPlan)return;var a=savedAll(),i=a.findIndex(function(x){return x.m===shownPlan.m&&x.t===shownPlan.t});
+    if(i>=0)a.splice(i,1);else a.push({m:shownPlan.m,t:shownPlan.t,d:shownPlan.d,done:false});
+    LSs('r_date_saved',JSON.stringify(a));paintSaveBtn();renderSaved();snd(i>=0?460:700);buzz(12);
+    say($('dtMsg'),i>=0?'Plan quitado de guardados':'Plan guardado: lo encuentras abajo 🔖',2600);
+  };
+  $('dtShare').onclick=function(){
+    if(!shownPlan)return;
+    shareText('Plan para los dos 💗\n'+shownPlan.t+'\n'+shownPlan.d+'\n\n— de la cita sorpresa de nuestro rinconcito 🍓','Cita sorpresa',function(m){say($('dtMsg'),m,3000)});
+  };
+  $('dtOwnSave').onclick=function(){
+    var t=$('dtOwnT').value.trim(),d=$('dtOwnD').value.trim(),fb=$('dtOwnMsg');
+    if(!t){say(fb,'Ponle un nombre a la idea antes de guardarla 💗',3000);return}
+    if(plansOf(mode).some(function(x){return x.t.toLocaleLowerCase('es')===t.toLocaleLowerCase('es')})){say(fb,'Ya existe una idea con ese nombre en este mood 🌷',3000);return}
+    var a=ownAll();a.push({m:mode,t:t,d:d});LSs('r_date_own',JSON.stringify(a));
+    $('dtOwnT').value='';$('dtOwnD').value='';say(fb,'¡Guardada! Ya puede salirles en «'+(MOODS[mode]||'').replace(/^\S+\s/,'')+'» 💌',3500);
+    renderOwn();paintDateCount();snd(640);
+  };
+  paintDateCount();renderSaved();renderOwn();
+}
+
+/* ======================= SOBRE DEL DÍA ======================= */
+if($('dailyEnv')&&typeof SOBRE_DIA!=='undefined'){
+  [
+   {tipo:'MENSAJITO',icon:'💫',texto:'Hoy no hace falta que seas perfecta. Con que seas tú, ya es suficiente para que alguien te quiera mucho.'},
+   {tipo:'MENSAJITO',icon:'🌷',texto:'Si hoy te sientes pequeñita, recuerda que las estrellas también brillan más cuando está oscuro.'},
+   {tipo:'MENSAJITO',icon:'🍵',texto:'Que hoy tengas un momento tranquilo, algo calentito en las manos y ningún apuro en la cabeza.'},
+   {tipo:'MENSAJITO',icon:'🧸',texto:'Hay alguien que piensa en ti más veces de las que imaginas. Hoy, una de ellas es esta.'},
+   {tipo:'MENSAJITO',icon:'🌤️',texto:'Aunque el día empiece nublado, siempre puede aparecer un rayito de sol. Ojalá hoy te encuentre.'},
+   {tipo:'MENSAJITO',icon:'🍓',texto:'Eres valiosa aunque hoy no hayas hecho nada “productivo”. Descansar también es cuidarte.'},
+   {tipo:'MENSAJITO',icon:'💝',texto:'Gracias por tu paciencia y por todos los detalles pequeños con los que haces más bonito el día.'},
+   {tipo:'MENSAJITO',icon:'🌙',texto:'Si hoy fue largo, ya puedes soltar un poquito los hombros. Lo hiciste lo mejor que pudiste.'},
+   {tipo:'MENSAJITO',icon:'🕊️',texto:'Respira hondo: lo que hoy te preocupa no tiene que resolverse completo antes de dormir.'},
+   {tipo:'MENSAJITO',icon:'💗',texto:'Aunque haya kilómetros de por medio, hay pensamientos que viajan muy rápido y llegan directo a ti.'},
+   {tipo:'PREGUNTA PARA COMPARTIR',icon:'🎂',texto:'¿Cuál ha sido tu mejor cumpleaños y qué lo hizo especial?'},
+   {tipo:'PREGUNTA PARA COMPARTIR',icon:'🌆',texto:'¿Cómo sería para ti un día perfecto, de principio a fin?'},
+   {tipo:'PREGUNTA PARA COMPARTIR',icon:'🍜',texto:'¿Cuál es tu comida favorita para los días difíciles?'},
+   {tipo:'PREGUNTA PARA COMPARTIR',icon:'📚',texto:'¿Qué libro, serie o película te marcó, y por qué?'},
+   {tipo:'PREGUNTA PARA COMPARTIR',icon:'🧠',texto:'¿Qué aprendiste este año que te hace sentir orgullosa?'},
+   {tipo:'PREGUNTA PARA COMPARTIR',icon:'🏡',texto:'¿Cómo imaginas el rincón donde te sentirías en completa paz?'},
+   {tipo:'PREGUNTA PARA COMPARTIR',icon:'🎁',texto:'¿Cuál es el detalle más bonito que alguien ha tenido contigo?'},
+   {tipo:'PREGUNTA PARA COMPARTIR',icon:'🐾',texto:'¿Qué animalito te representa mejor y por qué?'},
+   {tipo:'PREGUNTA PARA COMPARTIR',icon:'🌠',texto:'¿Qué sueño pequeño te gustaría cumplir pronto?'},
+   {tipo:'PREGUNTA PARA COMPARTIR',icon:'💬',texto:'¿Qué palabra o frase te hace sentir segura cuando las cosas se ponen difíciles?'},
+   {tipo:'MINI MISIÓN',icon:'🚰',texto:'Toma un vaso de agua despacito y piensa en una cosa que hiciste bien hoy.'},
+   {tipo:'MINI MISIÓN',icon:'📞',texto:'Escríbele o llama a alguien que quieras y cuéntale algo bueno que te pasó.'},
+   {tipo:'MINI MISIÓN',icon:'🎶',texto:'Baila una canción completa, aunque nadie te vea. Cuenta como ejercicio y como alegría.'},
+   {tipo:'MINI MISIÓN',icon:'🌿',texto:'Sal unos minutos al aire libre, mira el cielo y respira profundo tres veces.'},
+   {tipo:'MINI MISIÓN',icon:'🧴',texto:'Date un cuidado pequeño hoy: crema en las manos, un baño tibio o una mascarilla.'},
+   {tipo:'MINI MISIÓN',icon:'✍️',texto:'Escribe tres cosas por las que estás agradecida hoy, aunque sean muy sencillas.'},
+   {tipo:'MINI MISIÓN',icon:'📸',texto:'Tómate una foto donde te veas bonita y guárdala. Mereces recordarte así.'},
+   {tipo:'MINI MISIÓN',icon:'🍰',texto:'Date un gustito rico hoy, sin culpa: una fruta, un postre o tu snack favorito.'},
+   {tipo:'MINI MISIÓN',icon:'🛏️',texto:'Antes de dormir, deja el celular un ratito y cierra el día con una respiración larga.'},
+   {tipo:'MINI MISIÓN',icon:'💌',texto:'Escríbele a tu yo del futuro una frase de ánimo y guárdala en tus notas.'}
+  ].forEach(function(it){if(!SOBRE_DIA.some(function(x){return x.texto===it.texto}))SOBRE_DIA.push(it)});
+  var KIND={
+   'MENSAJITO':{label:'¿Qué sentiste al leerlo? (si quieres anotarlo)',ph:'Escribe lo que sentiste o pensaste…'},
+   'PREGUNTA PARA COMPARTIR':{label:'Tu respuesta',ph:'Escribe aquí tu respuesta…'},
+   'MINI MISIÓN':{label:'¿Cómo te fue con la misión?',ph:'Cuéntame cómo fue…'}
+  };
+  var answers=function(){var o=J('r_daily_answers',{});return o&&typeof o==='object'&&!Array.isArray(o)?o:{}};
+  function todayPick(){
+    var day=stamp(),saved=J('r_daily',null);
+    if(!saved||typeof saved!=='object'||saved.day!==day||!SOBRE_DIA[saved.idx]){
+      var seen=JA('r_daily_seen'),ch=SOBRE_DIA.map(function(_,i){return i}).filter(function(i){return seen.indexOf(i)<0});
+      if(!ch.length){seen=[];ch=SOBRE_DIA.map(function(_,i){return i})}
+      if(saved&&typeof saved==='object'&&ch.length>1)ch=ch.filter(function(i){return i!==saved.idx});
+      var idx=ch[rnd(ch.length)];seen.push(idx);LSs('r_daily_seen',JSON.stringify(seen));
+      saved={day:day,idx:idx};LSs('r_daily',JSON.stringify(saved));
+    }
+    return saved;
+  }
+  var env=$('dailyEnv'),opening=false;
+  function paintHistory(){
+    var box=$('dailyHistory'),data=answers(),entries=Object.keys(data).sort().reverse();
+    box.replaceChildren();$('dailyHisN').textContent=entries.length?'('+entries.length+')':'';
+    if(!entries.length){box.appendChild(mk('p','daily-history-empty','Todavía no has guardado respuestas. Puedes empezar con la de hoy 💌'));return}
+    entries.forEach(function(date){
+      var item=data[date]||{},art=mk('article','daily-history-item'),time=mk('time',null,new Date(date+'T12:00:00').toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'}));
+      var kind=String(item.prompt||'').split(':')[0];
+      art.append(time);
+      if(KIND[kind])art.appendChild(mk('span','dy-kind',kind));
+      art.append(mk('b',null,String(item.prompt||'').replace(/^[^:]*:\s*/,'')),mk('p',null,String(item.answer||'')));
+      art.appendChild(xBtn('Borrar esta respuesta',function(){
+        var d=answers();delete d[date];LSs('r_daily_answers',JSON.stringify(d));
+        if(date===stamp()){$('dailyReply').value='';updCount();paintSaveLabel()}
+        paintHistory();
+      }));
+      box.appendChild(art);
+    });
+  }
+  function updCount(){$('dailyCount').textContent=$('dailyReply').value.length+'/500'}
+  function paintSaveLabel(){$('dailySave').textContent=answers()[stamp()]?'Actualizar mi respuesta 💗':'Guardar mi respuesta 💗'}
+  function paintDaily(){
+    var s=todayPick(),it=SOBRE_DIA[s.idx]||SOBRE_DIA[0],opened=LSg('r_daily_open','')===stamp();
+    $('dailyContent').textContent=it.icon+'  '+it.texto;$('dailyKind').textContent=it.tipo;
+    env.classList.toggle('open',opened);env.classList.toggle('done',opened);
+    env.setAttribute('aria-expanded',opened?'true':'false');env.setAttribute('aria-label',opened?'Sobre de hoy, ya abierto':'Abrir el sobre de hoy');
+    $('dailyOpen').hidden=!opened;$('dailyTap').hidden=opened;
+    var k=KIND[it.tipo]||{label:'Tu respuesta o pensamiento de hoy',ph:'Escribe aquí lo que quieras recordar…'};
+    $('dailyLabel').textContent=k.label;$('dailyReply').placeholder=k.ph;
+    var draft=J('r_daily_draft',null),saved=answers()[stamp()];
+    $('dailyReply').value=(draft&&draft.day===stamp()&&typeof draft.text==='string')?draft.text:(saved?saved.answer:'');
+    updCount();paintSaveLabel();paintHistory();
+    var n=parseInt(LSg('r_daily_n','0'),10)||0;
+    $('dailyNote').textContent=opened&&n?('Llevas '+n+(n===1?' sobre abierto':' sobres abiertos')+' 💌 · Vuelve mañana para abrir otro ✨'):'Vuelve mañana para abrir otro sobre ✨';
+  }
+  env.onclick=function(){
+    if(opening)return;
+    if(LSg('r_daily_open','')===stamp()){try{$('dailyContent').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}catch(e){}return}
+    opening=true;env.classList.add('open');snd(660);buzz(25);
+    setTimeout(function(){
+      if(LSg('r_daily_open','')!==stamp()){LSs('r_daily_n',String((parseInt(LSg('r_daily_n','0'),10)||0)+1))}
+      LSs('r_daily_open',stamp());paintDaily();opening=false;
+      try{$('dailyContent').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}catch(e){}
+    },reduce?0:950);
+  };
+  var draftT=0;
+  $('dailyReply').addEventListener('input',function(){
+    updCount();clearTimeout(draftT);
+    draftT=setTimeout(function(){LSs('r_daily_draft',JSON.stringify({day:stamp(),text:$('dailyReply').value}))},400);
+  });
+  $('dailySave').onclick=function(){
+    var answer=$('dailyReply').value.trim(),st=$('dailyStatus');
+    if(!answer){say(st,'Escribe algo antes de guardar 💗',3000);return}
+    var s=todayPick(),it=SOBRE_DIA[s.idx]||SOBRE_DIA[0],data=answers();
+    data[stamp()]={prompt:it.tipo+': '+it.texto,answer:answer};
+    var keys=Object.keys(data).sort();while(keys.length>180)delete data[keys.shift()];
+    LSs('r_daily_answers',JSON.stringify(data));try{localStorage.removeItem('r_daily_draft')}catch(e){}
+    say(st,'Guardada con la fecha de hoy. La encontrarás en respuestas anteriores 💌',3800);
+    paintSaveLabel();paintHistory();snd(640);buzz(15);
+  };
+  $('dailyShare').onclick=function(){
+    var s=todayPick(),it=SOBRE_DIA[s.idx]||SOBRE_DIA[0],ans=$('dailyReply').value.trim(),
+        text=it.icon+' '+it.tipo+' del día\n'+it.texto+(ans?'\n\nMi respuesta: '+ans:'')+'\n\n— del sobre del día de nuestro rinconcito 🍓';
+    shareText(text,'Sobre del día',function(m){say($('dailyStatus'),m,3000)});
+  };
+  paintDaily();
+}
+}catch(err){try{console.error('Inicio v2:',err)}catch(e){}}
+})();
 </script>
 <script>
 (function(){
