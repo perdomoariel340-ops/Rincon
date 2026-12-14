@@ -48,6 +48,41 @@ canvas{display:block}
 </style>
 </head>
 <body>
+<div id="nrBoot" style="position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;background:linear-gradient(160deg,#241733,#3b1f45);color:#ffd9e8;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;transition:opacity .4s"><div id="nrBootIcon" style="font-size:46px">🪐</div><div id="nrBootTitle" style="font-size:18px;font-weight:700">Preparando el planeta de Lotso…</div><div id="nrBootMsg" style="font-size:12px;line-height:1.5;opacity:.85;max-width:330px;word-break:break-word;user-select:text;-webkit-user-select:text"></div><button id="nrBootRetry" type="button" hidden style="margin-top:6px;padding:12px 22px;border:0;border-radius:99px;background:#e0688f;color:#fff;font-size:15px;font-weight:700">Reintentar</button></div>
+<div id="nrWarn" hidden style="position:fixed;left:8px;right:8px;bottom:8px;z-index:99998;padding:10px 12px;border-radius:12px;background:#3b1f45ee;color:#ffd9e8;font:12px/1.4 system-ui,sans-serif;word-break:break-word"></div>
+<script>
+(function(){
+  var boot=document.getElementById('nrBoot'),failed=false,ready=false;
+  function $(i){return document.getElementById(i)}
+  window.__nrFail=function(msg){
+    if(failed)return;failed=true;
+    $('nrBootIcon').textContent='⚠️';$('nrBootTitle').textContent='No pude iniciar el juego';
+    $('nrBootMsg').textContent=String(msg||'Error desconocido').slice(0,400);
+    var b=$('nrBootRetry');b.hidden=false;b.onclick=function(){location.reload()};
+    boot.style.opacity='1';boot.style.display='flex';
+  };
+  window.__nrWarn=function(msg){
+    var w=$('nrWarn');if(!w||w.dataset.shown)return;w.dataset.shown='1';
+    w.textContent='⚠ '+String(msg).slice(0,260)+'  (toca para cerrar)';w.hidden=false;w.onclick=function(){w.hidden=true};
+  };
+  window.__nrReady=function(){
+    if(failed)return;ready=true;boot.style.opacity='0';setTimeout(function(){if(!failed)boot.style.display='none'},450);
+  };
+  window.addEventListener('error',function(e){
+    var m=(e&&e.message)||'Error';if(/ResizeObserver/.test(m))return;
+    if(!ready)window.__nrFail(m+(e&&e.lineno?' (línea '+e.lineno+')':'')); else window.__nrWarn(m);
+  });
+  window.addEventListener('unhandledrejection',function(e){window.__nrWarn((e&&e.reason&&e.reason.message)||'Error en una promesa')});
+  window.addEventListener('webglcontextlost',function(){window.__nrFail('Se perdió el contexto gráfico (el teléfono se quedó sin memoria para los gráficos 3D). Cierra otras apps y toca Reintentar.')},true);
+  var ce=console.error;
+  console.error=function(){try{var m=[].slice.call(arguments).join(' ');if(/THREE|shader|WebGL|program/i.test(m))window.__nrWarn(m)}catch(_){}return ce.apply(console,arguments)};
+  try{
+    var c=document.createElement('canvas'),gl=c.getContext('webgl2')||c.getContext('webgl')||c.getContext('experimental-webgl');
+    if(!gl){window.__nrGL=false;window.__nrFail('Este navegador no permite gráficos 3D (WebGL) en esta pantalla. Prueba abriendo la página en Chrome.')}
+  }catch(e){window.__nrGL=false;window.__nrFail('No se pudo iniciar WebGL: '+e.message)}
+})();
+</script>
+
 <div id="hud">
  <div id="top">
   <div id="score">PUNTOS: <span id="pts">0000</span></div>
@@ -115,6 +150,11 @@ canvas{display:block}
 })();
 </script>
 <script>
+(function(){
+  if(window.__nrGL===false)return;
+  function run(){
+    try{
+
 (()=>{
 const $=id=>document.getElementById(id);
 const scene=new THREE.Scene();const horizonFog=new THREE.Color(0xb7a2a1);scene.background=horizonFog;scene.fog=new THREE.Fog(horizonFog,54,188);
@@ -671,6 +711,12 @@ function animate(now){
 requestAnimationFrame(animate);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 toast('MISIÓN CARGADA · ANILLO 04');setTimeout(()=>$('centerMsg').classList.add('centerHidden'),3800);
+})();
+
+    }catch(e){ window.__nrFail('Error al iniciar: '+(e&&e.message||e)); return }
+    setTimeout(function(){window.__nrReady()},900);
+  }
+  requestAnimationFrame(function(){setTimeout(run,60)});
 })();
 </script>
 </body>
